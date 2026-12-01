@@ -1,0 +1,110 @@
+=== md
+# Etapa 11 — Monitoramento e retreino
+
+> Roteiro completo em `trilha/11_monitoramento/README.md`
+
+O modelo está no ar. O ciclo não acabou: o mundo muda, e o modelo não percebe sozinho.
+=== code
+import json
+import os
+import numpy as np
+import pandas as pd
+import requests
+from mlflow import MlflowClient
+
+from liga import (dados, dados_de_teste, pedidos_novos, rotulos_que_chegaram, medir, candidatos, validar,
+                  registrar_run, registrar_versao, conferir, MODELO)
+from liga.dados import NUMERICAS, BOOLEANAS, CATEGORICAS
+from liga.monitoramento import relatorio_psi, psi
+
+API = os.environ["API_URL"]
+X, y = dados()
+novos = pedidos_novos()
+colunas = NUMERICAS + BOOLEANAS + CATEGORICAS
+=== md
+## 11.1 O que se pode vigiar sem rótulo
+
+A fraude só é confirmada dias depois. Até lá, vigie o que **entra** (as colunas) e o que **sai** (as notas).
+=== code
+corpo = json.loads(novos.to_json(orient="records", date_format="iso"))
+resp = requests.post(API + "/predict", json={"pedidos": corpo}).json()
+nota = np.array([x["probabilidade"] for x in resp["resultados"]])
+revisar = np.array([x["revisar"] for x in resp["resultados"]])
+print("%d pedidos novos | nota média %.3f | %.1f%% para revisão (planejado: 10%%)" % (len(nota), nota.mean(), 100 * revisar.mean()))
+=== code
+t = relatorio_psi(X, novos, colunas)
+t.head(10)
+=== md
+Antes de se assustar, separe **três** tipos de mudança:
+
+* **Esperada**: `qtd_pedidos_total`, `qtd_dispositivos` e `dias_de_cadastro` só crescem. E como no
+  treino havia muita 1ª compra, `valor_medio_pedido`, `dias_desde_ultimo_pedido` e
+  `is_dispositivo_novo` mudam junto. O alarme está certo, e a causa é o calendário: é um defeito
+  de **feature**. Coluna que só cresce sempre sai da faixa em que o modelo treinou.
+* **Acaso**: são só 186 pedidos. Só por isso, um PSI em torno de 0,02 já é esperado.
+* **Real**: o que sobrar. É o que se investiga.
+
+E a fila passou dos 10% planejados — o aviso da etapa 9 aparecendo na prática.
+
+## 11.2 Como seria uma mudança de verdade
+
+Uma simulação: a Liga faz uma promoção que dobra o valor dos pedidos e passa a empurrar o crédito.
+=== code
+promo = novos.copy()
+promo["valor_total"] *= 2
+promo.loc[promo.index % 2 == 0, "forma_pagamento"] = "cartao_credito"
+pd.DataFrame({"semana normal": {c: psi(X[c], novos[c]) for c in ["valor_total", "forma_pagamento"]},
+              "com a promoção": {c: psi(X[c], promo[c]) for c in ["valor_total", "forma_pagamento"]}}).round(3)
+=== code
+r2 = requests.post(API + "/predict", json={"pedidos": json.loads(promo.to_json(orient="records", date_format="iso"))}).json()
+print("para revisão: normal %.1f%% → promoção %.1f%%" % (100 * revisar.mean(), 100 * np.mean([x["revisar"] for x in r2["resultados"]])))
+=== md
+Ninguém cometeu mais fraude nessa simulação. Só os dados mudaram — e a fila de revisão muda junto.
+
+## 11.3 Os rótulos chegaram
+
+Dias depois, a equipe confirmou as fraudes daquela semana:
+=== code
+y_novos = rotulos_que_chegaram(novos.id_pedido)
+m = medir(y_novos, nota)
+print("%d fraudes em %d pedidos | AP %.3f | AUC %.3f | pegas em 10%%: %.0f%%" % (y_novos.sum(), len(y_novos), m["ap"], m["auc"], 100 * m["pegas_10"]))
+=== md
+Quanto confiar num AP medido com tão poucas fraudes? Sorteie os pedidos com reposição (*bootstrap*) e veja o intervalo:
+=== code
+rng = np.random.default_rng(0)
+b = []
+while len(b) < 500:
+    i = rng.integers(0, len(nota), len(nota))
+    if y_novos[i].sum(): b.append(medir(y_novos[i], nota[i])["ap"])
+print("AP: de %.2f a %.2f (intervalo de 90%%)" % tuple(np.quantile(b, [0.05, 0.95])))
+=== md
+Intervalo largo: **uma semana não basta** para declarar que o modelo piorou. Acumule, e defina antes o
+gatilho que dispara o retreino.
+=== code
+registrar_run("monitoramento", etapa=11, params={"pedidos": len(novos), "versao": resp["versao"]},
+              metricas={"novos_ap": m["ap"], "novos_revisado": float(revisar.mean()), "psi_valor_total": float(t.psi["valor_total"])});
+=== md
+## 11.4 O retreino
+
+Com a prova final já feita, os pedidos de teste viram passado: entram no treino da próxima versão.
+O retreino usa o **mesmo pipeline** e nasce como **candidato**. Ele não vira campeão sozinho.
+=== code
+Xt, yt = dados_de_teste()
+X2, y2 = pd.concat([X, Xt], ignore_index=True), np.r_[y, yt]
+pipe = candidatos()["random_forest"]
+cv2 = validar(pipe, X2, y2, nome="retreino")
+novo = pipe.fit(X2, y2)
+v = registrar_versao("retreino", 11, novo, X2, float(np.nanquantile(cv2.oof, 0.90)), descricao="random_forest (retreino)", metricas=cv2.metricas())
+MlflowClient().set_registered_model_alias(MODELO, "candidato", v)
+=== code
+pd.DataFrame({"campeão atual": m, "retreino": medir(y_novos, novo.predict_proba(novos)[:, 1])}).round(3)
+=== md
+(O AP da validação do retreino não se compara com o da etapa 7: os blocos avaliados são outros.)
+
+Com tão poucas fraudes novas, essa tabela não decide nada — e dizer isso é parte do trabalho. O
+caminho: o candidato vai para `@challenger`, roda em sombra algumas semanas e, se ganhar de forma
+consistente, recebe `@champion` (etapa 10.6). O ciclo recomeça.
+
+## 11.5 A prova
+=== code
+conferir(11)

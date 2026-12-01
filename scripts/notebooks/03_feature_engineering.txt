@@ -1,0 +1,89 @@
+=== md
+# Etapa 3 — Feature engineering
+
+> Roteiro completo em `trilha/03_feature_engineering/README.md`
+
+Feature engineering é **contar ao modelo o que você sabe do negócio**, num formato que ele
+consiga usar.
+=== code
+import inspect
+import matplotlib.pyplot as plt
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from liga import dados, validar, registrar_run, conferir
+from liga.dados import NUMERICAS, BOOLEANAS, CATEGORICAS
+from liga.features import criar_features, CriarFeatures, FEATURES_CRIADAS
+
+X, y = dados()
+=== md
+## 3.1 Uma hipótese, um gráfico
+
+A equipe de risco diz que cartão clonado costuma ser usado de madrugada. O dado concorda?
+=== code
+hora = X.dt_venda.dt.hour
+taxa = pd.Series(y).groupby(hora).mean() * 100
+fig, ax = plt.subplots(figsize=(8, 3))
+ax.bar(taxa.index, taxa.values, color="#2a6f97")
+ax.axhline(100 * y.mean(), color="#b3541e", lw=1.5)
+ax.set_title("Taxa de fraude (%) por hora da compra — linha: taxa geral", loc="left")
+ax.set_xlabel("hora"); ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+=== md
+## 3.2 As oito features
+
+O código é o de `liga/features.py`, que é o que vai para o pipeline e para a API:
+=== code
+print(inspect.getsource(criar_features))
+=== md
+| Feature | A ideia |
+|---|---|
+| `hora_sen`, `hora_cos` | a hora é um círculo: 23h e 0h são vizinhas |
+| `is_madrugada`, `is_fim_semana` | a hipótese do negócio, direto |
+| `log_valor` | doma a cauda longa do valor |
+| `razao_valor_vs_media` | quanto o pedido foge do normal **daquele cliente** |
+| `valor_por_item` | um item caro é diferente de dez baratos |
+| `madrugada_no_credito` | **interação**: um modelo linear não a descobre sozinho |
+
+Nenhuma aprende com os dados (`fit` vazio) e nenhuma usa outra linha: não há como vazar.
+
+## 3.3 Com e sem
+=== code
+def pipeline(numericas, com_features=True):
+    preparo = ColumnTransformer([
+        ("num", make_pipeline(SimpleImputer(strategy="median", add_indicator=True), StandardScaler()), numericas),
+        ("cat", make_pipeline(SimpleImputer(strategy="constant", fill_value="desconhecido"),
+                              OneHotEncoder(handle_unknown="ignore", sparse_output=False)), CATEGORICAS),
+    ])
+    return Pipeline([("features", CriarFeatures()), ("preparo", preparo),
+                     ("modelo", LogisticRegression(max_iter=2000))])
+
+base = validar(pipeline(NUMERICAS + BOOLEANAS), X, y, nome="sem features")
+todas = validar(pipeline(NUMERICAS + BOOLEANAS + FEATURES_CRIADAS), X, y, nome="com as oito ")
+=== md
+## 3.4 Qual delas trabalha? (ablação)
+
+Uma de cada vez, sobre a base:
+=== code
+ganho = {f: validar(pipeline(NUMERICAS + BOOLEANAS + [f]), X, y, mostrar=False).ap - base.ap
+         for f in FEATURES_CRIADAS}
+pd.Series(ganho, name="ganho de AP").sort_values(ascending=False).round(3).to_frame()
+=== md
+Quase todo o ganho vem da **madrugada**; as outras ficam perto de zero. E compare com o 3.3:
+`is_madrugada` **sozinha** ganha mais do que as oito **juntas**. Cada coluna a mais também traz
+ruído, e o modelo paga por ele.
+
+Seguimos com as oito de propósito: a etapa 6 (L1) vai descartar o que não serve, e as árvores da
+etapa 7 podem usar o que a logística não usa. Num projeto seu, comece pelo mínimo: **menos é mais**.
+=== code
+registrar_run("features", etapa=3, resultado=todas,
+              pipeline=pipeline(NUMERICAS + BOOLEANAS + FEATURES_CRIADAS),
+              params={"features_criadas": len(FEATURES_CRIADAS)});
+=== md
+## 3.5 A prova
+=== code
+conferir(3)

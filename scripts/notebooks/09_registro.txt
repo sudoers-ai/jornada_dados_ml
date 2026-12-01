@@ -1,0 +1,79 @@
+=== md
+# Etapa 9 — Prova final e registro
+
+> Roteiro completo em `trilha/09_registro/README.md`
+
+Tudo decidido. Agora, **uma vez**, o conjunto de teste. Depois, o Model Registry.
+=== code
+import numpy as np
+from mlflow import MlflowClient
+from sklearn.metrics import precision_score, recall_score
+
+from liga import dados, dados_de_teste, validar, medir, registrar_run, registrar_versao, conferir, candidatos, MODELO
+
+X, y = dados()
+=== md
+## 9.1 Treinar nos dados de treino inteiros
+
+Campeão e desafiante. O threshold de cada um sai das notas fora da amostra **dele**: as notas de
+dois modelos não vivem na mesma escala.
+=== code
+papel = {"champion": "random_forest", "challenger": "logistica_l1"}
+modelos, thresholds, cv = {}, {}, {}
+for alias, nome in papel.items():
+    pipe = candidatos()[nome]
+    cv[alias] = validar(pipe, X, y, nome="%-14s" % nome)
+    thresholds[alias] = float(np.nanquantile(cv[alias].oof, 0.90))
+    modelos[alias] = pipe.fit(X, y)
+    print("   threshold %.3f" % thresholds[alias])
+=== md
+## 9.2 A prova final
+=== code
+Xt, yt = dados_de_teste()
+prova = {}
+for alias, m in modelos.items():
+    p = m.predict_proba(Xt)[:, 1]
+    d = p >= thresholds[alias]
+    prova[alias] = {"teste_" + k: v for k, v in medir(yt, p).items()}
+    prova[alias].update(teste_precisao=float(precision_score(yt, d)), teste_recall=float(recall_score(yt, d)),
+                        teste_revisado=float(d.mean()))
+    print("%-11s" % alias, {k: round(v, 3) for k, v in prova[alias].items()})
+=== md
+Três perguntas:
+
+1. **O teste confirma a validação?** Ele costuma vir **acima** aqui, porque o modelo final treinou
+   com tudo, e na validação as primeiras divisões treinam com poucos dados.
+2. **O desafiante ganhou no teste?** Se sim, a tentação é trocar o campeão. Não troque: escolher
+   pelo teste transforma o teste em treino. O desafiante fica em `@challenger`, para ser comparado
+   com pedidos **novos**.
+3. **O threshold revisa 10%?** Não: revisa mais (`teste_revisado`). Ele foi calculado com notas de
+   modelos treinados com menos dados, e o modelo final dá notas um pouco maiores. Um threshold
+   fixo **não garante** a capacidade. Se o limite da equipe é rígido, a fila tem que ser "os k
+   pedidos de maior nota do dia", e o threshold vira só um piso.
+=== code
+registrar_run("prova_final", etapa=9, metricas=prova["champion"], params={"modelo": papel["champion"]});
+=== md
+## 9.3 O Model Registry
+
+Um **run** é uma tentativa. Uma **versão** é um modelo que alguém pode usar. Um **alias** é um
+apelido que aponta para uma versão e pode ser movido:
+
+    antifraude ── versão 1 ◄── @champion
+               └─ versão 2 ◄── @challenger
+
+(Tutoriais antigos usam *stages* — Staging, Production. O MLflow os aposentou em favor dos aliases.)
+
+O **threshold vai junto**, como tag da versão. Modelo sem o seu threshold não decide nada.
+=== code
+cliente = MlflowClient()
+for alias, nome in papel.items():
+    v = registrar_versao(nome, 9, modelos[alias], X, thresholds[alias], descricao=nome,
+                         metricas={**cv[alias].metricas(), **prova[alias]})
+    cliente.set_registered_model_alias(MODELO, alias, v)
+    print("   @%s → versão %s" % (alias, v))
+=== md
+Veja em http://localhost:5050 → **Models** → **antifraude**.
+
+## 9.4 A prova
+=== code
+conferir(9)

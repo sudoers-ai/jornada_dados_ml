@@ -1,0 +1,157 @@
+{
+ "1": {
+  "dummy": {
+   "metricas": {
+    "cv_ap": 0.0648,
+    "cv_auc": 0.4701
+   }
+  },
+  "primeiro_modelo": {
+   "metricas": {
+    "cv_ap": 0.4394,
+    "cv_auc": 0.8624
+   }
+  }
+ },
+ "2": {
+  "imputacao_moda": {
+   "metricas": {
+    "cv_ap": 0.4947,
+    "cv_auc": 0.8912
+   }
+  },
+  "imputacao": {
+   "metricas": {
+    "cv_ap": 0.5021,
+    "cv_auc": 0.8921
+   }
+  }
+ },
+ "3": {
+  "features": {
+   "metricas": {
+    "cv_ap": 0.5259,
+    "cv_auc": 0.9017
+   }
+  }
+ },
+ "4": {
+  "codificacao_sem": {
+   "metricas": {
+    "cv_ap": 0.5259,
+    "cv_auc": 0.9017
+   }
+  },
+  "codificacao_ohe": {
+   "metricas": {
+    "cv_ap": 0.4342,
+    "cv_auc": 0.8647
+   }
+  },
+  "codificacao_te_ingenuo": {
+   "metricas": {
+    "cv_ap": 0.359,
+    "cv_auc": 0.8509
+   }
+  },
+  "codificacao_te_oof": {
+   "metricas": {
+    "cv_ap": 0.5152,
+    "cv_auc": 0.8984
+   }
+  },
+  "codificacao": {
+   "metricas": {
+    "cv_ap": 0.5224,
+    "cv_auc": 0.9024
+   }
+  }
+ },
+ "5": {
+  "escala_sem": {},
+  "escala_normalizacao": {
+   "metricas": {
+    "cv_ap": 0.5486,
+    "cv_auc": 0.9041
+   }
+  },
+  "escala": {
+   "metricas": {
+    "cv_ap": 0.5224,
+    "cv_auc": 0.9024
+   }
+  }
+ },
+ "6": {
+  "regularizacao": {
+   "metricas": {
+    "cv_ap": 0.5727,
+    "cv_auc": 0.9221
+   },
+   "params": {
+    "penalidade": "l1",
+    "C": "0.3"
+   }
+  },
+  "boosting_sem_freio": {
+   "metricas": {
+    "cv_ap": 0.5305,
+    "cv_auc": 0.8999
+   }
+  },
+  "boosting_com_freio": {
+   "metricas": {
+    "cv_ap": 0.5872,
+    "cv_auc": 0.9114
+   }
+  }
+ },
+ "7": {
+  "logistica_l1": {
+   "metricas": {
+    "cv_ap": 0.5727,
+    "cv_auc": 0.9221
+   }
+  },
+  "random_forest": {
+   "metricas": {
+    "cv_ap": 0.6169,
+    "cv_auc": 0.9302
+   }
+  },
+  "boosting": {
+   "metricas": {
+    "cv_ap": 0.5872,
+    "cv_auc": 0.9114
+   }
+  }
+ },
+ "8": {
+  "threshold": {
+   "metricas": {
+    "threshold": 0.1785,
+    "precisao": 0.4712,
+    "recall": 0.6753
+   }
+  }
+ },
+ "11": {
+  "monitoramento": {
+   "metricas": {
+    "novos_ap": 0.5817,
+    "psi_valor_total": 0.011
+   }
+  }
+ },
+ "9": {
+  "prova_final": {
+   "teste_ap": 0.7565
+  },
+  "champion": {
+   "threshold": 0.1785
+  },
+  "challenger": {
+   "threshold": 0.1658
+  }
+ }
+}

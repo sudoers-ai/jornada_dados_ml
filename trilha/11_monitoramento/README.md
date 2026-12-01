@@ -1,0 +1,66 @@
+# 1️⃣1️⃣ Monitoramento e retreino
+
+> ⬅️ Anterior: [10. A API](../10_api/README.md) · [README principal](../../README.md) · Etapa 11 de 12
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/11_monitoramento.ipynb` |
+| **Você constrói** | o relatório de drift e a versão candidata |
+| **A prova** | `make conferir e=11` |
+| **Tempo** | 40 minutos |
+
+## 🎯 Por que esta etapa existe
+
+O mundo muda e o modelo não percebe sozinho. E a resposta certa (foi fraude?) só chega dias
+depois. Esta etapa fecha o ciclo: vigiar, medir com o atraso, retreinar com critério.
+
+## 📺 Antes de começar (opcional)
+
+- [Viês e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg)
+- [Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra `11_monitoramento.ipynb`.
+2. Seção **11.1**: o PSI. Separe o que é esperado, o que é acaso e o que é real.
+3. Seção **11.2**: a promoção simulada. A fraude não mudou, e a fila cresceu: por quê?
+4. Seção **11.3**: os rótulos chegam. Olhe o **intervalo** antes do número.
+5. Seção **11.4**: o retreino nasce como `@candidato`. Por que não vira campeão na hora?
+6. Rode a **11.5** e, no terminal, `make progresso`.
+
+## ✅ A prova
+
+```bash
+make conferir e=11
+```
+
+```text
+  ✅ run 'monitoramento': novos_ap = 0,582, como esperado
+  ✅ o retreino virou a versão 3, com o alias @candidato
+
+✅ Etapa 11 concluída!
+```
+
+(A saída acima está resumida nos itens principais.)
+
+## 🧪 Experimente errar
+
+Simule outra mudança: todos os aparelhos chegam nulos (`dispositivo_modelo = None`). Que PSI aparece? Quantos pedidos vão para revisão?
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `novos_ap` diferente do esperado | A API está servindo outra versão: refaça a 10.6 até o rollback |
+| Travei | `make gabarito e=11` |
+
+## ✅ Antes de seguir
+
+* [ ] Sei o que dá para vigiar sem rótulo
+* [ ] Sei por que PSI alto nem sempre é problema
+* [ ] Sei por que uma semana não basta para trocar o modelo
+* [ ] `make conferir e=11` deu ✅
+
+---
+
+# ➡️ Continue em [desafios/desafios.md](../../desafios/desafios.md)

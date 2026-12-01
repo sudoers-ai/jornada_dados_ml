@@ -1,0 +1,88 @@
+=== md
+# Etapa 4 — Codificação: OHE e TE-OOF
+
+> Roteiro completo em `trilha/04_codificacao/README.md`
+
+Modelo faz conta, e conta não aceita texto. Como transformar categoria em número
+**sem contar a resposta ao modelo**?
+=== code
+import inspect
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import OneHotEncoder, TargetEncoder
+
+from liga import dados, validar, registrar_run, conferir, montar
+from liga.codificacao import TargetEncodingIngenuo, TargetEncodingTemporal
+from liga.dados import CATEGORICAS, ALTA_CARDINALIDADE
+
+X, y = dados()
+pd.DataFrame({c: {"categorias": X[c].nunique(), "pedidos por categoria": round(len(X) / X[c].nunique(), 1)}
+              for c in CATEGORICAS + ALTA_CARDINALIDADE}).T
+=== md
+## 4.1 OHE: uma coluna 0/1 por categoria
+
+Ótimo para poucas categorias. `handle_unknown="ignore"` é obrigatório: em produção aparece
+categoria nova, e ela vira tudo zero em vez de derrubar a API.
+=== code
+OneHotEncoder(sparse_output=False).set_output(transform="pandas").fit_transform(X[["forma_pagamento"]].head(4))
+=== md
+Para `device_id`, o OHE criaria centenas de colunas, quase todas com um punhado de pedidos.
+
+## 4.2 Target encoding (TE): uma coluna só
+
+Troca a categoria pela **taxa de fraude** dela. O perigo: num aparelho com um pedido só, a
+"taxa" **é o rótulo daquele pedido**.
+=== code
+ingenuo = TargetEncodingIngenuo().fit(X[["device_id"]], y).transform(X[["device_id"]]).ravel()
+oof = TargetEncoder(random_state=0).fit_transform(X[["device_id"]], y).ravel()
+temporal = TargetEncodingTemporal().fit_transform(X[["device_id"]], y).ravel()
+
+unicos = ~X.device_id.duplicated(keep=False)          # aparelhos com um pedido só
+pd.DataFrame({"rótulo": y, "ingênuo": ingenuo, "OOF": oof, "temporal": temporal})[unicos].groupby("rótulo").mean().round(3)
+=== md
+Leia a tabela: nos aparelhos de um pedido só, o TE ingênuo vale **0** para os legítimos e **1**
+para as fraudes. Ele entregou a resposta. As duas versões *out-of-fold* (OOF) não conseguem.
+
+| Versão | A taxa de cada pedido de treino vem de... |
+|---|---|
+| ingênuo | todos os pedidos, **inclusive ele** — vaza |
+| **TE-OOF** (`sklearn.TargetEncoder`) | os **outros** folds, sorteados |
+| **TE-OOF temporal** (`TargetEncodingTemporal`) | só os pedidos **anteriores** |
+
+O OOF sorteado não usa o próprio rótulo, mas usa rótulos do futuro **dentro do treino**. O
+temporal segue a regra da disciplina. O código, para você ler:
+=== code
+print(inspect.getsource(TargetEncodingTemporal.fit_transform))
+=== md
+## 4.3 O estrago, medido
+
+O mesmo modelo, mudando só como o `device_id` entra:
+=== code
+lr = LogisticRegression(max_iter=2000)
+opcoes = {"sem device_id": None,
+          "OHE": OneHotEncoder(handle_unknown="ignore", sparse_output=False),
+          "TE ingenuo": TargetEncodingIngenuo(),
+          "TE-OOF": TargetEncoder(random_state=0),
+          "TE-OOF temporal": TargetEncodingTemporal()}
+r = {nome: validar(montar(lr, codificador=c), X, y, nome="%-16s" % nome) for nome, c in opcoes.items()}
+=== md
+Compare as duas pontas de cada linha: no TE ingênuo, o AP **no próprio treino** é altíssimo e o
+AP **fora da amostra** despenca. Essa distância é a assinatura do vazamento.
+
+E repare no resultado que ninguém gosta de publicar: o TE-OOF **não melhora** este modelo em
+relação a ficar sem o `device_id`. A informação útil do aparelho já estava em
+`qtd_outras_contas_no_dispositivo`. Ele fica no pipeline porque as árvores da etapa 7 podem
+aproveitá-lo — e lá você confere se isso é verdade.
+
+(`montar` padroniza o que vem do `device_id`. No OHE isso amplia as colunas raras e **agrava** a
+queda dele: parte da diferença é da escala, não do OHE. Num projeto seu, não padronize OHE.)
+=== code
+for nome, run in [("sem device_id", "codificacao_sem"), ("OHE", "codificacao_ohe"),
+                  ("TE ingenuo", "codificacao_te_ingenuo"), ("TE-OOF", "codificacao_te_oof"),
+                  ("TE-OOF temporal", "codificacao")]:
+    registrar_run(run, etapa=4, resultado=r[nome], params={"device_id": nome}, mostrar=False)
+print("5 runs gravados")
+=== md
+## 4.4 A prova
+=== code
+conferir(4)

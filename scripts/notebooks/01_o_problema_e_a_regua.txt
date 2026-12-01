@@ -1,0 +1,121 @@
+=== md
+# Etapa 1 — O problema e a régua
+
+> Roteiro completo em `trilha/01_o_problema_e_a_regua/README.md`
+
+Antes de qualquer modelo: **o que prever**, **com que dado** e **com que régua medir**.
+Régua errada faz um modelo ruim parecer bom, e aí nenhuma etapa seguinte adianta.
+=== code
+import matplotlib.pyplot as plt
+import mlflow
+import numpy as np
+from sklearn.dummy import DummyClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, TimeSeriesSplit
+from sklearn.metrics import average_precision_score
+from sklearn.base import clone
+from sklearn.pipeline import make_pipeline
+from sklearn.compose import make_column_transformer
+from sklearn.preprocessing import StandardScaler
+
+from liga import sql, dados, validar, medir, registrar_run, conferir
+from liga.dados import NUMERICAS, BOOLEANAS
+=== md
+## 1.1 A tabela
+
+Uma linha por **pedido**. Cada coluna é o que se sabia **no momento da compra**.
+=== code
+sql("""
+SELECT particao, count(*) AS pedidos, sum(is_fraude::int) AS fraudes,
+       round(100 * avg(is_fraude::int), 1) AS pct_fraude,
+       min(dt_venda)::date AS de, max(dt_venda)::date AS ate
+FROM ml.pedidos GROUP BY 1 ORDER BY min(dt_venda)
+""")
+=== md
+| Partição | Para quê | Quando você abre |
+|---|---|---|
+| `treino` | aprender e **decidir tudo** | etapas 1 a 8 |
+| `teste` | a prova final | **uma vez**, na etapa 9 |
+| `sem_rotulo` | os pedidos novos: ninguém sabe ainda se são fraude | etapa 11 |
+
+`dados()` devolve só o treino. Não é economia de digitação: é para o teste continuar honesto.
+=== code
+X, y = dados()
+print(X.shape, "| fraudes:", y.sum(), "| taxa: %.1f%%" % (100 * y.mean()))
+X.head(3).T
+=== md
+## 1.2 A armadilha da acurácia
+
+O modelo mais preguiçoso possível: dizer que **nada** é fraude.
+=== code
+preguicoso = DummyClassifier(strategy="most_frequent").fit(X, y)
+print("acurácia:", round(preguicoso.score(X, y), 3), "| fraudes encontradas:", preguicoso.predict(X).sum())
+=== md
+93% de acerto e nenhuma fraude encontrada. Com classe rara, acurácia não mede nada. A régua
+da disciplina tem três números, todos calculados com a **nota** (probabilidade), sem threshold:
+
+| Medida | Pergunta | Um modelo que chuta tira |
+|---|---|---|
+| **AP** (precisão média) | o topo da lista está limpo? — é a **principal** | a taxa de fraude (≈ 0,07) |
+| **AUC** | uma fraude recebe nota maior que um pedido legítimo? | 0,50 |
+| **pegas_10** | revisando 10% dos pedidos, quantas fraudes eu pego? | ≈ 10% |
+
+## 1.3 Sortear ou respeitar o tempo?
+
+O primeiro modelo de verdade: regressão logística só com colunas numéricas e booleanas.
+=== code
+modelo1 = make_pipeline(
+    make_column_transformer((make_pipeline(SimpleImputer(strategy="median"), StandardScaler()),
+                             NUMERICAS + BOOLEANAS)),
+    LogisticRegression(max_iter=2000))
+
+def ap_medio(divisor):
+    notas = []
+    for tr, va in divisor.split(X, y):
+        m = clone(modelo1).fit(X.iloc[tr], y[tr])
+        notas.append(average_precision_score(y[va], m.predict_proba(X.iloc[va])[:, 1]))
+    return np.mean(notas), np.std(notas)
+
+print("sorteado (StratifiedKFold): AP %.3f ± %.3f" % ap_medio(StratifiedKFold(5, shuffle=True, random_state=42)))
+print("no tempo (TimeSeriesSplit): AP %.3f ± %.3f" % ap_medio(TimeSeriesSplit(5)))
+=== md
+No sorteio, o modelo é treinado com pedidos de junho para "prever" abril. Em produção isso
+não existe. Aqui as duas médias saíram quase iguais — nem sempre o sorteio engana, e não há como
+saber antes. Use a validação que se parece com o uso real, e não a que dá o número mais bonito.
+
+O que mudou foi o **±**, que dobrou: as primeiras divisões treinam com poucos dados, e o mundo
+varia de um mês para o outro. Esse balanço é real e o sorteio o escondia.
+
+Guarde o **±**: com cerca de 40 fraudes por divisão, o AP balança muito. **Diferença
+menor que esse balanço não é vitória.** Você vai precisar disso na etapa 7.
+
+`validar` é essa validação temporal, com as três medidas e a nota de cada pedido
+(fora da amostra) guardada em `.oof`. As medidas são calculadas com as notas das cinco divisões
+**juntas**, por isso o AP não é exatamente a média das divisões acima (e o dummy fica perto de
+0,5 de AUC, e não cravado: cada divisão chuta uma taxa diferente):
+=== code
+dummy = validar(DummyClassifier(strategy="prior"), X, y, nome="dummy")
+r = validar(modelo1, X, y, nome="primeiro modelo")
+=== md
+## 1.4 O caderno de laboratório: MLflow
+
+Cada tentativa vira um **run**: parâmetros (o que você fez), métricas (o que deu) e artefatos.
+Na primeira vez, à mão — são só quatro chamadas:
+=== code
+mlflow.set_experiment("antifraude")                     # 1. a pasta
+with mlflow.start_run(run_name="dummy"):                # 2. a tentativa
+    mlflow.set_tag("etapa", "1")
+    mlflow.log_params({"modelo": "dummy"})              # 3. o que eu fiz
+    mlflow.log_metrics(dummy.metricas())                # 4. o que deu
+=== md
+Daqui em diante, `registrar_run` faz essas quatro chamadas (veja em `liga/experimento.py`).
+=== code
+registrar_run("primeiro_modelo", etapa=1, resultado=r, pipeline=modelo1,
+              params={"modelo": "logistica", "colunas": "numericas+booleanas"});
+=== md
+Abra o **MLflow** em http://localhost:5050, experimento **antifraude**: os dois runs estão lá.
+
+## 1.5 A prova
+=== code
+conferir(1)

@@ -1,0 +1,95 @@
+=== md
+# Etapa 10 — A API
+
+> Roteiro completo em `trilha/10_api/README.md`
+
+Modelo que ninguém consegue chamar não existe. A API (`api/app.py`) já está no ar; aqui você a testa
+como um sistema de vendas a usaria.
+=== code
+import json
+import os
+import time
+import numpy as np
+import requests
+from mlflow import MlflowClient
+
+from liga import pedidos_novos, conferir, MODELO
+
+API = os.environ["API_URL"]
+print("no navegador: http://localhost:%s/docs" % os.environ["PORTA_API"])
+requests.get(API + "/health").json()
+=== md
+## 10.1 Que modelo está servindo?
+
+A API não conhece um modelo; conhece `models:/antifraude@champion`. Ela leu o registry ao subir;
+depois de registrar, peça para ler de novo:
+=== code
+requests.post(API + "/recarregar").json()
+=== md
+## 10.2 Pontuar pedidos
+=== code
+novos = pedidos_novos()
+pedidos = json.loads(novos.head(5).to_json(orient="records", date_format="iso"))
+print(json.dumps(pedidos[0], indent=1, ensure_ascii=False))
+requests.post(API + "/predict", json={"pedidos": pedidos}).json()
+=== md
+## 10.3 Uma compra suspeita
+
+Mude um pedido e veja a nota responder:
+=== code
+base = pedidos[1]                 # um pedido de nota baixa
+suspeito = {**base, "dt_venda": "2026-09-01T03:10:00", "forma_pagamento": "cartao_credito",
+            "dispositivo_modelo": None, "dispositivo_sistema": None, "is_dispositivo_novo": True,
+            "qtd_outras_contas_no_dispositivo": 4}
+for nome, p in [("original", base), ("suspeito", suspeito)]:
+    print(nome, requests.post(API + "/predict", json={"pedidos": [p]}).json()["resultados"][0])
+=== md
+## 10.4 O contrato de entrada
+
+Dado errado tem que ser recusado **na porta**, com explicação — e não virar uma nota sem sentido.
+=== code
+ruim = requests.post(API + "/predict", json={"pedidos": [{"valor_total": "caro"}]})
+print(ruim.status_code, [e["loc"][-1] + ": " + e["msg"] for e in ruim.json()["detail"]])
+=== md
+Categoria nunca vista é outro caso: é válida, e o pipeline sabe lidar com ela.
+=== code
+inedito = {**base, "dispositivo_modelo": "Telefone do Futuro", "device_id": "nunca-visto", "uf_compra": "AC"}
+requests.post(API + "/predict", json={"pedidos": [inedito]}).json()["resultados"][0]
+=== md
+## 10.5 Desafiante em sombra
+
+O desafiante pontua os **mesmos** pedidos, sem decidir nada. É o *shadow mode*:
+=== code
+todos = json.loads(novos.to_json(orient="records", date_format="iso"))
+resp = {a: requests.post(API + "/predict", params={"alias": a}, json={"pedidos": todos}).json() for a in ("champion", "challenger")}
+dec = {a: np.array([x["revisar"] for x in v["resultados"]]) for a, v in resp.items()}
+print("pedidos:", len(todos), "| revisar:", {a: int(d.sum()) for a, d in dec.items()},
+      "| mesma decisão em %.0f%%" % (100 * (dec["champion"] == dec["challenger"]).mean()))
+=== md
+## 10.6 Promover e voltar atrás
+
+Trocar o modelo em produção é **mover um alias**. Nenhuma linha da API muda. E voltar atrás
+(*rollback*) é mover de novo.
+=== code
+cliente = MlflowClient()
+original = cliente.get_model_version_by_alias(MODELO, "champion").version
+desafiante = cliente.get_model_version_by_alias(MODELO, "challenger").version
+
+cliente.set_registered_model_alias(MODELO, "champion", desafiante)          # promove
+print("promovido:", requests.post(API + "/recarregar").json()["champion"]["descricao"])
+
+cliente.set_registered_model_alias(MODELO, "champion", original)            # rollback
+print("rollback: ", requests.post(API + "/recarregar").json()["champion"]["descricao"])
+=== md
+## 10.7 Quanto tempo leva?
+=== code
+tempos = []
+for _ in range(20):
+    ini = time.perf_counter(); requests.post(API + "/predict", json={"pedidos": pedidos[:1]}); tempos.append(time.perf_counter() - ini)
+print("mediana %.0f ms | pior %.0f ms" % (1000 * np.median(tempos), 1000 * max(tempos)))
+=== md
+## 10.8 A prova
+
+Ela compara a nota da API com a do modelo carregado direto do registry: têm que ser **idênticas**.
+=== code
+conferir(10)

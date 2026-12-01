@@ -1,0 +1,93 @@
+=== md
+# Etapa 6 — Regularização
+
+> Roteiro completo em `trilha/06_regularizacao/README.md`
+
+Regularizar é cobrar um preço pela complexidade, para o modelo aprender o padrão e não decorar o treino.
+=== code
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.base import clone
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+
+from liga import dados, validar, registrar_run, conferir, montar
+
+X, y = dados()
+def logistica(penalidade, C):
+    return montar(LogisticRegression(penalty=penalidade, C=C, solver="liblinear", max_iter=5000, random_state=0))
+=== md
+## 6.1 L1 e L2 na regressão logística
+
+| | Penaliza | Efeito |
+|---|---|---|
+| **L2** (ridge) | o quadrado dos coeficientes | encolhe todos |
+| **L1** (lasso) | o valor absoluto | **zera** os que não ajudam: seleciona features |
+
+`C` é o **inverso** da força: C pequeno = penalidade forte.
+=== code
+Cs = [0.01, 0.03, 0.1, 0.3, 1, 3, 10]
+linhas = []
+for pen in ["l1", "l2"]:
+    for C in Cs:
+        v = validar(logistica(pen, C), X, y, mostrar=False)
+        coef = clone(logistica(pen, C)).fit(X, y)[-1].coef_.ravel()
+        linhas.append({"pen": pen, "C": C, "ap": v.ap, "treino": v.treino_ap, "usadas": int((np.abs(coef) > 1e-6).sum()),
+                       "de": coef.size, "r": v})
+t = pd.DataFrame(linhas)
+t.drop(columns="r").round(3)
+=== code
+fig, eixos = plt.subplots(1, 2, figsize=(11, 3.2), sharey=True)
+for ax, pen in zip(eixos, ["l1", "l2"]):
+    d = t[t.pen == pen]
+    ax.plot(d.C, d.treino, "o-", color="#b3541e", label="no próprio treino")
+    ax.plot(d.C, d.ap, "o-", color="#2a6f97", label="fora da amostra")
+    ax.set_xscale("log"); ax.set_title(pen.upper() + "  (← mais forte   C   mais fraca →)", loc="left", fontsize=10)
+    ax.spines[["top", "right"]].set_visible(False)
+eixos[0].set_ylabel("AP"); eixos[0].legend(frameon=False); plt.show()
+=== md
+À direita, a penalidade quase não existe: o treino sobe e o fora da amostra **cai** — *overfitting*.
+À esquerda, ela é forte demais e os dois caem — *underfitting*. O ponto bom é o topo da linha azul.
+
+## 6.2 Nas árvores o botão é outro
+
+Boosting não tem coeficiente para encolher. A complexidade é profundidade × número de árvores ×
+passo de aprendizado.
+=== code
+arvores = {"sem freio (padrao)": {}, "profundidade 3": dict(max_depth=3),
+           "prof. 3 + passo 0.05": dict(max_depth=3, learning_rate=0.05, max_iter=100)}
+ra = {n: validar(montar(HistGradientBoostingClassifier(random_state=0, **k), escala=None), X, y, nome="%-22s" % n)
+      for n, k in arvores.items()}
+=== md
+O boosting sem freio tira nota quase perfeita no treino. Nota perfeita no treino não é elogio.
+
+## 6.3 O que o L1 manteve
+=== code
+m = clone(logistica("l1", 0.3)).fit(X, y)
+nomes = []
+for nome, bloco, _ in m["preparo"].transformers_:
+    if nome == "num":
+        imp = bloco[0]; nomes += list(imp.feature_names_in_) + ["falta_" + imp.feature_names_in_[i] for i in imp.indicator_.features_]
+    elif nome == "cat":
+        nomes += list(bloco[-1].get_feature_names_out(bloco.feature_names_in_))
+    elif nome == "te":
+        nomes += ["te_device_id"]
+coef = pd.Series(m[-1].coef_.ravel(), nomes)
+coef = coef[coef.abs() > 1e-6]
+print(len(coef), "de", len(nomes), "colunas")
+coef.reindex(coef.abs().sort_values(ascending=False).index).head(12).round(2).to_frame("coeficiente")
+=== md
+## 6.4 A escolha
+
+O melhor AP **fora da amostra** da tabela 6.1. Compare os números antes de rodar a célula.
+=== code
+melhor = t.loc[t.ap.idxmax()]
+print("escolhida: %s, C = %g, AP %.3f" % (melhor.pen, melhor.C, melhor.ap))
+registrar_run("regularizacao", etapa=6, resultado=melhor.r, params={"penalidade": melhor.pen, "C": "%g" % melhor.C})
+registrar_run("boosting_sem_freio", etapa=6, resultado=ra["sem freio (padrao)"])
+registrar_run("boosting_com_freio", etapa=6, resultado=ra["prof. 3 + passo 0.05"]);
+=== md
+## 6.5 A prova
+=== code
+conferir(6)

@@ -1,0 +1,69 @@
+# 6️⃣ Regularização
+
+> ⬅️ Anterior: [5. Normalização e padronização](../05_escala/README.md) · [README principal](../../README.md) · Etapa 6 de 12
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/06_regularizacao.ipynb` |
+| **Você constrói** | a curva de regularização e a escolha do C |
+| **A prova** | `make conferir e=6` |
+| **Tempo** | 40 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Regularizar é cobrar um preço pela complexidade. Sem preço, o modelo decora o treino
+(*overfitting*); caro demais, não aprende nada (*underfitting*).
+
+## 📺 Antes de começar (opcional)
+
+- [Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk&list=PLG3GQy8QFLFg)
+- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
+- [O que é Underfitting?](https://www.youtube.com/watch?v=phKYA4R_j88&list=PLG3GQy8QFLFg)
+- [Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra `06_regularizacao.ipynb`.
+2. Seção **6.1**: a tabela e o gráfico. Aponte no gráfico onde há *overfitting* e onde há *underfitting*.
+3. Seção **6.2**: o mesmo fenômeno nas árvores. Compare o AP no treino com o de fora.
+4. Seção **6.3**: as colunas que o L1 manteve. Fazem sentido para o negócio?
+5. Seção **6.4**: olhe a tabela, escolha o `C` **antes** de rodar a célula, e confira.
+6. Rode a **6.5**.
+
+## ✅ A prova
+
+```bash
+make conferir e=6
+```
+
+```text
+  ✅ run 'regularizacao': cv_ap = 0,573, como esperado
+  ✅ run 'boosting_sem_freio': cv_ap = 0,531, como esperado
+  ✅ run 'boosting_com_freio': cv_ap = 0,587, como esperado
+
+✅ Etapa 6 concluída!
+```
+
+(A saída acima está resumida nos itens principais.)
+
+## 🧪 Experimente errar
+
+Escolha o `C` de maior AP **no próprio treino**, e veja quanto isso custa fora da amostra.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `parâmetro C = ..., esperado 0.3` | O `C` foi escolhido por outra coluna: use o AP fora da amostra (`ap`) |
+| Travei | `make gabarito e=6` |
+
+## ✅ Antes de seguir
+
+* [ ] Sei a diferença entre L1 e L2
+* [ ] Sei por que `C` pequeno é penalidade forte
+* [ ] Sei ler *overfitting* e *underfitting* na curva
+* [ ] `make conferir e=6` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/07_modelos/README.md](../07_modelos/README.md)

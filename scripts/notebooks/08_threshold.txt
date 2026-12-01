@@ -1,0 +1,82 @@
+=== md
+# Etapa 8 — Threshold
+
+> Roteiro completo em `trilha/08_threshold/README.md`
+
+O modelo dá uma **nota**. Alguém precisa decidir a partir de que nota o pedido vai para revisão.
+Isso é uma decisão de **negócio**, e 0,5 quase nunca é a resposta.
+=== code
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.calibration import calibration_curve
+from sklearn.metrics import f1_score, precision_score, recall_score
+
+from liga import dados, validar, registrar_run, conferir, candidatos
+
+X, y = dados()
+r = validar(candidatos()["random_forest"], X, y, nome="campeão")
+=== md
+## 8.1 Use as notas fora da amostra
+
+Escolher o threshold com as notas do **próprio treino** seria escolher com um modelo que já viu a
+resposta. `r.oof` tem a nota que cada pedido recebeu de um modelo que **não** o viu. (O primeiro
+bloco nunca é validado; fica de fora.)
+=== code
+ok = ~np.isnan(r.oof)
+p, yy, valor = r.oof[ok], y[ok], X.valor_total.to_numpy()[ok]
+print(len(p), "pedidos,", yy.sum(), "fraudes")
+=== md
+## 8.2 Quatro critérios
+=== code
+REVISAO_CUSTO = 15.0          # R$ por pedido revisado (hipótese; troque pela sua)
+grade = np.round(np.arange(0.01, 0.95, 0.005), 3)
+
+def custo(t):                 # fraude que passou = perde o valor do pedido; revisar custa trabalho
+    return valor[(p < t) & (yy == 1)].sum() + REVISAO_CUSTO * (p >= t).sum()
+
+criterios = {"padrão 0,5": 0.5,
+             "melhor F1": grade[np.argmax([f1_score(yy, p >= t) for t in grade])],
+             "capacidade (10%)": np.quantile(p, 0.90),
+             "menor custo": grade[np.argmin([custo(t) for t in grade])]}
+tabela = pd.DataFrame({n: {"threshold": t, "precisão": precision_score(yy, p >= t), "recall": recall_score(yy, p >= t),
+                           "% revisado": 100 * (p >= t).mean(), "custo (R$ mil)": custo(t) / 1000}
+                       for n, t in criterios.items()}).T
+tabela.round(3)
+=== md
+* **0,5** deixa passar fraude demais: com 7% de fraude, poucas notas chegam lá.
+* **F1** equilibra precisão e recall como se um erro valesse o outro. Aqui não vale.
+* **Menor custo** manda revisar uma parte enorme dos pedidos. A conta está certa — revisar custa
+  R$ 15 e uma fraude custa milhares — mas a equipe **não existe** para isso.
+* **Capacidade** respeita o limite real: a equipe revisa 10% dos pedidos.
+
+A conta do custo serve para outra coisa: mostrar à diretoria quanto vale **aumentar a equipe**.
+=== code
+fig, ax = plt.subplots(figsize=(8, 3.2))
+ax.plot(grade, [precision_score(yy, p >= t, zero_division=0) for t in grade], color="#2a6f97", label="precisão")
+ax.plot(grade, [recall_score(yy, p >= t) for t in grade], color="#b3541e", label="recall")
+ax.axvline(criterios["capacidade (10%)"], color="#555", ls="--", label="capacidade 10%")
+ax.set_xlabel("threshold"); ax.legend(frameon=False); ax.spines[["top", "right"]].set_visible(False); plt.show()
+=== md
+## 8.3 A nota é uma probabilidade?
+
+Se entre os pedidos com nota 0,30 cerca de 30% são fraude, o modelo está **calibrado**.
+=== code
+real, dita = calibration_curve(yy, p, n_bins=8, strategy="quantile")
+pd.DataFrame({"nota média": dita, "fraude real": real}).round(3)
+=== md
+Leia a última linha: no topo, o modelo diz menos fraude do que existe — é cauteloso demais.
+
+Para **ordenar** pedidos a calibração não importa. Para fazer conta de dinheiro com a nota,
+importa muito. `class_weight="balanced"` é um jeito comum de estragá-la sem perceber.
+
+## 8.4 Registrar a decisão
+=== code
+t = float(criterios["capacidade (10%)"])
+registrar_run("threshold", etapa=8, params={"criterio": "capacidade", "modelo": "random_forest"},
+              metricas={"threshold": t, "precisao": float(precision_score(yy, p >= t)),
+                        "recall": float(recall_score(yy, p >= t)), "revisado": float((p >= t).mean())});
+=== md
+## 8.5 A prova
+=== code
+conferir(8)

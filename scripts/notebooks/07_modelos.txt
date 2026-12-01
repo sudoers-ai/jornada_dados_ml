@@ -1,0 +1,78 @@
+=== md
+# Etapa 7 — Modelagem: três famílias
+
+> Roteiro completo em `trilha/07_modelos/README.md`
+
+Mesmos dados, mesmo preparo, mesma régua. Só muda o modelo.
+=== code
+import inspect
+import numpy as np
+import pandas as pd
+from sklearn.inspection import permutation_importance
+
+import liga.pipeline
+from liga import dados, validar, registrar_run, conferir, candidatos
+
+X, y = dados()
+print(inspect.getsource(liga.pipeline.candidatos))
+=== md
+| Família | Como pensa | Forte em | Fraca em |
+|---|---|---|---|
+| **Logística** | soma pesos | explicar, calibrar, velocidade | interações que ninguém criou |
+| **Random forest** | vota entre árvores independentes | funciona bem quase sem ajuste | modelo grande |
+| **Gradient boosting** | cada árvore corrige a anterior | costuma ganhar com muito dado | decora com pouco dado |
+
+## 7.1 A comparação
+=== code
+r = {nome: validar(p, X, y, nome="%-14s" % nome) for nome, p in candidatos().items()}
+=== md
+## 7.2 A diferença é real?
+
+Lembre do **±** da etapa 1. Todos foram avaliados nas **mesmas** divisões, então dá para
+comparar divisão a divisão:
+=== code
+d = pd.DataFrame({n: v.ap_por_divisao for n, v in r.items()})
+d.index = ["divisão %d" % i for i in range(1, 6)]
+d.round(3)
+=== code
+campeao = max(r, key=lambda n: r[n].ap)
+for n in r:
+    if n != campeao:
+        dif = d[campeao] - d[n]
+        print("%s − %s: %+.3f em média | melhor em %d de 5 divisões" % (campeao, n, dif.mean(), (dif > 0).sum()))
+=== md
+Leia com honestidade: se o campeão não vence em **todas** as divisões, o que você tem é uma
+preferência, não uma certeza. Com 235 fraudes no treino é o que os dados permitem dizer. Por isso
+a etapa 9 registra **dois** modelos: o campeão (`@champion`) e o desafiante (`@challenger`).
+
+## 7.3 O que o campeão olha
+
+*Permutation importance*: embaralha uma coluna e mede quanto o AP cai. Treina nos primeiros 80% e
+mede nos 20% seguintes.
+=== code
+corte = int(len(X) * 0.8)
+m = candidatos()[campeao].fit(X.iloc[:corte], y[:corte])
+imp = permutation_importance(m, X.iloc[corte:], y[corte:], scoring="average_precision", n_repeats=5, random_state=0)
+pd.Series(imp.importances_mean, X.columns).sort_values(ascending=False).head(10).round(3).to_frame("queda do AP")
+=== md
+O `device_id` aparece na lista. Ele faz falta? Só há um jeito de saber — tirar:
+=== code
+from sklearn.base import clone
+from liga import montar
+sem = validar(montar(clone(candidatos()["random_forest"][-1]), escala=None, codificador=None), X, y, nome="random_forest sem device_id")
+print("com − sem, por divisão:", [round(a - b, 3) for a, b in zip(r["random_forest"].ap_por_divisao, sem.ap_por_divisao)])
+=== md
+Praticamente igual. *Importância* mede o quanto o modelo **usa** a coluna, e não o quanto ele
+**precisa** dela: sem o `device_id`, outras colunas contam a mesma história. É a resposta para a
+dúvida da etapa 4 — e um bom motivo para, num projeto seu, deixá-lo de fora.
+
+## 7.4 Registrar
+=== code
+for n, v in r.items():
+    registrar_run(n, etapa=7, resultado=v, pipeline=candidatos()[n], params={"familia": n}, tags={"campeao": str(n == campeao)})
+=== md
+No MLflow, marque os três runs e clique em **Compare**.
+
+## 7.5 A prova
+=== code
+conferir(7)

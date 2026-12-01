@@ -1,0 +1,69 @@
+# 3️⃣ Feature engineering
+
+> ⬅️ Anterior: [2. Imputação](../02_imputacao/README.md) · [README principal](../../README.md) · Etapa 3 de 12
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/03_feature_engineering.ipynb` |
+| **Você constrói** | oito features e uma ablação |
+| **A prova** | `make conferir e=3` |
+| **Tempo** | 40 minutos |
+
+## 🎯 Por que esta etapa existe
+
+O modelo só conhece o que você conta. Uma hipótese do negócio ("cartão clonado é usado de
+madrugada") vira uma coluna, e a régua da etapa 1 diz se ela ajudou.
+
+## 📺 Antes de começar (opcional)
+
+- [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro&list=PLG3GQy8QFLFg)
+- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
+- [Fazendo EDA no Titanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8&list=PLG3GQy8QFLFg)
+- [Fazendo EDA Avançado no Titanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra `03_feature_engineering.ipynb`.
+2. Seção **3.1**: o gráfico confirma ou desmente a equipe de risco?
+3. Seção **3.2**: leia o código de `criar_features`. Ele mora em `liga/features.py` porque a API vai usar o mesmo.
+4. Seção **3.3**: com e sem as features.
+5. Seção **3.4**: a ablação. Compare o ganho de `is_madrugada` **sozinha** com o ganho das oito **juntas**.
+6. Grave o run e rode a **3.5**.
+
+## ✅ A prova
+
+```bash
+make conferir e=3
+```
+
+```text
+  ✅ run 'features' gravado no MLflow
+  ✅ run 'features': cv_ap = 0,526, como esperado
+
+✅ Etapa 3 concluída!
+```
+
+(A saída acima está resumida nos itens principais.)
+
+## 🧪 Experimente errar
+
+Crie no notebook uma feature com a **taxa de fraude do cliente** calculada em `X` inteiro e valide. O número sobe? Explique por que ele mente.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `KeyError: 'dt_venda'` | `CriarFeatures()` tem que ser o **primeiro** passo do pipeline |
+| Mudei `liga/features.py` e nada mudou | Reinicie o kernel: **Kernel → Restart** |
+| Travei | `make gabarito e=3` |
+
+## ✅ Antes de seguir
+
+* [ ] Sei por que a hora vira seno e cosseno
+* [ ] Sei o que é uma interação e por que a logística precisa dela pronta
+* [ ] Sei por que mais features não é sempre melhor
+* [ ] `make conferir e=3` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/04_codificacao/README.md](../04_codificacao/README.md)

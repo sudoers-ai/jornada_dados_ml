@@ -1,0 +1,95 @@
+=== md
+# Etapa 2 — Imputação
+
+> Roteiro completo em `trilha/02_imputacao/README.md`
+
+A maioria dos modelos não aceita nulo. Mas antes de preencher é preciso perguntar:
+**por que este valor falta?**
+=== code
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from liga import dados, validar, registrar_run, conferir
+from liga.dados import NUMERICAS, BOOLEANAS, CATEGORICAS
+
+X, y = dados()
+=== md
+## 2.1 Onde falta, e o que a falta diz
+=== code
+linhas = []
+for c in X.columns[X.isna().any()]:
+    falta = X[c].isna()
+    linhas.append({"coluna": c, "% nulo": round(100 * falta.mean(), 1),
+                   "% fraude quando falta": round(100 * y[falta].mean(), 1),
+                   "% fraude quando existe": round(100 * y[~falta].mean(), 1)})
+pd.DataFrame(linhas)
+=== md
+Três histórias diferentes, com três nomes:
+
+| Coluna | Por que falta | Nome |
+|---|---|---|
+| `peso_kg` | a balança saiu do ar, ao acaso | **MCAR** — a falta não diz nada |
+| `valor_medio_pedido`, `dias_desde_ultimo_pedido` | é a 1ª compra do cliente | **MAR** — explicada por outra coluna (`qtd_pedidos_total = 0`) |
+| `dispositivo_modelo`, `dispositivo_sistema` | quem frauda por script não informa o aparelho | **MNAR** — a falta **é** o sinal |
+
+Cuidado com o `peso_kg`: as duas taxas diferem um pouco, mas são poucas linhas. Diferença
+pequena em grupo pequeno costuma ser acaso.
+
+## 2.2 A imputação mora dentro do pipeline
+
+A mediana é **aprendida** com dados. Se for calculada na tabela toda, antes de dividir, a
+validação já viu o futuro. Dentro do `Pipeline`, cada divisão aprende só com o seu treino.
+=== code
+def com(imputa_num, imputa_cat):
+    preparo = ColumnTransformer([
+        ("num", make_pipeline(imputa_num, StandardScaler()), NUMERICAS + BOOLEANAS),
+        ("cat", make_pipeline(imputa_cat, OneHotEncoder(handle_unknown="ignore", sparse_output=False)), CATEGORICAS),
+    ])
+    return Pipeline([("preparo", preparo), ("modelo", LogisticRegression(max_iter=2000))])
+
+moda = SimpleImputer(strategy="most_frequent")
+desconhecido = SimpleImputer(strategy="constant", fill_value="desconhecido")
+=== md
+(O `OneHotEncoder` e o `StandardScaler` são assunto das etapas 4 e 5; aqui só permitem usar
+todas as colunas.)
+
+## 2.3 As estratégias, lado a lado
+=== code
+tentativas = {
+    "media      + moda":         (SimpleImputer(strategy="mean"), moda),
+    "mediana    + moda":         (SimpleImputer(strategy="median"), moda),
+    "mediana    + desconhecido": (SimpleImputer(strategy="median"), desconhecido),
+    "med.+indic + desconhecido": (SimpleImputer(strategy="median", add_indicator=True), desconhecido),
+}
+resultados = {nome: validar(com(*t), X, y, nome=nome) for nome, t in tentativas.items()}
+=== md
+* **Média ou mediana** nas numéricas: praticamente igual. A mediana é a escolha segura, porque
+  um pedido de valor absurdo não a arrasta.
+* **Moda ou "desconhecido"** nas categóricas: a moda troca "não informou o aparelho" por "usou o
+  aparelho mais comum" e **apaga o sinal MNAR**. O "desconhecido" o preserva.
+* **Indicador**: uma coluna 0/1 por coluna com nulo. Aqui não mudou nada: quem é 1ª compra já
+  aparece em `qtd_pedidos_total = 0`. Fica por segurança, e custa pouco.
+
+O ganho do "desconhecido" é **pequeno**, menor que o ± da linha. Ele é consistente? Divisão a divisão:
+=== code
+a = resultados["mediana    + desconhecido"].ap_por_divisao
+b = resultados["mediana    + moda"].ap_por_divisao
+print("desconhecido − moda, por divisão:", [round(i - j, 3) for i, j in zip(a, b)])
+=== md
+Ganha nas **cinco** divisões. É pequeno porque só 4% dos pedidos estão sem aparelho (o sinal é
+forte **neles**, veja 2.1), mas é consistente. Guarde o método: comparar **divisão a divisão**
+diz mais do que comparar duas médias com um ± enorme.
+=== code
+registrar_run("imputacao_moda", etapa=2, resultado=resultados["mediana    + moda"],
+              params={"num": "mediana", "cat": "moda"})
+registrar_run("imputacao", etapa=2, resultado=resultados["med.+indic + desconhecido"],
+              pipeline=com(*tentativas["med.+indic + desconhecido"]),
+              params={"num": "mediana+indicador", "cat": "desconhecido"});
+=== md
+## 2.4 A prova
+=== code
+conferir(2)

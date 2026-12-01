@@ -1,6 +1,6 @@
 # 5️⃣ Normalização e padronização
 
-> ⬅️ Anterior: [4. Codificação: OHE e TE-OOF](../04_codificacao/README.md) · [README principal](../../README.md) · Etapa 5 de 12
+> ⬅️ Anterior: [4. Codificação: OHE e TE-OOF](../04_codificacao/README.md) · [README principal](../../README.md) · Etapa 5 de 11
 
 | | |
 |---|---|

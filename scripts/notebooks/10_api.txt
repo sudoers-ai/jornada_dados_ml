@@ -13,7 +13,7 @@ import numpy as np
 import requests
 from mlflow import MlflowClient
 
-from liga import pedidos_novos, conferir, MODELO
+from liga import pedidos_novos, registrar_run, conferir, MODELO
 
 API = os.environ["API_URL"]
 print("no navegador: http://localhost:%s/docs" % os.environ["PORTA_API"])
@@ -31,7 +31,8 @@ requests.post(API + "/recarregar").json()
 novos = pedidos_novos()
 pedidos = json.loads(novos.head(5).to_json(orient="records", date_format="iso"))
 print(json.dumps(pedidos[0], indent=1, ensure_ascii=False))
-requests.post(API + "/predict", json={"pedidos": pedidos}).json()
+resposta = requests.post(API + "/predict", json={"pedidos": pedidos}).json()
+resposta
 === md
 ## 10.3 Uma compra suspeita
 
@@ -76,10 +77,12 @@ original = cliente.get_model_version_by_alias(MODELO, "champion").version
 desafiante = cliente.get_model_version_by_alias(MODELO, "challenger").version
 
 cliente.set_registered_model_alias(MODELO, "champion", desafiante)          # promove
-print("promovido:", requests.post(API + "/recarregar").json()["champion"]["descricao"])
+promovida = requests.post(API + "/recarregar").json()["champion"]
+print("promovido:", promovida["descricao"])
 
 cliente.set_registered_model_alias(MODELO, "champion", original)            # rollback
-print("rollback: ", requests.post(API + "/recarregar").json()["champion"]["descricao"])
+voltou = requests.post(API + "/recarregar").json()["champion"]
+print("rollback: ", voltou["descricao"])
 === md
 ## 10.7 Quanto tempo leva?
 === code
@@ -88,8 +91,23 @@ for _ in range(20):
     ini = time.perf_counter(); requests.post(API + "/predict", json={"pedidos": pedidos[:1]}); tempos.append(time.perf_counter() - ini)
 print("mediana %.0f ms | pior %.0f ms" % (1000 * np.median(tempos), 1000 * max(tempos)))
 === md
-## 10.8 A prova
+## 10.8 Registre o que a API respondeu
 
-Ela compara a nota da API com a do modelo carregado direto do registry: têm que ser **idênticas**.
+O teste da API também é uma tentativa: guarde no MLflow que versão respondeu, com que nota, e que
+versão estava no ar em cada lado da promoção.
+=== code
+notas = np.array([x["probabilidade"] for x in resp["champion"]["resultados"]])
+registrar_run("api", etapa=10,
+              params={"versao": resp["champion"]["versao"], "desafiante": resp["challenger"]["versao"],
+                      "promovida": promovida["versao"], "voltou": voltou["versao"],
+                      "pedido_invalido": ruim.status_code},
+              metricas={"pedidos": len(notas), "nota_media": float(notas.mean()),
+                        "nota_primeiro": resposta["resultados"][0]["probabilidade"],
+                        "mesma_decisao": float((dec["champion"] == dec["challenger"]).mean())});
+=== md
+## 10.9 A prova
+
+Ela confere o run que você acabou de gravar e compara a nota da API com a do modelo carregado direto
+do registry: têm que ser **idênticas**.
 === code
 conferir(10)

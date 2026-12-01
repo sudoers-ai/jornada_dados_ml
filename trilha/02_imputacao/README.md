@@ -1,6 +1,6 @@
 # 2️⃣ Imputação
 
-> ⬅️ Anterior: [1. O problema e a régua](../01_o_problema_e_a_regua/README.md) · [README principal](../../README.md) · Etapa 2 de 12
+> ⬅️ Anterior: [1. O problema e a régua](../01_o_problema_e_a_regua/README.md) · [README principal](../../README.md) · Etapa 2 de 11
 
 | | |
 |---|---|

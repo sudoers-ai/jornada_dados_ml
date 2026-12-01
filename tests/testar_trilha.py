@@ -8,8 +8,8 @@ Ferramenta de quem MANTEM o repositorio:
     make testar-trilha args=--gerar-referencia     (regrava liga/referencia.json)
 
 Os notebooks originais NAO sao alterados. Antes, apaga o trabalho no MLflow
-(experimento e modelo `antifraude`). Falha se uma celula der erro ou se uma
-conferencia nao fechar.
+(experimento e modelo `antifraude`). Falha se uma celula der erro, se uma
+conferencia nao fechar ou se ela passar ANTES de o notebook da etapa rodar.
 """
 import os
 import subprocess
@@ -32,6 +32,9 @@ def main():
     salvar, gerar = "--salvar" in sys.argv, "--gerar-referencia" in sys.argv
     limpar()
     for n, _, _ in ETAPAS:
+        if conferiu(n):
+            print("%s❌ a prova da etapa %d passa antes de o notebook rodar%s" % (R, n, F))
+            return 1
         inicio = time.time()
         nb = nbformat.read(os.path.join(RAIZ, notebook(n)), as_version=4)
         try:

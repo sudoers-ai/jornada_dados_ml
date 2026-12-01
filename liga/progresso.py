@@ -11,8 +11,8 @@ def _comecou(cliente, n):
     try:
         if n <= 8:
             return any(ultimo_run(cliente, n, nome) for nome in referencia()[str(n)])
-        if n == 11:
-            return bool(ultimo_run(cliente, 11, "monitoramento"))
+        if n in (10, 11):
+            return bool(ultimo_run(cliente, n, {10: "api", 11: "monitoramento"}[n]))
         if n == 9:
             return bool(cliente.search_model_versions("name = '%s'" % MODELO))
     except Exception:               # noqa: BLE001

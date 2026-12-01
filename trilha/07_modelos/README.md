@@ -1,6 +1,6 @@
 # 7️⃣ Modelagem: três famílias
 
-> ⬅️ Anterior: [6. Regularização](../06_regularizacao/README.md) · [README principal](../../README.md) · Etapa 7 de 12
+> ⬅️ Anterior: [6. Regularização](../06_regularizacao/README.md) · [README principal](../../README.md) · Etapa 7 de 11
 
 | | |
 |---|---|

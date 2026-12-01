@@ -1,6 +1,6 @@
 # 8️⃣ Threshold
 
-> ⬅️ Anterior: [7. Modelagem: três famílias](../07_modelos/README.md) · [README principal](../../README.md) · Etapa 8 de 12
+> ⬅️ Anterior: [7. Modelagem: três famílias](../07_modelos/README.md) · [README principal](../../README.md) · Etapa 8 de 11
 
 | | |
 |---|---|

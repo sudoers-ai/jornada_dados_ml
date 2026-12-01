@@ -63,7 +63,7 @@ derruba:     ## para os containers (MANTEM os dados e o seu trabalho)
 	$(DC) down
 
 limpar:      ## para tudo e APAGA o banco e o MLflow (os notebooks continuam)
-	$(DC) down -v
+	@SIM=$(SIM) bash scripts/limpar.sh
 
 logs:        ## segue os logs de um servico (make logs s=api)
 	$(DC) logs -f $(s)

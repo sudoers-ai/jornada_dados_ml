@@ -18,7 +18,7 @@
 | `make recomecar` | `python -m liga.limpar` | apaga os **seus** runs e versões |
 | `make carregar args=--limpar` | `carga/carregar.sh --limpar` | recarrega o banco do zero |
 | `make derruba` | `docker compose down` | para tudo, **mantendo** o trabalho |
-| `make limpar` | `docker compose down -v` | para tudo e **apaga** banco e MLflow |
+| `make limpar` | `bash scripts/limpar.sh` (`docker compose down -v`) | mostra o que vai apagar, pede `APAGAR` e **apaga** banco e MLflow |
 | `make consertar` | `docker compose up -d --force-recreate` | recria containers, sem apagar dados |
 | `make diagnostico` | `bash scripts/diagnostico.sh` | relatório para o instrutor |
 | `make notebooks` | `scripts/gerar_notebooks.py` | manutenção: gera os `.ipynb` |

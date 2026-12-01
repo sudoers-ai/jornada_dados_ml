@@ -1,6 +1,6 @@
 # 1️⃣ O problema e a régua
 
-> ⬅️ Anterior: [README principal](../../README.md) · [README principal](../../README.md) · Etapa 1 de 12
+> ⬅️ Anterior: [README principal](../../README.md) · [README principal](../../README.md) · Etapa 1 de 11
 
 | | |
 |---|---|

@@ -24,6 +24,12 @@ Reinicie o kernel (**Kernel → Restart and Run All**).
 
 **Estraguei um notebook.** `git checkout notebooks/04_codificacao.ipynb`.
 
+**O `git pull` recusou por causa de um notebook que eu salvei.** Guarde a sua cópia e volte o original: os
+comandos estão em [Atualizar o repositório](../README.md#-atualizar-o-repositório).
+
+**Já tinha feito a etapa 10 e ela voltou a ficar pendente.** A prova passou a pedir o run `api`. Rode de
+novo o notebook da etapa 10 (leva um minuto).
+
 **Por que não usar stages (Staging/Production)?** O MLflow os aposentou em favor dos aliases.
 
 **Por que o modelo é salvo em `skops`, e não em `pickle`?** Um `pickle` pode executar código ao ser

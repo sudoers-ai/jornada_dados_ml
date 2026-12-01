@@ -17,7 +17,7 @@ existe se a etapa deu certo.
 | 7 | `make conferir e=7` | random forest 0,617 |
 | 8 | `make conferir e=8` | threshold 0,178 |
 | 9 | `make conferir e=9` | duas versões com alias e threshold; AP no teste 0,757 |
-| 10 | `make conferir e=10` | a nota da API igual à do modelo carregado do registry |
+| 10 | `make conferir e=10` | a nota da API igual à do modelo carregado do registry, e o run `api` |
 | 11 | `make conferir e=11` | run `monitoramento` e versão `@candidato` |
 | fim | `make progresso` | `11 de 11 etapas concluídas` |
 

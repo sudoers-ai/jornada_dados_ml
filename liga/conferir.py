@@ -16,7 +16,9 @@ A conferencia olha o ESTADO, nao o que voce digitou:
   etapa 9        o Model Registry: versoes, aliases, threshold, e se o modelo
                  carrega e preve.
   etapa 10       a API: esta no ar, serve a versao certa e devolve a mesma
-                 probabilidade que o modelo da quando carregado direto.
+                 probabilidade que o modelo da quando carregado direto. E o run
+                 'api', que guarda o que VOCE viu a API responder (a etapa 9
+                 ja deixa a API pronta: sem ele, pular a 10 passaria).
   etapa 11       o run de monitoramento e a versao retreinada (@candidato).
 """
 import json
@@ -256,6 +258,45 @@ def _etapa_10(rel, cliente):
             rel.ok("/predict?alias=challenger responde com a versão %s" % outro.json().get("versao"))
         else:
             rel.erro("/predict?alias=challenger voltou %d" % outro.status_code)
+    _run_da_api(rel, cliente, mv)
+
+
+def _run_da_api(rel, cliente, campeao):
+    """O run 'api' (secao 10.8): as notas, o desafiante em sombra, a promocao e o rollback."""
+    import mlflow
+    from liga.dados import pedidos_novos
+    run = ultimo_run(cliente, 10, "api")
+    if run is None:
+        rel.erro("falta o run 'api' (com a tag etapa=10) no experimento %s" % EXPERIMENTO,
+                 "ele é gravado na seção 10.8 do notebook %s" % notebook(10))
+        return
+    p, m = run.data.params, run.data.metrics
+    faltam = [k for k in ("versao", "desafiante", "promovida", "voltou", "pedido_invalido") if k not in p]
+    faltam += [k for k in ("nota_media", "nota_primeiro") if k not in m]
+    if faltam:
+        rel.erro("run 'api': falta %s" % ", ".join(faltam), "rode a seção 10.8 como está no roteiro")
+        return
+    if p["pedido_invalido"] != "422":
+        rel.erro("run 'api': o pedido inválido voltou %s, e devia voltar 422" % p["pedido_invalido"],
+                 "rode a seção 10.4 antes da 10.8")
+    if p["versao"] == p["desafiante"] or p["promovida"] != p["desafiante"] or p["voltou"] != p["versao"]:
+        rel.erro("run 'api': a promoção e o rollback não fecham (no ar: %s; promovida: %s; voltou: %s)"
+                 % (p["versao"], p["promovida"], p["voltou"]), "rode a 10.5, a 10.6 e a 10.8, nesta ordem")
+    else:
+        rel.ok("run 'api': a versão %s foi promovida e o rollback devolveu a %s" % (p["promovida"], p["voltou"]))
+    try:
+        notas = mlflow.sklearn.load_model("models:/%s/%s" % (MODELO, p["versao"])).predict_proba(pedidos_novos())[:, 1]
+    except Exception as e:          # noqa: BLE001
+        rel.erro("run 'api': não consegui carregar a versão %s: %s" % (p["versao"], str(e).splitlines()[0][:120]),
+                 "refez a etapa 9? rode o notebook da etapa 10 de novo")
+        return
+    if abs(m["nota_media"] - notas.mean()) > 1e-6 or abs(m["nota_primeiro"] - notas[0]) > 1e-6:
+        rel.erro("run 'api': as notas gravadas não são as que a versão %s dá aos pedidos novos" % p["versao"],
+                 "rode o notebook inteiro: Kernel → Restart and Run All")
+    else:
+        rel.ok("run 'api': as notas gravadas são as da versão %s (média %s)" % (p["versao"], _f(m["nota_media"])))
+    if p["versao"] != str(campeao.version):
+        rel.aviso("o run 'api' é da versão %s, e o @champion agora é a %s" % (p["versao"], campeao.version))
 
 
 def _etapa_11(rel, cliente):

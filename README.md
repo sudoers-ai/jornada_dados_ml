@@ -184,6 +184,26 @@ make conferir        # todas
 | Runs e versões no MLflow | ficam | **apagados** | **apagados** |
 | Data Warehouse | fica | fica | **apagado** (o `make subir` recarrega) |
 
+### 🔄 Atualizar o repositório
+
+```bash
+git pull --ff-only
+```
+
+Se o Git responder `Your local changes to the following files would be overwritten by merge`, você
+salvou um notebook que também mudou aqui. Guarde a sua cópia, volte os originais e atualize:
+
+```bash
+mkdir -p entregas
+cp -r notebooks "entregas/notebooks_$(date +%F_%H%M)"
+git checkout -- notebooks
+git pull --ff-only
+```
+
+A pasta `entregas/` é sua: o Git a ignora. Os runs e as versões ficam no MLflow, e não nos notebooks:
+o seu placar não muda, a não ser que a prova de uma etapa tenha mudado. Nesse caso, o `make conferir`
+diz o que falta.
+
 ---
 
 ## 🗂️ Estrutura do projeto

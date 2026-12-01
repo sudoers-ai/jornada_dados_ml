@@ -1,6 +1,6 @@
 # 🔟 A API
 
-> ⬅️ Anterior: [9. Prova final e registro](../09_registro/README.md) · [README principal](../../README.md) · Etapa 10 de 12
+> ⬅️ Anterior: [9. Prova final e registro](../09_registro/README.md) · [README principal](../../README.md) · Etapa 10 de 11
 
 | | |
 |---|---|
@@ -29,7 +29,8 @@ com o **mesmo** pipeline do treino.
 6. Seções **10.2 a 10.4**: notas, um pedido suspeito e o contrato de entrada.
 7. Seção **10.5**: o desafiante em sombra.
 8. Seção **10.6**: promova e volte atrás. Quantas linhas da API mudaram?
-9. Rode a **10.8**.
+9. Seções **10.7 e 10.8**: o tempo de resposta e o run `api`, que guarda o que a API respondeu.
+10. Rode a **10.9**.
 
 ## ✅ A prova
 
@@ -42,6 +43,7 @@ make conferir e=10
   ✅ /predict: 25 pedidos, mesma probabilidade do modelo carregado do registry
   ✅ /predict: a decisão 'revisar' usa o threshold da versão (0,178)
   ✅ pedido inválido é recusado com 422 (o contrato de entrada funciona)
+  ✅ run 'api': a versão 2 foi promovida e o rollback devolveu a 1
 
 ✅ Etapa 10 concluída!
 ```
@@ -59,6 +61,8 @@ Em `api/app.py`, troque `arrumar(...)` por nada (`X = quadro.reindex(columns=COL
 | `503` e *nenhuma versão tem o alias* | Faça a etapa 9 e chame `POST /recarregar` |
 | A API serve a versão antiga | Ela lê o registry ao subir: chame `POST /recarregar` |
 | A API não responde | Erro de digitação no `api/app.py`? Veja `make logs s=api` |
+| Falta o run `api` | Rode a seção 10.8 do notebook |
+| A promoção e o rollback não fecham | Rode a 10.5, a 10.6 e a 10.8, nesta ordem |
 | Travei | `make gabarito e=10` |
 
 ## ✅ Antes de seguir

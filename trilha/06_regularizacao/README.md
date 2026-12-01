@@ -1,6 +1,6 @@
 # 6️⃣ Regularização
 
-> ⬅️ Anterior: [5. Normalização e padronização](../05_escala/README.md) · [README principal](../../README.md) · Etapa 6 de 12
+> ⬅️ Anterior: [5. Normalização e padronização](../05_escala/README.md) · [README principal](../../README.md) · Etapa 6 de 11
 
 | | |
 |---|---|

@@ -271,6 +271,14 @@ O [Curso do Data Science até o Machine Learning](https://www.youtube.com/playli
 - [Aula 14 - Fazendo EDA Avançado no Titanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg&list=PLG3GQy8QFLFg)  
 - [Aula 15 - Conclusão do módulo](https://www.youtube.com/watch?v=8L0hqH0yGOw&list=PLG3GQy8QFLFg)  
 
+**📖 Artigos**
+
+Para ler com calma, no Medium, ou assistir na playlist
+[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
+
+- [A Era da Previsão](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f): da estatística aos modelos preditivos · [📺 vídeo](https://www.youtube.com/watch?v=PoTFlvq7Meo&list=PLN6BLxkzCZuM)
+- [A Era da Inteligência](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c): das regras ao aprendizado de máquina
+
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
 ---

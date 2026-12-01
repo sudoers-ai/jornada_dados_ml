@@ -13,8 +13,11 @@
 | [`jornada_dados_modelagem`](https://github.com/sudoers-ai/jornada_dados_modelagem) | modelagem transacional e dimensional | constrói o DW |
 | [`jornada_dados_modelagem_ds`](https://github.com/sudoers-ai/jornada_dados_modelagem_ds) | a tabela de treino | constrói a `ds_pedido_fraude` que este repositório **recebe** |
 
-Todos usam o mesmo universo, com a mesma semente: o pedido 1 é o mesmo pedido em todos. Não há
-dependência: cada um carrega a sua cópia do gerador.
+`jornada_dados_nosql`, `jornada_dados_modelagem`, `jornada_dados_modelagem_ds` e este usam o mesmo
+gerador, com a mesma semente: o pedido 1 é o mesmo pedido nos quatro. Não há dependência: cada um
+carrega a sua cópia do gerador. Os outros trazem a própria carga, então não conte com os mesmos ids.
+(O `jornada_dados` só passa a ter os mesmos depois da carga opcional do `jornada_dados_nosql`, que
+**apaga** a base de lá.)
 
 **Uma diferença para reparar.** Em `jornada_dados_modelagem_ds`, a avaliação da tabela de fraude mede AP 0,736 no
 teste com um boosting fixo. A etapa 9 daqui mede 0,757. Os números **não** são diretamente

@@ -194,7 +194,7 @@ notebooks/     um notebook por etapa
 liga/          o código da disciplina (dados, validação, features, codificação, pipeline, conferência)
 api/           a API (FastAPI) e um pedido de exemplo
 carga/         do gerador ao Data Warehouse e à tabela ml.pedidos
-gerador/       o universo da Liga Sudoers (o mesmo, com a mesma semente, em toda a Jornada)
+gerador/       o universo da Liga Sudoers (o mesmo gerador e a mesma semente dos repositórios NoSQL e de modelagem)
 docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
 ```
 

@@ -2,8 +2,8 @@
 
 > ⬅️ [README principal](../README.md)
 
-Os dados são **sintéticos**: o universo da Liga Sudoers, gerado com a mesma semente em toda a Jornada.
-Nenhuma pessoa é real. As datas são fixas (a "foto" é de 01/09/2026), para que os números do roteiro
+Os dados são **sintéticos**: o universo da Liga Sudoers, com o mesmo gerador e a mesma semente dos
+repositórios NoSQL e de modelagem. Nenhuma pessoa é real. As datas são fixas (a "foto" é de 01/09/2026), para que os números do roteiro
 sejam sempre os mesmos.
 
 ```text

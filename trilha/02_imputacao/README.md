@@ -16,6 +16,7 @@ falta?* Um nulo pode ser acaso (MCAR), consequência de outra coluna (MAR) ou o 
 
 ## 📺 Antes de começar (opcional)
 
+- [Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk&list=PLG3GQy8QFLFg)
 - [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg)
 - [A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg)
 - [O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4&list=PLG3GQy8QFLFg)

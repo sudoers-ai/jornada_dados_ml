@@ -17,6 +17,8 @@ Esta etapa constrói a régua que vai medir todas as outras.
 
 ## 📺 Antes de começar (opcional)
 
+- [Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4&list=PLG3GQy8QFLFg)
+- [Validação Cruzada (módulo de Machine Learning)](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)
 - [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg)
 - [Ciclo de Vida do Data Science](https://www.youtube.com/watch?v=blE14BGlMhk&list=PLG3GQy8QFLFg)
 - [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)

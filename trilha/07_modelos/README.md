@@ -16,6 +16,8 @@ diferença entre eles é **real**.
 
 ## 📺 Antes de começar (opcional)
 
+- [Modelos para Classificação](https://www.youtube.com/watch?v=yz82wIKvYn4&list=PLG3GQy8QFLFg)
+- [O que são modelos ensemble?](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)
 - [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)
 - [Interpretabilidade](https://www.youtube.com/watch?v=lQ6IwXyVeA4&list=PLG3GQy8QFLFg)
 - [Interpretabilidade Hands-on](https://www.youtube.com/watch?v=P6CL2bVlg98&list=PLG3GQy8QFLFg)

@@ -271,6 +271,26 @@ O [Curso do Data Science até o Machine Learning](https://www.youtube.com/playli
 - [Aula 14 - Fazendo EDA Avançado no Titanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg&list=PLG3GQy8QFLFg)  
 - [Aula 15 - Conclusão do módulo](https://www.youtube.com/watch?v=8L0hqH0yGOw&list=PLG3GQy8QFLFg)  
 
+**Machine Learning: do zero ao pipeline** (o módulo mais novo: uma aula para cada peça do pipeline desta disciplina)
+- [Aula 01 - Tipos de IA](https://www.youtube.com/watch?v=xDhakhbbuks&list=PLG3GQy8QFLFg)  
+- [Aula 02 - Libs para Machine Learning](https://www.youtube.com/watch?v=OqajKJcZ8II&list=PLG3GQy8QFLFg)  
+- [Aula 03 - Instance-Model vs Model-Based](https://www.youtube.com/watch?v=gs-KBy03NlI&list=PLG3GQy8QFLFg)  
+- [Aula 04 - O que são modelos ensemble?](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)  
+- [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M&list=PLG3GQy8QFLFg)  
+- [Aula 07 - Paradigmas de Aprendizado](https://www.youtube.com/watch?v=wXS2qouc3_s&list=PLG3GQy8QFLFg)  
+- [Aula 08 - Sistemas de recomendação](https://www.youtube.com/watch?v=fnhTXwmEBhM&list=PLG3GQy8QFLFg)  
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo&list=PLG3GQy8QFLFg)  
+- [Aula 10 - Um exemplo de como usar Machine Learning](https://www.youtube.com/watch?v=60SCiVw-p8s&list=PLG3GQy8QFLFg)  
+- [Aula 11 - Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4&list=PLG3GQy8QFLFg)  
+- [Aula 12 - Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk&list=PLG3GQy8QFLFg)  
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)  
+- [Aula 14 - Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs&list=PLG3GQy8QFLFg)  
+- [Aula 15 - Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8&list=PLG3GQy8QFLFg)  
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)  
+- [Aula 17 - Modelos para Classificação](https://www.youtube.com/watch?v=yz82wIKvYn4&list=PLG3GQy8QFLFg)  
+- [Aula 18 - Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ&list=PLG3GQy8QFLFg)  
+- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ&list=PLG3GQy8QFLFg)  
+
 **📖 Artigos**
 
 Para ler com calma, no Medium, ou assistir na playlist

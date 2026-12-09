@@ -16,6 +16,7 @@ decisão de **negócio**, e não um parâmetro do modelo.
 
 ## 📺 Antes de começar (opcional)
 
+- [Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ&list=PLG3GQy8QFLFg)
 - [Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg)
 - [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg)
 

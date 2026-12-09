@@ -23,6 +23,7 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 | **Feature engineering** | "O que eu sei do negócio que o modelo não sabe?" |
 | **Codificação** (OHE, TE-OOF) | "Como uso uma categoria sem entregar a resposta?" |
 | **Normalização e padronização** | "Que modelos precisam de escala?" |
+| **Redução de dimensionalidade** (PCA) | "Preciso de todas estas colunas?" |
 | **Regularização** (L1, L2, árvores) | "O modelo aprendeu ou decorou?" |
 | **Modelagem** | "A diferença entre estes modelos é real?" |
 | **Threshold** | "A partir de que nota a empresa age?" |
@@ -157,7 +158,7 @@ Leia o **roteiro**, depois abra o **notebook**. Siga na ordem: cada etapa usa a 
 | 2 | [Imputação](./trilha/02_imputacao/README.md) | `02_imputacao` | o bloco de imputação do pipeline | `make conferir e=2` |
 | 3 | [Feature engineering](./trilha/03_feature_engineering/README.md) | `03_feature_engineering` | oito features e uma ablação | `make conferir e=3` |
 | 4 | [Codificação: OHE e TE-OOF](./trilha/04_codificacao/README.md) | `04_codificacao` | o target encoding sem vazamento | `make conferir e=4` |
-| 5 | [Normalização e padronização](./trilha/05_escala/README.md) | `05_escala` | a escolha da escala, com prova | `make conferir e=5` |
+| 5 | [Normalização e padronização](./trilha/05_escala/README.md) | `05_escala` | a escolha da escala, com prova, e um teste de PCA | `make conferir e=5` |
 | 6 | [Regularização](./trilha/06_regularizacao/README.md) | `06_regularizacao` | a curva de regularização e a escolha do C | `make conferir e=6` |
 | 7 | [Modelagem: três famílias](./trilha/07_modelos/README.md) | `07_modelos` | a comparação e a escolha do campeão | `make conferir e=7` |
 | 8 | [Threshold](./trilha/08_threshold/README.md) | `08_threshold` | a decisão de negócio | `make conferir e=8` |

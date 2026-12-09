@@ -35,6 +35,13 @@ olha para trás; o teste é o fim da linha do tempo.
 `montar(modelo, escala=None)` desliga a escala para as árvores. O resto é igual. Uma árvore só
 pergunta "é maior que X?", e a resposta não muda com a régua.
 
+## Por que o PCA não entra no modelo final
+
+Na seção 5.5, guardar 95% da variância corta mais da metade das colunas e o AP fica igual. Mas o
+modelo passa a falar em componentes, e as etapas 6 (pesos), 7 (importância) e 11 (drift) leem as
+colunas pelo nome. Com tão poucas colunas, os nomes valem mais. E o PCA escolhe pela variância, não
+pela fraude: quem corta colunas olhando o sinal é a L1 da etapa 6.
+
 ## O que fica de fora, de propósito
 
 Busca automática de hiperparâmetros, reamostragem (SMOTE), redes neurais e *feature store* online.

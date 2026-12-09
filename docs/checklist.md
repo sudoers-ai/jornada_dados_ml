@@ -43,6 +43,7 @@
 * [ ] Sei a diferença entre normalizar e padronizar
 * [ ] Sei que modelos precisam de escala e por quê
 * [ ] Sei por que comparar escalas com um `C` fixo engana
+* [ ] Sei o que o PCA faz, por que ele vem depois da escala e por que variância não é sinal
 * [ ] `make conferir e=5` deu ✅
 
 ## 6) [Regularização](../trilha/06_regularizacao/README.md)

@@ -7,11 +7,14 @@
 === code
 import warnings
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from sklearn.base import clone
+from sklearn.decomposition import PCA
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import MinMaxScaler, RobustScaler, StandardScaler
 
@@ -84,6 +87,95 @@ A escala também se **aprende** (média, desvio): por isso fica dentro do pipeli
 for e, run in [("sem escala", "escala_sem"), ("normalizacao", "escala_normalizacao"), ("padronizacao", "escala")]:
     registrar_run(run, etapa=5, resultado=r[("logistica", e)], params={"modelo": "logistica", "escala": e})
 === md
-## 5.5 A prova
+## 5.5 Redução de dimensionalidade: PCA
+
+Depois do preparo, cada pedido virou dezenas de colunas: as numéricas, os indicadores de nulo, uma
+coluna por categoria do OHE e o target encoding. Várias andam juntas, como `qtd_pedidos_total` e
+`qtd_pedidos_30d`. O **PCA** (*Principal Component Analysis*) troca as colunas por **componentes**:
+combinações delas, em ordem de quanta variância cada um explica. Ficar só com os primeiros reduz a
+dimensão perdendo pouca informação.
+
+O PCA mede variância, por isso vem **depois** da escala: sem ela, o `valor_total` sozinho seria quase
+todo o primeiro componente. `PCA(n_components=0.95)` acha o **menor** número de componentes que
+guarda 95% da variância.
+=== code
+preparo = montar(LogisticRegression())[:-1]          # o pipeline sem o modelo: features e preparo
+Xp = preparo.fit_transform(X, y)
+pca = PCA(n_components=0.95, random_state=42).fit(Xp)
+print("colunas depois do preparo:", Xp.shape[1])
+print("componentes que guardam 95%% da variância: %d (%.1f%%)"
+      % (pca.n_components_, 100 * pca.explained_variance_ratio_.sum()))
+=== md
+### A variância acumulada
+
+Cada ponto soma a variância de mais um componente. A linha tracejada é 95%; a pontilhada, quantos
+componentes são precisos para chegar nela.
+=== code
+acumulada = np.cumsum(PCA().fit(Xp).explained_variance_ratio_)
+fig, ax = plt.subplots(figsize=(7, 3))
+ax.plot(range(1, len(acumulada) + 1), acumulada, marker="o", markersize=3, color="#2a6f97")
+ax.axhline(0.95, ls="--", color="grey"); ax.axvline(pca.n_components_, ls=":", color="grey")
+ax.set_xlabel("número de componentes"); ax.set_ylabel("variância acumulada")
+ax.spines[["top", "right"]].set_visible(False); plt.tight_layout(); plt.show()
+=== md
+### Em duas dimensões, a fraude aparece?
+=== code
+duas = PCA(n_components=2, random_state=42).fit_transform(Xp)
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(*duas[y == 0].T, s=6, alpha=0.3, color="#9aa5b1", label="legítimo")
+ax.scatter(*duas[y == 1].T, s=10, color="#e07a1f", label="fraude")
+ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.legend(frameon=False)
+ax.spines[["top", "right"]].set_visible(False); plt.tight_layout(); plt.show()
+=== md
+O PC1 separa dois grupos bem nítidos. O menor é o dos pedidos de quem **nunca tinha comprado**
+(`qtd_pedidos_total` = 0): sem histórico, `dias_desde_ultimo_pedido` e `valor_medio_pedido` vêm
+nulos, e os indicadores de nulo mudam juntos. E a fraude?
+=== code
+novo = X["qtd_pedidos_total"].eq(0).to_numpy()
+pd.DataFrame({"pedidos": [novo.sum(), (~novo).sum()],
+              "PC1 médio": [duas[novo, 0].mean(), duas[~novo, 0].mean()],
+              "% de fraude": [100 * y[novo].mean(), 100 * y[~novo].mean()]},
+             index=["nunca tinha comprado", "já tinha comprado"]).round(1)
+=== md
+A maior diferença dos dados não diz nada sobre fraude: a taxa é a mesma nos dois grupos. O PCA
+procura variância e **não olha o rótulo**. Usando cada componente sozinho como nota de fraude:
+=== code
+cinco = PCA(n_components=5, random_state=42).fit(Xp)
+pd.DataFrame({"variância explicada": cinco.explained_variance_ratio_,
+              "AP usando só ele": [max(average_precision_score(y, z), average_precision_score(y, -z))
+                                   for z in cinco.transform(Xp).T]},
+             index=["PC%d" % i for i in range(1, 6)]).round(3)
+=== md
+O PC5 tem um terço da variância do PC1 e mais que o dobro do AP. **Variância não é sinal.**
+(O `max` testa os dois sentidos, porque o sinal de um componente é arbitrário.)
+
+### O PCA dentro do pipeline
+
+Como a escala, o PCA **aprende** (as médias e as direções). Para medir sem vazamento, ele entra no
+pipeline e é refeito a cada divisão da validação. `montar(modelo, reducao=PCA(...))` o põe entre o
+preparo e o modelo.
+=== code
+reducoes = {"sem PCA": None, "2 componentes": PCA(n_components=2, random_state=42),
+            "10 componentes": PCA(n_components=10, random_state=42),
+            "95% da variância": PCA(n_components=0.95, random_state=42)}
+modelos_pca = {"logistica": LogisticRegression(max_iter=2000), "knn": KNeighborsClassifier(25)}
+rp = {(m, k): validar(montar(modelo, reducao=red), X, y, mostrar=False)
+      for m, modelo in modelos_pca.items() for k, red in reducoes.items()}
+pd.Series({k: v.ap for k, v in rp.items()}).unstack().loc[list(modelos_pca), list(reducoes)].round(3)
+=== md
+* Com **95%** da variância, menos da metade das colunas e o **mesmo** AP nos dois modelos (a
+  diferença é bem menor que o quanto o AP balança entre as divisões). O que saiu era repetição.
+* Com **2** componentes, o AP despenca: são as direções da figura acima, as de maior variância.
+* O preço: o modelo deixa de falar em `valor_total` e passa a falar em PC7. Os pesos por coluna
+  (etapa 6), a importância de cada coluna (etapa 7) e o drift por coluna (etapa 11) precisam dos nomes.
+
+Seguimos **sem PCA**: aqui as colunas não pesam, e os nomes valem mais. Na etapa 6, a regularização
+L1 também corta colunas, mas escolhe pelo **sinal** e mantém os nomes. Para só **ver** dados em duas
+dimensões existem também o t-SNE e o UMAP; para alimentar um modelo, o PCA é o ponto de partida.
+=== code
+registrar_run("escala_pca", etapa=5, resultado=rp[("logistica", "95% da variância")],
+              params={"modelo": "logistica", "escala": "padronizacao", "reducao": "pca_95"});
+=== md
+## 5.6 A prova
 === code
 conferir(5)

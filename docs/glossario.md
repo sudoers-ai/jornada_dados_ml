@@ -12,6 +12,7 @@
 | **Bootstrap** | sortear com reposição para ver o quanto um número balança |
 | **Calibração** | nota 0,30 quer dizer 30% de fraude? |
 | **Cardinalidade** | quantas categorias diferentes a coluna tem |
+| **Componente (PCA)** | combinação das colunas originais; o primeiro é a direção em que os dados mais variam |
 | **Drift** | a distribuição dos dados mudou em relação ao treino |
 | **Imputação** | o que se põe no lugar do nulo |
 | **MCAR / MAR / MNAR** | falta ao acaso / explicada por outra coluna / a falta é o sinal |
@@ -20,6 +21,7 @@
 | **OOF** (*out-of-fold*) | valor calculado sem usar a própria linha |
 | **Overfitting / underfitting** | decorou o treino / não aprendeu o bastante |
 | **Padronização** | média 0, desvio 1 |
+| **PCA** | redução de dimensionalidade: troca as colunas por componentes e fica com os que guardam mais variância |
 | **Pipeline** | preparo e modelo como um objeto só, treinado e aplicado junto |
 | **PSI** | número que resume o quanto uma distribuição mudou |
 | **Regularização** | o preço cobrado pela complexidade (L1 zera, L2 encolhe) |
@@ -29,4 +31,5 @@
 | **Suavização** | puxar a taxa de categorias raras para a taxa geral |
 | **Target encoding** | trocar a categoria pela taxa do alvo nela |
 | **Threshold** | a nota a partir da qual a empresa age |
+| **Variância explicada** | quanto da variação total dos dados um componente (ou um conjunto deles) guarda |
 | **Vazamento** | informação da resposta, ou do futuro, dentro das features |

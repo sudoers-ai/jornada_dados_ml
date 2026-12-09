@@ -19,7 +19,7 @@ from liga.experimento import MODELO                 # noqa: E402
 
 RUNS = {1: ["dummy", "primeiro_modelo"], 2: ["imputacao_moda", "imputacao"], 3: ["features"],
         4: ["codificacao_sem", "codificacao_ohe", "codificacao_te_ingenuo", "codificacao_te_oof", "codificacao"],
-        5: ["escala_sem", "escala_normalizacao", "escala"],
+        5: ["escala_sem", "escala_normalizacao", "escala", "escala_pca"],
         6: ["regularizacao", "boosting_sem_freio", "boosting_com_freio"],
         7: ["logistica_l1", "random_forest", "boosting"], 8: ["threshold"], 11: ["monitoramento"]}
 METRICAS = {8: ["threshold", "precisao", "recall"], 11: ["novos_ap", "psi_valor_total"]}

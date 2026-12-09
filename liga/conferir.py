@@ -51,6 +51,8 @@ PISTAS = {
     (4, "codificacao"): "o device_id entra com TargetEncodingTemporal() DENTRO do pipeline, e o modelo é "
                         "LogisticRegression(max_iter=2000)",
     (5, "escala"): "o bloco numérico termina em StandardScaler(), depois do imputer",
+    (5, "escala_pca"): "montar(LogisticRegression(max_iter=2000), reducao=PCA(n_components=0.95)): "
+                       "o PCA entra DENTRO do pipeline, entre o preparo e o modelo",
     (6, "regularizacao"): "regressão logística com penalty='l1', solver='liblinear' e o C escolhido na seção 6.4",
     (7, "random_forest"): "use os pipelines de liga.pipeline.candidatos(), sem alterar parâmetros",
     (8, "threshold"): "o threshold sai das probabilidades FORA DA AMOSTRA (r.oof) do modelo campeão, "

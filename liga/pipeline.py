@@ -6,8 +6,10 @@ Nas etapas 2 a 4 voce escreve cada bloco por extenso no notebook. A partir da
 5, `montar` junta os mesmos blocos, para o notebook mostrar so o que muda:
 
     pedido -> CriarFeatures -> [ numericas:   mediana + indicador -> escala ]
-                               [ categoricas: 'desconhecido'      -> OHE    ] -> modelo
+                               [ categoricas: 'desconhecido'      -> OHE    ] -> (reducao) -> modelo
                                [ device_id:   target encoding     -> escala ]
+
+A reducao (PCA, secao 5.5) e opcional e fica desligada no resto da trilha.
 """
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
@@ -21,10 +23,12 @@ from liga.features import FEATURES_CRIADAS, CriarFeatures
 PADRAO = object()
 
 
-def montar(modelo, escala=PADRAO, codificador=PADRAO):
+def montar(modelo, escala=PADRAO, codificador=PADRAO, reducao=None):
     """
     escala       o escalador das numericas (padrao: StandardScaler); None = sem escala
     codificador  como entra o device_id (padrao: TargetEncodingTemporal); None = nao entra
+    reducao      um redutor de dimensionalidade entre o preparo e o modelo, como
+                 PCA(n_components=0.95) (padrao: None = nenhum)
     """
     escala = StandardScaler() if escala is PADRAO else escala
     codificador = TargetEncodingTemporal() if codificador is PADRAO else codificador
@@ -37,7 +41,10 @@ def montar(modelo, escala=PADRAO, codificador=PADRAO):
     if codificador is not None:
         blocos.append(("te", make_pipeline(codificador, StandardScaler()) if escala is not None else codificador,
                        ["device_id"]))
-    return Pipeline([("features", CriarFeatures()), ("preparo", ColumnTransformer(blocos)), ("modelo", modelo)])
+    passos = [("features", CriarFeatures()), ("preparo", ColumnTransformer(blocos))]
+    if reducao is not None:
+        passos.append(("reducao", reducao))
+    return Pipeline(passos + [("modelo", modelo)])
 
 
 def candidatos():

@@ -5,14 +5,17 @@
 | | |
 |---|---|
 | **Notebook** | `notebooks/05_escala.ipynb` |
-| **Você constrói** | a escolha da escala, com prova |
+| **Você constrói** | a escolha da escala, com prova, e um teste de PCA |
 | **A prova** | `make conferir e=5` |
-| **Tempo** | 35 minutos |
+| **Tempo** | 50 minutos |
 
 ## 🎯 Por que esta etapa existe
 
 `valor_total` vai a dezenas de milhares; `is_madrugada` vai de 0 a 1. Alguns modelos sofrem com
 isso e outros nem percebem. Saber **quais** evita trabalho à toa.
+
+Com tudo na mesma escala, dá para fazer a pergunta seguinte: preciso de **todas** estas colunas? O
+PCA (redução de dimensionalidade) responde, e mostra um limite que vale levar para a vida toda.
 
 ## 📺 Antes de começar (opcional)
 
@@ -25,8 +28,10 @@ isso e outros nem percebem. Saber **quais** evita trabalho à toa.
 2. Seção **5.1**: os quatro histogramas. A forma não muda; só o eixo.
 3. Seção **5.2**: três modelos × quatro escalas.
 4. Seção **5.3**: por que a logística sem escala vai mal: o número de **passos**.
-5. Seção **5.4**: escala e regularização se ajustam **juntas**.
-6. Grave os runs e rode a **5.5**.
+5. Seção **5.4**: escala e regularização se ajustam **juntas**. Grave os três runs da escala.
+6. Seção **5.5**: o PCA. Quantos componentes guardam 95% da variância, o que o PC1 separa, e o
+   PCA dentro do pipeline com `montar(modelo, reducao=PCA(...))`. Grave o run `escala_pca`.
+7. Rode a **5.6**, a prova.
 
 ## ✅ A prova
 
@@ -38,6 +43,7 @@ make conferir e=5
   ✅ run 'escala_sem' gravado no MLflow
   ✅ run 'escala_normalizacao': cv_ap = 0,549, como esperado
   ✅ run 'escala': cv_ap = 0,522, como esperado
+  ✅ run 'escala_pca': cv_ap = 0,528, como esperado
 
 ✅ Etapa 5 concluída!
 ```
@@ -48,12 +54,16 @@ make conferir e=5
 
 Multiplique o `valor_total` de **um** pedido por 1.000 e refaça a 5.1. O que acontece com o histograma normalizado?
 
+Na 5.5, troque o `preparo` por `montar(LogisticRegression(), escala=None)[:-1]`. Quantos componentes
+guardam 95% da variância agora, e qual coluna manda no PC1?
+
 ## 🆘 Se deu errado
 
 | O que apareceu | O que fazer |
 |---|---|
 | `ConvergenceWarning` | Aqui é o assunto da seção 5.3, e o notebook o silencia de propósito |
 | A 5.2 demora | É normal: são 12 validações (cerca de 10 segundos) |
+| `run 'escala_pca'` com o número errado | O PCA entra **dentro** do pipeline (`reducao=`), com `n_components=0.95`, e não é aplicado antes em `X` |
 | Travei | `make gabarito e=5` |
 
 ## ✅ Antes de seguir
@@ -61,6 +71,7 @@ Multiplique o `valor_total` de **um** pedido por 1.000 e refaça a 5.1. O que ac
 * [ ] Sei a diferença entre normalizar e padronizar
 * [ ] Sei que modelos precisam de escala e por quê
 * [ ] Sei por que comparar escalas com um `C` fixo engana
+* [ ] Sei o que o PCA faz, por que ele vem depois da escala e por que variância não é sinal
 * [ ] `make conferir e=5` deu ✅
 
 ---

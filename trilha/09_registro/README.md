@@ -16,6 +16,7 @@ uma variável no notebook e vira uma **versão** com nome, threshold e apelido.
 
 ## 📺 Antes de começar (opcional)
 
+- [Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ&list=PLG3GQy8QFLFg)
 - [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
 - [Conclusão do módulo](https://www.youtube.com/watch?v=8L0hqH0yGOw&list=PLG3GQy8QFLFg)
 

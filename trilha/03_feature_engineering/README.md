@@ -16,6 +16,7 @@ madrugada") vira uma coluna, e a régua da etapa 1 diz se ela ajudou.
 
 ## 📺 Antes de começar (opcional)
 
+- [Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)
 - [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro&list=PLG3GQy8QFLFg)
 - [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
 - [Fazendo EDA no Titanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8&list=PLG3GQy8QFLFg)

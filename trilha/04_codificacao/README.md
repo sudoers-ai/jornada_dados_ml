@@ -16,6 +16,7 @@ centenas, *target encoding* (TE) — que, feito do jeito óbvio, entrega a respo
 
 ## 📺 Antes de começar (opcional)
 
+- [Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8&list=PLG3GQy8QFLFg)
 - [Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)
 - [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
 

@@ -19,6 +19,7 @@ PCA (redução de dimensionalidade) responde, e mostra um limite que vale levar 
 
 ## 📺 Antes de começar (opcional)
 
+- [Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs&list=PLG3GQy8QFLFg)
 - [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
 - [Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q&list=PLG3GQy8QFLFg)
 

@@ -21,7 +21,8 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_POSTGRES PORTA_JUPYTER PORTA_MLFLOW PORTA_API
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        enderecos psql conferir progresso gabarito recomecar prever notebooks testar-trilha testar-docs
+        enderecos psql conferir progresso gabarito recomecar prever notebooks testar-trilha testar-docs \
+        cenario dica cenarios rodar testar-cenarios
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -79,9 +80,9 @@ psql:        ## abre o psql no Data Warehouse (saia com \q)
 	@docker exec -it ml_postgres psql -U sudoers -d liga_sudoers_dw
 
 # ---------------------------------------------------------------- provas
-conferir:    ## confere uma etapa (make conferir e=3) ou todas (make conferir)
+conferir:    ## confere uma etapa (make conferir e=3), todas (make conferir) ou um chamado (make conferir c=j1)
 	@bash scripts/esperar.sh
-	@$(PY) -m liga.conferir $(e)
+	@if [ -n "$(c)" ]; then $(PY) -m liga.cenarios conferir "$(c)"; else $(PY) -m liga.conferir $(e); fi
 
 progresso:   ## o seu placar na trilha
 	@bash scripts/esperar.sh
@@ -108,3 +109,26 @@ testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
 
 testar-docs: ## (manutencao) confere links, comandos e notebooks da documentacao
 	@python3 tests/conferir_docs.py
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.cenarios abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@$(PY) -m liga.cenarios dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@$(PY) -m liga.cenarios listar
+
+rodar:       ## roda um arquivo .py no container, como no notebook (make rodar f=chamados/j1.py)
+	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
+	@bash scripts/esperar.sh
+	@$(PY) -c "import runpy, sys; sys.argv = ['$(f)']; runpy.run_path('$(f)', run_name='__main__')"
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r

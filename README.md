@@ -207,6 +207,35 @@ diz o que falta.
 
 ---
 
+## 🚨 Chamados do dia a dia
+
+Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
+problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
+(`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
+estão prontos os do Júnior, que pedem só o ambiente no ar e os dados carregados
+(`make subir`). Fica melhor depois da etapa 1, que ensina a régua.
+
+| Comando | O que faz |
+|---|---|
+| `make cenarios` | lista os chamados: abertos, resolvidos e as dicas vistas |
+| `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
+| `make rodar f=chamados/j1.py` | roda o seu arquivo do chamado, no mesmo container dos notebooks |
+| `make dica c=j1` | a próxima dica (são 3: onde olhar, o que está errado, como resolver) |
+| `make conferir c=j1` | resolveu? sem estragar o resto? |
+| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
+
+Cada chamado traz um arquivo `chamados/j1.py`, que você abre no JupyterLab (ou no seu
+editor), corrige e roda. Trocar o modelo ou mexer nos dados não resolve, e o
+`make conferir` percebe.
+
+> Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
+> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
+> cada chamado resolvido vale 🪙 moedas da Liga.
+
+Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
+
+---
+
 ## 🗂️ Estrutura do projeto
 
 ```text

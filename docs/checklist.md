@@ -92,3 +92,10 @@
 
 * [ ] `make progresso` com 11 de 11
 * [ ] Escolhi um nível e publiquei os entregáveis
+
+## 13) Chamados do dia a dia
+
+* [ ] `make cenarios` lista os chamados do Júnior
+* [ ] `make conferir c=j1`: **Chamado j1 resolvido**
+* [ ] `make conferir c=j2`: resolvido
+* [ ] `make conferir c=j3`: resolvido

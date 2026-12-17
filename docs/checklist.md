@@ -95,7 +95,10 @@
 
 ## 13) Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Júnior
+* [ ] `make cenarios` lista os chamados do Júnior e do Pleno
 * [ ] `make conferir c=j1`: **Chamado j1 resolvido**
 * [ ] `make conferir c=j2`: resolvido
 * [ ] `make conferir c=j3`: resolvido
+* [ ] `make conferir c=p1`: resolvido
+* [ ] `make conferir c=p2`: resolvido
+* [ ] `make conferir c=p3`: resolvido

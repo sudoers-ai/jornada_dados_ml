@@ -212,8 +212,11 @@ diz o que falta.
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
 (`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
-estão prontos os do Júnior, que pedem só o ambiente no ar e os dados carregados
-(`make subir`). Fica melhor depois da etapa 1, que ensina a régua.
+estão prontos os do Júnior e os do Pleno, que pedem só o ambiente no ar e os dados
+carregados (`make subir`). O Júnior fica melhor depois da etapa 1, que ensina a régua.
+O Pleno vem depois do Júnior e usa o que a trilha inteira ensina (a comparação da etapa 7,
+o threshold das etapas 8 e 9 e o monitoramento da etapa 11): o chamado conta o sintoma, e a causa
+fica para você investigar.
 
 | Comando | O que faz |
 |---|---|

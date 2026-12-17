@@ -4,16 +4,19 @@ Testa os chamados do dia a dia (cenarios/), do jeito que o aluno faria.
 
 Ferramenta de quem MANTEM o repositorio:
 
-    make testar-cenarios            abre, reprova, pede as dicas e desfaz cada chamado
-    make testar-cenarios s=PASTA    e tambem roda PASTA/j1.py (...) como chamados/j1.py e confere que passa
+    make testar-cenarios            abre, reprova (tambem com o arquivo como veio), pede as dicas e desfaz cada chamado
+    make testar-cenarios s=PASTA    e tambem roda PASTA/j1.py (...) como chamados/j1.py e confere que passa;
+                                    antes, cada PASTA/j1.errada*.py, que a conferencia tem que recusar
 
 As solucoes NAO ficam neste repositorio, que e publico.
 O estado do aluno (.cenarios.json e a pasta chamados/) e guardado antes e
 devolvido no fim. Falha se um chamado nao abre, se a conferencia passa sem
-ter sido resolvido, se a solucao nao passa, se algo fora do schema chamados
+ter sido resolvido (nem com o arquivo do chamado rodado como veio), se aceita
+uma solucao errada, se a solucao nao passa, se algo fora do schema chamados
 mudou, ou se o desfazer deixa sobra.
 """
 import contextlib
+import glob
 import io
 import os
 import re
@@ -104,6 +107,14 @@ def main():
                 falhou(c, "a conferência passou sem resolver")
             else:
                 print("  %s✅%s %s reprova o problema: %s%s%s" % (V, F, c, C, ultima, F))
+            modelo = os.path.join(cenarios.PASTA, c, "modelo.py")
+            if os.path.isfile(modelo):
+                aplicar(modelo, c)                 # o arquivo como veio (o do j1 ate da erro)
+                cod, ultima = rodar("conferir", c)
+                if cod == 0 or not ultima.startswith("❌"):
+                    falhou(c, "a conferência aceitou o arquivo do chamado como veio")
+                else:
+                    print("  %s✅%s %s reprova o arquivo como veio: %s%s%s" % (V, F, c, C, ultima, F))
             for n in range(1, 4):
                 if rodar("dica", c)[0] != 0:
                     falhou(c, "make dica falhou na dica %d" % n)
@@ -112,6 +123,17 @@ def main():
                 if not os.path.isfile(sol):
                     falhou(c, "sem solução em %s" % sol)
                     continue
+                for errada in sorted(glob.glob(os.path.join(RAIZ, solucoes, c + ".errada*.py"))):
+                    nome = os.path.basename(errada)
+                    cod, erro = aplicar(errada, c)
+                    if cod != 0:
+                        falhou(c, "%s deu erro: %s" % (nome, erro))
+                        continue
+                    cod, ultima = rodar("conferir", c)
+                    if cod == 0 or not ultima.startswith("❌"):
+                        falhou(c, "a conferência aceitou %s" % nome)
+                    else:
+                        print("  %s✅%s %s recusa %s: %s%s%s" % (V, F, c, nome, C, ultima, F))
                 cod, erro = aplicar(sol, c)
                 if cod != 0:
                     falhou(c, "a solução deu erro: " + erro)

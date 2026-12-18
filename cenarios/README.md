@@ -60,6 +60,23 @@ E reprova quem resolve estragando: trocar o modelo, mexer nos pedidos ou ajustar
 (`p1`); medir com outras divisões ou decidir pelo AP agregado (`p2`); mexer em pedidos sem o defeito, como
 tirar o sinal do nulo de todos os estados, ou consertar só uma das colunas (`p3`).
 
+## Os três do Sênior
+
+Três horas cada. O chamado conta o sintoma, a causa fica para o aluno achar, e a correção pede uma
+decisão de projeto. A conferência roda o que o aluno entregou (`montar_modelo()`, `divisoes(X)` ou o
+`router`) e compara com a conta que ela mesma refaz na máquina do aluno, com folga onde há número de
+modelo. Os runs ficam no experimento `antifraude`, com a tag `etapa=s1` ou `s2`.
+
+| | A causa escondida | O que o `abrir()` faz | Resolvido quando |
+|---|---|---|---|
+| `s1` | três das quatro colunas novas só existem depois da compra: o status de hoje, as horas até a última atualização (a confirmação da fraude) e os dias até a entrega (o nulo de quem nunca foi entregue) | copia o treino para `chamados.pedidos_s1`, com as quatro colunas (a quarta, os pedidos do aparelho nas 24 h anteriores, é honesta) | as notas não mudam com o pedido como ele chega na compra, o `cv_ap` do run `s1_modelo` é o da régua para esse modelo, e ele não fica abaixo do da trilha |
+| `s2` | a fraude leva até 4 dias para ser confirmada, e a validação treina até o minuto anterior ao bloco (o `gap` do `TimeSeriesSplit` conta linhas) | copia as datas de confirmação do treino para `chamados.confirmacoes_s2` | em cada divisão, o treino para antes do maior atraso de confirmação, sem perder o que já se sabia, e o run `s2_validacao` tem o AP do campeão com essas divisões ao lado do da régua |
+| `s3` | a fila da API usa o threshold da versão, na ordem de chegada, e a equipe analisa 5 por dia | nada no banco: pede o `@champion` (a trilha até a etapa 10) | a rota `POST /fila` devolve os `k` mais suspeitos de cada dia do lote, em ordem, em três lotes que o aluno não viu, e o `/predict` continua igual |
+
+E reprova quem resolve pela metade: tirar só a coluna gritante, ou medir no próprio treino (`s1`); usar o
+`gap` em linhas, ou treinar só com uma janela recente (`s2`); escolher pelo lote inteiro, ou manter o
+threshold (`s3`). O `s3` precisa da trilha até a etapa 10: para testar, rode antes o `make testar-trilha`.
+
 ## Testar
 
 ```bash

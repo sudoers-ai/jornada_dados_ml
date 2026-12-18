@@ -1,6 +1,6 @@
 # Estamos bloqueando gente boa de um estado só
 
-**De:** Patrícia, do Atendimento
+**De:** Carla, do Atendimento
 
 > De umas semanas para cá, o SAC recebe reclamação todo dia: cliente bom, com anos de casa, que
 > teve a compra presa na análise de fraude. Quase todas vêm do mesmo estado. Os rótulos de julho e

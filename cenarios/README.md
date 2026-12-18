@@ -32,7 +32,7 @@ procura só etapas numéricas).
 * **Onde há número de modelo, há folga:** o treino pode variar entre computadores, então a conferência
   compara com a conta que ela mesma refaz na máquina do aluno, com tolerância.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe do placar.** O relógio, o preço das dicas e o placar são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os três do Júnior

@@ -17,7 +17,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
                           devolve [(ok, texto)]: o que precisa estar certo.
                           Recusa("...") quando falta um pre-requisito.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe do placar: o relogio e o placar sao do app (Jornada).
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime

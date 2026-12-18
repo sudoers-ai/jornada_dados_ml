@@ -16,7 +16,7 @@ TOLERANCIA = 0.01
 
 
 def desafiante():
-    """O ExtraTrees do Rafael, com o mesmo preparo do campeao."""
+    """O ExtraTrees da Bianca, com o mesmo preparo do campeao."""
     return montar(ExtraTreesClassifier(n_estimators=300, min_samples_leaf=3, random_state=0, n_jobs=-1),
                   escala=None)
 

@@ -1,6 +1,6 @@
 # Acertamos 93%, está ótimo?
 
-**De:** Renata, da Diretoria
+**De:** Teresa, da Diretoria
 
 > O estagiário me mostrou o modelo novo: acerta 93% dos pedidos! Antes de pôr em
 > produção, quero uma segunda opinião. Esse número é bom mesmo? Grave no MLflow a

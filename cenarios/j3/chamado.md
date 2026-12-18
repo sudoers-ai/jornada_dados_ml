@@ -1,6 +1,6 @@
 # Treinamos igual e deu diferente
 
-**De:** Lucas, do time de Dados
+**De:** Bianca, de Dados & BI
 
 > Rodei o treino do modelo de manhã e deu um número. Rodei de novo, sem mudar nada, e
 > deu outro. Como eu vou comparar duas ideias se o mesmo código dá resultados

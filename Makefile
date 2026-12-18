@@ -151,7 +151,14 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
 # ------------------------------------------------- provas publicas (sem solucao)
-testar-sem-solucao: subir ## (prova) a trilha e os chamados reprovam sem nada feito + docs
+testar-sem-solucao: ## (prova) a trilha e os chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga o seu trabalho no MLflow: as runs do experimento e as versões"; \
+	  echo "  do modelo antifraude."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
 	@$(PY) tests/testar_trilha.py
 	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs

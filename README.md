@@ -69,10 +69,16 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~3 GB de disco
+* [ ] ~3 GB de RAM livres e ~4 GB de disco (as imagens da Liga baixam uma vez só)
 * [ ] Um navegador
 
 > **Você não precisa instalar Python, Jupyter, scikit-learn nem MLflow.** Tudo roda em containers.
+
+As ferramentas e os dados vêm fixados em [`liga.versao`](liga.versao) (família de
+imagens `2027.1`, momento `v1-padrao-2026-09`): todo aluno, em qualquer máquina,
+usa exatamente as mesmas versões e vê os mesmos números. `make instalar` baixa as
+imagens uma vez; se um dia aparecer "há versão nova", feche os chamados abertos e
+rode `make atualizar`.
 
 ### 🪟 Estou no Windows (a maioria da turma)
 
@@ -117,10 +123,11 @@ Todas as linhas com ✅. Porta ocupada? O próprio comando diz que linha do `.en
 ### 4. Suba o ambiente
 
 ```bash
+make instalar   # baixa as ferramentas prontas da Jornada (so na 1a vez; ~2 GB)
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e carrega os dados (cerca de 1 minuto). No fim:
+Na primeira vez, `make subir` carrega os dados da Liga (cerca de 1 minuto). No fim:
 
 ```text
   particao  | pedidos | fraudes | pct_fraude |     de     |    ate
@@ -248,7 +255,7 @@ editor), corrige e roda. Trocar o modelo ou mexer nos dados não resolve, e o
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
@@ -268,86 +275,106 @@ docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-O [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg)
-é a base teórica desta disciplina. Cada roteiro indica os vídeos da sua etapa; a lista completa:
+Cortes rápidos sobre métricas, regressão e vieses em modelos.
+
+**Métricas de classificação**
+
+- [A fórmula do Recall: VP ÷ (VP + FN)](https://www.youtube.com/shorts/R8uMKFJXIh8)
+- [A fórmula da Precisão: VP ÷ (VP + FP)](https://www.youtube.com/shorts/lNCa-eJJVy0)
+- [Precisão: das previsões positivas, quantas acertam?](https://www.youtube.com/shorts/0dFPqOGJH5M)
+- [Falso Positivo: quando o modelo acusa um inocente](https://www.youtube.com/shorts/tTtq4vYoOTU)
+- [Sensibilidade: quantos doentes seu modelo encontra?](https://www.youtube.com/shorts/qAgx8YLSyNQ)
+- [Especificidade: os negativos que o modelo acerta](https://www.youtube.com/shorts/phW8kudmbnI)
+
+**Interpretar modelos e dados**
+
+- [LIME: modelos interpretáveis localmente](https://www.youtube.com/shorts/X1v16FyS6ZM)
+- [Correlação: quanto mais próximo de 1, mais forte](https://www.youtube.com/shorts/--VqBkeOmCg)
+
+**Modelagem supervisionada**
+
+- [Modelagem Supervisionada: o que você vai dominar](https://www.youtube.com/shorts/2gMdevq6ILc)
+- [Modelagem Supervisionada em 30 segundos](https://www.youtube.com/shorts/1LEuo8YfkqQ)
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY)
+- [Como identificar padrões nos dados (com exemplo)](https://www.youtube.com/shorts/lvsWUj6fK7Y)
+
+**Regressão linear**
+
+- [Regressão Linear: e se os dados não forem lineares?](https://www.youtube.com/shorts/NIags87SazU)
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg)
+- [Ajuste do Modelo Linear: RMSE e R²](https://www.youtube.com/shorts/iffnypx46Lo)
+- [Regressão na prática: consumo de energia (código)](https://www.youtube.com/shorts/3nsip2lLkR4)
+- [Quando a Regressão Linear NÃO funciona](https://www.youtube.com/shorts/ROlHHzoNxzU)
+- [Mínimos Quadrados: a reta que minimiza o erro](https://www.youtube.com/shorts/v5_YwGYgZyw)
+- [Regressão Linear: 3 Limitações que Quebram o seu Modelo](https://www.youtube.com/shorts/ED_7JidBIZg)
+- [Regressão Linear na prática: prevendo custos médicos](https://www.youtube.com/shorts/AcSMmpcDZQA)
+- [Mínimos Quadrados: como o Modelo Linear aprende](https://www.youtube.com/shorts/KgAh7O0o8WE)
+- [Regressão Linear no dia a dia: preço, vendas e consumo](https://www.youtube.com/shorts/yuvMQiV84wg)
+
+**Vieses e bom senso em modelos**
+
+- [Por que mais GPUs NÃO garantem melhores modelos](https://www.youtube.com/shorts/CPv_AbmDd5k)
+
+**Machine Learning e IA**
+
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), a base teórica desta disciplina, que não ficaram em nenhuma etapa da trilha.
 
 **Fundamentos de Data Science**
-- [Proposta do Canal - O que me motivou](https://www.youtube.com/watch?v=aQd5_vcn18U&list=PLG3GQy8QFLFg)  
-- [Aula 01 - O que é Data Science](https://www.youtube.com/watch?v=OXYIyYiO1Dw&list=PLG3GQy8QFLFg)  
-- [Aula 02 - Papel do Data Science](https://www.youtube.com/watch?v=f8xyo7QKkwE&list=PLG3GQy8QFLFg)  
-- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg)  
-- [Aula 04 - Diferença entre Data Science e Machine Learning](https://www.youtube.com/watch?v=P5ma0mzMVgU&list=PLG3GQy8QFLFg)  
-- [Aula 05 - Um pouco de história](https://www.youtube.com/watch?v=rOvdepjSvvg&list=PLG3GQy8QFLFg)  
-- [Aula 06 - Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro&list=PLG3GQy8QFLFg)  
-- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg)  
-- [Aula 08 - Ciclo de Vida do Data Science](https://www.youtube.com/watch?v=blE14BGlMhk&list=PLG3GQy8QFLFg)  
-- [Aula 09 - Papel da Equipe de Dados](https://www.youtube.com/watch?v=WaRAl1ix00U&list=PLG3GQy8QFLFg)  
-- [Aula 10 - Fluxo de Trabalho do Data Science](https://www.youtube.com/watch?v=TaaVzt0zuqM&list=PLG3GQy8QFLFg)  
-- [Aula 11 - Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w&list=PLG3GQy8QFLFg)  
-- [Aula 12 - Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg)  
-- [Aula 13 - Estudo de Casos](https://www.youtube.com/watch?v=BsXxfegCdBA&list=PLG3GQy8QFLFg)  
+
+- [Do SQL ao Machine Learning: sua Jornada em Dados começa aqui | TalkSudoers](https://www.youtube.com/watch?v=aQd5_vcn18U)
+- [Aula 01 - O que é Data Science](https://www.youtube.com/watch?v=OXYIyYiO1Dw)
+- [Aula 02 - Papel do Data Science](https://www.youtube.com/watch?v=f8xyo7QKkwE)
+- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
+- [Aula 04 - Diferença entre Data Science e Machine Learning](https://www.youtube.com/watch?v=P5ma0mzMVgU)
+- [Aula 05 - Um pouco de história](https://www.youtube.com/watch?v=rOvdepjSvvg)
+- [Aula 13 - Estudo de Casos](https://www.youtube.com/watch?v=BsXxfegCdBA)
 
 **Estatística e análise exploratória**
-- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q&list=PLG3GQy8QFLFg)  
-- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg)  
-- [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg)  
-- [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4&list=PLG3GQy8QFLFg)  
-- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)  
-- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)  
-- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4&list=PLG3GQy8QFLFg)  
-- [Aula 08 - Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA&list=PLG3GQy8QFLFg)  
-- [Aula 09 - Fazendo EDA no Titanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8&list=PLG3GQy8QFLFg)  
-- [Aula 10 - Fazendo EDA Kaggle (parte 1) - Regressão (opcional)](https://www.youtube.com/watch?v=e3quRZ7mLQ8&list=PLG3GQy8QFLFg)  
-- [Aula 11 - Fazendo EDA Kaggle (parte 2) - Regressão (opcional)](https://www.youtube.com/watch?v=j9yq2QYYdpA&list=PLG3GQy8QFLFg)  
 
-**Modelagem**
-- [Aula 01 - Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)  
-- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)  
-- [Aula 03 - Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg)  
-- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)  
-- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg)  
-- [Aula 06 - Modelagem não supervisionada](https://www.youtube.com/watch?v=kQ7GWtphJyY&list=PLG3GQy8QFLFg)  
-- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)  
-- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)  
-- [Aula 09 - O que é Underfitting?](https://www.youtube.com/watch?v=phKYA4R_j88&list=PLG3GQy8QFLFg)  
-- [Aula 10 - Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk&list=PLG3GQy8QFLFg)  
-- [Aula 11 - Interpretabilidade](https://www.youtube.com/watch?v=lQ6IwXyVeA4&list=PLG3GQy8QFLFg)  
-- [Aula 12 - Interpretabilidade Hands-on](https://www.youtube.com/watch?v=P6CL2bVlg98&list=PLG3GQy8QFLFg)  
-- [Aula 13 - Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg)  
-- [Aula 14 - Fazendo EDA Avançado no Titanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg&list=PLG3GQy8QFLFg)  
-- [Aula 15 - Conclusão do módulo](https://www.youtube.com/watch?v=8L0hqH0yGOw&list=PLG3GQy8QFLFg)  
+- [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
+- [Aula 08 - Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA)
+- [Aula 10 - Fazendo EDA Kaggle (parte 1) - Regressão (opcional)](https://www.youtube.com/watch?v=e3quRZ7mLQ8)
+- [Aula 11 - Fazendo EDA Kaggle (parte 2) - Regressão (opcional)](https://www.youtube.com/watch?v=j9yq2QYYdpA)
 
-**Machine Learning: do zero ao pipeline** (o módulo mais novo: uma aula para cada peça do pipeline desta disciplina)
-- [Aula 01 - Tipos de IA](https://www.youtube.com/watch?v=xDhakhbbuks&list=PLG3GQy8QFLFg)  
-- [Aula 02 - Libs para Machine Learning](https://www.youtube.com/watch?v=OqajKJcZ8II&list=PLG3GQy8QFLFg)  
-- [Aula 03 - Instance-Model vs Model-Based](https://www.youtube.com/watch?v=gs-KBy03NlI&list=PLG3GQy8QFLFg)  
-- [Aula 04 - O que são modelos ensemble?](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)  
-- [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M&list=PLG3GQy8QFLFg)  
-- [Aula 07 - Paradigmas de Aprendizado](https://www.youtube.com/watch?v=wXS2qouc3_s&list=PLG3GQy8QFLFg)  
-- [Aula 08 - Sistemas de recomendação](https://www.youtube.com/watch?v=fnhTXwmEBhM&list=PLG3GQy8QFLFg)  
-- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo&list=PLG3GQy8QFLFg)  
-- [Aula 10 - Um exemplo de como usar Machine Learning](https://www.youtube.com/watch?v=60SCiVw-p8s&list=PLG3GQy8QFLFg)  
-- [Aula 11 - Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4&list=PLG3GQy8QFLFg)  
-- [Aula 12 - Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk&list=PLG3GQy8QFLFg)  
-- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)  
-- [Aula 14 - Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs&list=PLG3GQy8QFLFg)  
-- [Aula 15 - Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8&list=PLG3GQy8QFLFg)  
-- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)  
-- [Aula 17 - Modelos para Classificação](https://www.youtube.com/watch?v=yz82wIKvYn4&list=PLG3GQy8QFLFg)  
-- [Aula 18 - Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ&list=PLG3GQy8QFLFg)  
-- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ&list=PLG3GQy8QFLFg)  
+**Machine Learning, do zero ao pipeline**
 
-**📖 Artigos**
+- [Aula 01 - Tipos de IA](https://www.youtube.com/watch?v=xDhakhbbuks)
+- [Aula 02 - Libs para Machine Learning](https://www.youtube.com/watch?v=OqajKJcZ8II)
+- [Aula 03 - Instance-Model vs Model-Based](https://www.youtube.com/watch?v=gs-KBy03NlI)
+- [Aula 07 - Paradigmas de Aprendizado](https://www.youtube.com/watch?v=wXS2qouc3_s)
+- [Aula 08 - Sistemas de recomendação](https://www.youtube.com/watch?v=fnhTXwmEBhM)
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
 
-Para ler com calma, no Medium, ou assistir na playlist
-[A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional):
+**A História do Bit**
 
-- [A Era da Previsão](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f): da estatística aos modelos preditivos · [📺 vídeo](https://www.youtube.com/watch?v=jgKQvyZ1Lco&list=PLN6BLxkzCZuM)
-- [A Era da Inteligência](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c): das regras ao aprendizado de máquina
-- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6): comparar nomes parecidos com Python
-- [A Era dos Agentes](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457): da resposta ao propósito
+- [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://www.youtube.com/watch?v=jgKQvyZ1Lco)
+- [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f) — artigo
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
+- [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
+
+**Comparar textos com Python**
+
+- [Similaridade entre String](https://medium.com/@aquino.vale/similaridade-entre-string-70f8dc2975c6) — artigo
+
+**A IA por trás do modelo**
+
+- [A alma por trás da inteligência artificial](https://medium.com/@aquino.vale/a-alma-por-tr%C3%A1s-da-intelig%C3%AAncia-artificial-f60e6368161) — artigo
+<!-- videos:fim aprofundar -->
+
+## 📺 Playlist
+
+Para assistir em vídeo, a playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional).
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 

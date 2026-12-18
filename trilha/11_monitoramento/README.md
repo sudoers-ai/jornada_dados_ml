@@ -16,10 +16,13 @@
 O mundo muda e o modelo não percebe sozinho. E a resposta certa (foi fraude?) só chega dias
 depois. Esta etapa fecha o ciclo: vigiar, medir com o atraso, retreinar com critério.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Viês e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg)
-- [Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w&list=PLG3GQy8QFLFg)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA) — corte rápido
+- [Aula 12 - Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY)
+- [Aula 11 - Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

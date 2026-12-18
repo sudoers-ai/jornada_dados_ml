@@ -6,16 +6,16 @@
 #   mlflow     servidor do MLflow: experimentos, runs e versoes de modelo
 #   api        FastAPI que serve o modelo registrado no MLflow
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
-# Os tres servicos Python usam a MESMA imagem (um build so).
+# Os tres servicos Python usam a MESMA imagem da familia 2027.1 (liga-jupyter),
+# baixada do registro (sem build). A versao fica em liga.versao (FAMILIA).
 # ==========================================================================
 name: jornada_dados_ml
 
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: ml_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -35,9 +35,11 @@ services:
     networks: [ml_net]
 
   mlflow:
-    build: ./ferramentas
-    image: jornada_dados_ml/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ml_mlflow
+    # root: o volume nomeado mlartifacts nasce dono de root; o servidor (sem
+    # dados do aluno) precisa grava-lo. Os artefatos sao lidos via API do MLflow.
+    user: "0:0"
     environment:
       TZ: America/Sao_Paulo
       # os agendadores de avaliacao de LLM do MLflow 3: nao usamos, e custam mais de 1 GB de RAM
@@ -67,7 +69,7 @@ services:
     networks: [ml_net]
 
   jupyter:
-    image: jornada_dados_ml/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ml_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -78,6 +80,8 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       MLFLOW_TRACKING_URI: http://mlflow:5000
       # o nome que aparece como autor dos runs no MLflow
       LOGNAME: aluno
@@ -90,12 +94,18 @@ services:
       - "127.0.0.1:${PORTA_JUPYTER:-8898}:8888"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/notebooks"]
     depends_on:
       postgres:
         condition: service_healthy
       mlflow:
         condition: service_healthy
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
@@ -104,7 +114,7 @@ services:
     networks: [ml_net]
 
   api:
-    image: jornada_dados_ml/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ml_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -132,6 +142,18 @@ services:
       retries: 60
     networks: [ml_net]
 
+  # Dados congelados do momento da Liga (universo v1): entrega /momento num
+  # volume nomeado. O banco deste curso NAO e carregado deste volume: a tabela
+  # de treino e construida pelo gerador canonico (md5 c3dfeabc..., que reproduz
+  # exatamente este momento) mais as extensoes. O volume serve de ancora para o
+  # make conferir-momento.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: ml_dados
+    volumes:
+      - momento:/momento
+    networks: [ml_net]
+
 networks:
   ml_net:
     name: jornada_dados_ml_net
@@ -139,3 +161,4 @@ networks:
 volumes:
   pgdata:
   mlartifacts:
+  momento:

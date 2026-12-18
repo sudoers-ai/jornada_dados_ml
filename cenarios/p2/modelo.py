@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado p2: o modelo novo do Rafael ("ganha 0,047 de AP!").
+Chamado p2: o modelo novo da Bianca ("ganha 0,047 de AP!").
 
 Treina o campeao e o desafiante com o passado, mede os dois nas ultimas
 semanas do treino e grava os dois no MLflow, com a decisao. Rode:

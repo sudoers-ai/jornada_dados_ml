@@ -1,6 +1,6 @@
 # Estamos bloqueando gente boa de um estado só
 
-**De:** Patrícia, do Atendimento
+**De:** Carla, do Atendimento
 
 > De umas semanas para cá, o SAC recebe reclamação todo dia: cliente bom, com anos de casa, que
 > teve a compra presa na análise de fraude. Quase todas vêm do mesmo estado. Os rótulos de julho e
@@ -18,3 +18,11 @@
 4. Confira: `make conferir c=p3`
 
 Barrado é o pedido que vai para a revisão (nota acima do threshold). Não troque o modelo, o threshold nem os pedidos: eles chegam assim.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+<!-- videos:fim -->

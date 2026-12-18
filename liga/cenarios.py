@@ -17,7 +17,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
                           devolve [(ok, texto)]: o que precisa estar certo.
                           Recusa("...") quando falta um pre-requisito.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe do placar: o relogio e o placar sao do app (Jornada).
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime
@@ -68,6 +68,8 @@ def para_terminal(md):
     """Markdown simples, legivel no terminal."""
     linhas = []
     for l in md.strip().splitlines():
+        if re.match(r"^\s*<!--.*-->\s*$", l):  # marcador HTML (ex.: dos videos): so o GitHub mostra
+            continue
         if l.startswith("# "):
             l = N + l[2:].strip() + F
         elif l.startswith("## "):

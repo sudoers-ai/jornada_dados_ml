@@ -14,12 +14,14 @@
 Quase nenhum modelo aceita nulo. Mas preencher é a **segunda** pergunta. A primeira é: *por que
 falta?* Um nulo pode ser acaso (MCAR), consequência de outra coluna (MAR) ou o próprio sinal (MNAR).
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk&list=PLG3GQy8QFLFg)
-- [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg)
-- [A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg)
-- [O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4&list=PLG3GQy8QFLFg)
+- [Aula 12 - Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk)
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+- [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes)
+- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

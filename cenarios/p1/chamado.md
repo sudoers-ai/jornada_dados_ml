@@ -1,6 +1,6 @@
 # A fila de análise de fraude triplicou
 
-**De:** Marina, da equipe antifraude
+**De:** Marta, da Prevenção a Fraude
 
 > Esta semana a fila de revisão explodiu: eram uns 25 pedidos por semana, e agora são 77. A
 > equipe é a mesma e só dá conta de 10% dos pedidos. Ninguém mexeu no modelo, e não parece

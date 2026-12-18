@@ -14,11 +14,14 @@
 O modelo dá uma nota; a empresa precisa de um sim ou não. O ponto de corte (*threshold*) é uma
 decisão de **negócio**, e não um parâmetro do modelo.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ&list=PLG3GQy8QFLFg)
-- [Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg)
-- [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg)
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g) — corte rápido
+- [Aula 18 - Threshold](https://www.youtube.com/watch?v=wfpKvMMDjvQ)
+- [Aula 03 - Matrix de Confusão para Classificaçãoconfusao](https://www.youtube.com/watch?v=3Ssae0I67YA)
+- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

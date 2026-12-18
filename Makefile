@@ -20,15 +20,31 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER PORTA_MLFLOW PORTA_API
 
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# O core dos dados e o MOMENTO v1-padrao-2026-09, reproduzido pelo gerador
+# canonico (md5 c3dfeabc, identico ao momento) em carga/carregar.sh; as
+# extensoes (extensao_modelagem, ruido_ds) rodam sobre ele. Por isso
+# restaurar-momento recarrega essa carga gerativa e conferir-momento confere
+# as contagens-ancora do momento no transacional.
+LIGA_SERVICO_BANCO := postgres
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers_dw
+LIGA_CMD_MOMENTO   := $(NO_JUPYTER) sh -c 'ls -1 /momento 2>/dev/null | head -1'
+LIGA_CMD_CONFERIR  := $(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)"
+include liga.mk
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         enderecos psql conferir progresso gabarito recomecar prever notebooks testar-trilha testar-docs \
-        cenario dica cenarios rodar testar-cenarios
+        cenario dica cenarios rodar testar-cenarios \
+        instalar testar-sem-solucao testar-com-solucao restaurar-momento
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  Liga Sudoers - Machine Learning"
 	@echo "  ---------------------------------------------------------------"
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 
@@ -36,8 +52,7 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe tudo e carrega os dados na primeira vez
-	$(DC) build mlflow
+subir: .liga.lock liga-aviso ## sobe tudo e carrega os dados na primeira vez
 	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
@@ -107,8 +122,10 @@ notebooks:   ## (manutencao) gera notebooks/*.ipynb a partir de scripts/notebook
 testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (manutencao) confere links, comandos e notebooks da documentacao
+testar-docs: ## (prova) coerencia dos .md, notebooks e a sentinela da familia
 	@python3 tests/conferir_docs.py
+	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
@@ -132,3 +149,37 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ------------------------------------------------- provas publicas (sem solucao)
+testar-sem-solucao: ## (prova) a trilha e os chamados reprovam sem nada feito + docs
+	@[ "$$CI" = "true" ] || [ "$$SIM" = "1" ] || { \
+	  echo ""; \
+	  echo "  Este teste apaga o seu trabalho no MLflow: as runs do experimento e as versões"; \
+	  echo "  do modelo antifraude."; \
+	  echo "  Para rodar mesmo assim: SIM=1 make testar-sem-solucao"; \
+	  echo ""; exit 1; }
+	@$(MAKE) --no-print-directory subir
+	@$(PY) tests/testar_trilha.py
+	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova, repo privado) SOLUCOES=pasta: solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
+	@$(PY) tests/testar_trilha.py
+	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ---- restaurar-momento do ml: carga GERATIVA (= momento por md5) ----
+# Sobrescreve o alvo generico do liga.mk: aqui o banco nao vem de uma imagem
+# de dados, e sim do gerador canonico (identico ao momento por md5) + extensoes.
+restaurar-momento:
+	@if [ "$(SIM)" != "1" ]; then \
+	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; \
+	  printf "  Para confirmar, digite SIM: "; read r; \
+	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; \
+	fi
+	@$(DC) up -d
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh --limpar
+	@echo "  Momento $(MOMENTO) recarregado (carga do gerador canonico)."

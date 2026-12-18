@@ -1,6 +1,6 @@
 # O modelo novo acerta tudo!
 
-**De:** Renata, da Diretoria
+**De:** Teresa, da Diretoria
 
 > O Diego juntou quatro colunas novas, do sistema de pedidos e da logística, à tabela de treino, e o
 > modelo novo dele tem precisão média de 0,99 na validação. Ele quer pôr em produção amanhã. Antes de

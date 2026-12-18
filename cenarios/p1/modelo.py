@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado p1: a fila de revisao da semana (script da Marina, da equipe antifraude).
+Chamado p1: a fila de revisao da semana (script da Marta, da Prevenção a Fraude).
 
 Treina o campeao da trilha, da nota aos pedidos da semana (chamados.pedidos_semana)
 e grava a fila em chamados.fila_semana. Rode:

@@ -1,10 +1,10 @@
 # No teste ele vai melhor que na vida real
 
-**De:** Marina, da equipe antifraude
+**De:** Marta, da Prevenção a Fraude
 
 > Toda segunda-feira o modelo é treinado de novo, com tudo o que se sabe até ali, e passa a semana
 > dando nota aos pedidos. Na validação, ele sempre parece um pouco melhor do que a gente vê na fila.
-> A Renata vai prometer um número para a diretoria e quer o número de verdade. A validação está em
+> A Teresa vai prometer um número para a diretoria e quer o número de verdade. A validação está em
 > `chamados/s2.py`, e as datas em que cada fraude foi confirmada, em `chamados.confirmacoes_s2`.
 
 **Está resolvido quando:** a função `divisoes(X)` do `chamados/s2.py` imita o retreino de segunda (cada bloco de validação só usa, no treino, o que já se saberia quando ele começa, sem jogar fora o que já se sabia), e o MLflow tem o run `s2_validacao` com a precisão média nessa validação (`cv_ap`) ao lado da antiga (`cv_ap_sem_intervalo`).

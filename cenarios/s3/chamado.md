@@ -1,6 +1,6 @@
 # Só conseguimos analisar 5 pedidos por dia
 
-**De:** Marina, da equipe antifraude
+**De:** Marta, da Prevenção a Fraude
 
 > A equipe agora analisa 5 pedidos por dia, todo dia. A fila que a API monta não respeita isso: tem dia
 > em que vêm 2 pedidos e a equipe fica parada, tem dia em que vêm mais do que dá tempo, e eles vêm na

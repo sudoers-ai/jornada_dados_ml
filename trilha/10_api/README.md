@@ -16,10 +16,12 @@
 Modelo que ninguém consegue chamar não existe. A API recebe um pedido e devolve nota e decisão,
 com o **mesmo** pipeline do treino.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Fluxo de Trabalho do Data Science](https://www.youtube.com/watch?v=TaaVzt0zuqM&list=PLG3GQy8QFLFg)
-- [Papel da Equipe de Dados](https://www.youtube.com/watch?v=WaRAl1ix00U&list=PLG3GQy8QFLFg)
+- [Aula 10 - Fluxo de Trabalho do Data Science](https://www.youtube.com/watch?v=TaaVzt0zuqM)
+- [Aula 09 - Papel da Equipe de Dados](https://www.youtube.com/watch?v=WaRAl1ix00U)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

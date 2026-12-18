@@ -14,13 +14,16 @@
 O modelo só conhece o que você conta. Uma hipótese do negócio ("cartão clonado é usado de
 madrugada") vira uma coluna, e a régua da etapa 1 diz se ela ajudou.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg)
-- [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro&list=PLG3GQy8QFLFg)
-- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
-- [Fazendo EDA no Titanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8&list=PLG3GQy8QFLFg)
-- [Fazendo EDA Avançado no Titanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg&list=PLG3GQy8QFLFg)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc) — corte rápido
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+- [Aula 06 - Analise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro)
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+- [Aula 09 - Fazendo EDA no Tintanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8)
+- [Aula 14 - Fazendo EDA Avançado no Tintanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

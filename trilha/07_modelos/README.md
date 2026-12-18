@@ -14,13 +14,17 @@
 Com o preparo pronto, trocar o modelo é trocar uma linha. O difícil é outra coisa: saber se a
 diferença entre eles é **real**.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Modelos para Classificação](https://www.youtube.com/watch?v=yz82wIKvYn4&list=PLG3GQy8QFLFg)
-- [O que são modelos ensemble?](https://www.youtube.com/watch?v=jPF8I0gDteY&list=PLG3GQy8QFLFg)
-- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)
-- [Interpretabilidade](https://www.youtube.com/watch?v=lQ6IwXyVeA4&list=PLG3GQy8QFLFg)
-- [Interpretabilidade Hands-on](https://www.youtube.com/watch?v=P6CL2bVlg98&list=PLG3GQy8QFLFg)
+- [A Importância do Contexto nos Negócios e Modelos Simples](https://www.youtube.com/shorts/SzYp7v8MonU) — corte rápido
+- [Aula 17 - Modelos para Classificação](https://www.youtube.com/watch?v=yz82wIKvYn4)
+- [Aula 04 - O que são modelos ensemble?](https://www.youtube.com/watch?v=jPF8I0gDteY)
+- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw)
+- [Aula 11 - Interpretabilidade](https://www.youtube.com/watch?v=lQ6IwXyVeA4)
+- [Aula 12 - Interpretabilidade Hands-on](https://www.youtube.com/watch?v=P6CL2bVlg98)
+- [Aula 05 - Modelos baseados em regras](https://www.youtube.com/watch?v=_OwnSEzR_6M)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

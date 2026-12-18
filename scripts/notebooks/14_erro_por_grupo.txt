@@ -1,0 +1,66 @@
+=== md
+# Etapa 14 — Erro por grupo: a média esconde o pior caso
+
+> Roteiro completo em `trilha/14_erro_por_grupo/README.md`
+
+Um modelo pode ter um erro médio ótimo e, ainda assim, ser **muito pior para um grupo** de
+clientes ou produtos. A média geral esconde isso: o grupo grande puxa o número para baixo. Esta
+etapa quebra o erro **por grupo** para ver para quem o modelo falha — o mesmo raciocínio vale para
+qualquer modelo, de regressão ou de classificação.
+=== code
+import numpy as np
+
+from liga import registrar_run, conferir
+from liga.regressao import dados_regressao, montar_regressao, validar_regressao
+from liga.grupos import erro_por_grupo
+=== md
+## 14.1 De onde vem o erro
+
+Reusamos a regressão da etapa 12. O `validar_regressao` já guarda, em `.oof`, o valor previsto para
+cada pedido **fora da amostra** (o modelo nunca viu aquele pedido quando o previu). O erro de cada
+pedido é a diferença, em reais, entre o previsto e o real.
+=== code
+X, y = dados_regressao()
+r = validar_regressao(montar_regressao(), X, y, mostrar=False)
+aval = ~np.isnan(r.oof)
+erro = np.abs(y[aval] - r.oof[aval])
+mae_geral = float(erro.mean())
+print("MAE geral: R$ %.2f" % mae_geral)
+=== md
+## 14.2 O mesmo erro, por categoria
+
+`erro_por_grupo` agrupa o erro por uma coluna — aqui, a **categoria principal** do pedido — e
+devolve o erro médio de cada grupo, do maior para o menor. Grupos com menos de 30 pedidos ficam de
+fora: com poucos casos a média balança demais.
+=== code
+categoria = X["categoria_principal"].to_numpy()[aval]
+tabela = erro_por_grupo(categoria, erro)
+tabela.round(2)
+=== md
+A primeira linha é o **pior grupo**: a categoria em que o modelo erra mais, em reais. Repare como
+ela fica acima do MAE geral — a média sozinha nunca mostraria isso.
+=== code
+pior = tabela.iloc[0]
+mae_pior = float(pior["mae"])
+razao = mae_pior / mae_geral
+print("pior grupo: %s" % pior["grupo"])
+print("MAE do pior grupo: R$ %.2f  (%.2f× o MAE geral de R$ %.2f)" % (mae_pior, razao, mae_geral))
+=== md
+## 14.3 O que fazer com isso
+
+Saber que o modelo é pior para um grupo é o primeiro passo. As saídas costumam ser: coletar mais
+dados daquele grupo, criar features que o descrevam melhor, ou tratá-lo com um modelo à parte. O
+que **não** dá é confiar só na média geral e seguir em frente.
+
+## 14.4 Grave o run
+
+O run guarda o erro geral, o erro do pior grupo e a razão entre eles (a **principal**: quantas
+vezes o pior grupo erra mais que a média).
+=== code
+registrar_run("erro_por_grupo", etapa=14,
+              metricas={"razao": razao, "mae_geral": mae_geral, "mae_pior": mae_pior},
+              params={"pior_grupo": pior["grupo"], "coluna": "categoria_principal"});
+=== md
+## 14.5 A prova
+=== code
+conferir(14)

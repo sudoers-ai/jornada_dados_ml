@@ -1,0 +1,66 @@
+# 1️⃣4️⃣ Erro por grupo: a média esconde o pior caso
+
+> ⬅️ Anterior: [13. Agrupamento](../13_agrupamento/README.md) · [README principal](../../README.md) · Etapa 14 de 14
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/14_erro_por_grupo.ipynb` |
+| **Você constrói** | a quebra do erro por grupo e o run `erro_por_grupo` no MLflow |
+| **A prova** | `make conferir e=14` |
+| **Tempo** | 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Um modelo pode ter um erro médio ótimo e, mesmo assim, ser **pior para um grupo** de clientes ou
+produtos. A média geral esconde isso, porque o grupo grande puxa o número para baixo. A única forma
+de saber é **quebrar o erro por grupo** e olhar. Aqui, a categoria pior fica cerca de 10% acima da
+média — uma diferença modesta, mas você só tem certeza de que é modesta **porque conferiu**; em
+outros modelos e outros dados, o buraco costuma ser bem maior. Este passo vale para qualquer modelo,
+de regressão ou de classificação.
+
+## ▶️ Passo a passo
+
+1. Abra **http://localhost:8898** e, na pasta `notebooks`, o `14_erro_por_grupo.ipynb`.
+2. Rode cada célula com `Shift + Enter`, **lendo o texto antes**.
+3. Seção **14.1**: o erro de cada pedido vem do `.oof` da regressão da etapa 12 (fora da amostra).
+4. Seção **14.2**: o mesmo erro, quebrado por categoria. Veja por que grupos pequenos ficam de fora.
+5. Seção **14.3**: o pior grupo e a razão entre o erro dele e o erro geral. O que fazer com isso.
+6. Seção **14.4**: grave o run `erro_por_grupo`. Rode a **14.5** (a conferência).
+
+## ✅ A prova
+
+```bash
+make conferir e=14
+```
+
+```text
+  ✅ run 'erro_por_grupo' gravado no MLflow
+  ✅ run 'erro_por_grupo': razao = 1,103, como esperado
+
+✅ Etapa 14 concluída!
+```
+
+(A saída acima está resumida nos itens principais.)
+
+## 🧪 Experimente errar
+
+Na 14.2, troque a coluna do recorte: use `X["uf_compra"]` no lugar de `X["categoria_principal"]`. A razão cai para perto de 1,0 — entre estados o modelo erra quase igual. **O recorte que você escolhe muda a resposta.** A pergunta certa não é "tem grupo pior?", e sim "qual recorte importa para o meu negócio?".
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `ml.pedidos está vazia` | Rode `make carregar` no terminal |
+| `razao` diferente do esperado | A regressão da etapa 12 mudou? Rode o notebook inteiro: Kernel → Restart and Run All |
+| Travei | `make gabarito e=14` roda o notebook por você |
+
+## ✅ Antes de seguir
+
+* [ ] Sei por que uma média de erro pode esconder um grupo mal atendido
+* [ ] Sei por que grupos pequenos ficam de fora da conta
+* [ ] Sei o que fazer quando um grupo erra muito mais que a média
+* [ ] `make conferir e=14` deu ✅
+
+---
+
+# ➡️ Continue em [desafios/desafios.md](../../desafios/desafios.md)

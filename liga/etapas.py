@@ -13,6 +13,9 @@ ETAPAS = [
     (9,  "Prova final e registro",          "09_registro"),
     (10, "A API",                           "10_api"),
     (11, "Monitoramento e retreino",        "11_monitoramento"),
+    (12, "Regressão",                       "12_regressao"),
+    (13, "Agrupamento",                     "13_agrupamento"),
+    (14, "Erro por grupo",                  "14_erro_por_grupo"),
 ]
 
 

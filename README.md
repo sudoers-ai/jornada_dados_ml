@@ -30,6 +30,9 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 | **MLflow** | "O que eu já tentei, e que versão está valendo?" |
 | **API** | "Como outro sistema usa o meu modelo?" |
 | **Monitoramento** | "O mundo mudou? O modelo ainda serve?" |
+| **Regressão** | "E quando o alvo é um número, não um sim/não?" |
+| **Agrupamento** (KMeans) | "Dá para achar grupos sem ter rótulo?" |
+| **Erro por grupo** | "A média esconde um grupo mal atendido?" |
 
 ---
 
@@ -134,7 +137,7 @@ Na primeira vez ele monta a imagem (alguns minutos) e carrega os dados (cerca de
 
 | Serviço | Endereço | O que você deve ver |
 |---|---|---|
-| **JupyterLab** | http://localhost:8898 | a pasta `notebooks`, com onze notebooks |
+| **JupyterLab** | http://localhost:8898 | a pasta `notebooks`, com quatorze notebooks |
 | **MLflow** | http://localhost:5050 | a lista de experimentos |
 | **API** | http://localhost:8100/docs | a documentação interativa (ainda sem modelo: é normal) |
 
@@ -152,22 +155,29 @@ Tudo "a fazer". Ao longo da trilha ele vai ficando verde.
 
 Leia o **roteiro**, depois abra o **notebook**. Siga na ordem: cada etapa usa a anterior.
 
-| # | Etapa (roteiro) | Notebook | Você constrói | A prova |
-|---|---|---|---|---|
-| 1 | [O problema e a régua](./trilha/01_o_problema_e_a_regua/README.md) | `01_o_problema_e_a_regua` | a validação temporal e os dois primeiros runs no MLflow | `make conferir e=1` |
-| 2 | [Imputação](./trilha/02_imputacao/README.md) | `02_imputacao` | o bloco de imputação do pipeline | `make conferir e=2` |
-| 3 | [Feature engineering](./trilha/03_feature_engineering/README.md) | `03_feature_engineering` | oito features e uma ablação | `make conferir e=3` |
-| 4 | [Codificação: OHE e TE-OOF](./trilha/04_codificacao/README.md) | `04_codificacao` | o target encoding sem vazamento | `make conferir e=4` |
-| 5 | [Normalização e padronização](./trilha/05_escala/README.md) | `05_escala` | a escolha da escala, com prova, e um teste de PCA | `make conferir e=5` |
-| 6 | [Regularização](./trilha/06_regularizacao/README.md) | `06_regularizacao` | a curva de regularização e a escolha do C | `make conferir e=6` |
-| 7 | [Modelagem: três famílias](./trilha/07_modelos/README.md) | `07_modelos` | a comparação e a escolha do campeão | `make conferir e=7` |
-| 8 | [Threshold](./trilha/08_threshold/README.md) | `08_threshold` | a decisão de negócio | `make conferir e=8` |
-| 9 | [Prova final e registro](./trilha/09_registro/README.md) | `09_registro` | duas versões no Model Registry | `make conferir e=9` |
-| 10 | [A API](./trilha/10_api/README.md) | `10_api` | chamadas reais ao modelo, promoção e rollback | `make conferir e=10` |
-| 11 | [Monitoramento e retreino](./trilha/11_monitoramento/README.md) | `11_monitoramento` | o relatório de drift e a versão candidata | `make conferir e=11` |
-| 12 | [Desafios](./desafios/desafios.md) | — | o que você quiser | os seus entregáveis |
+| # | Conta? | Etapa (roteiro) | Notebook | Você constrói | A prova |
+|---|---|---|---|---|---|
+| 1 | ✅ conta | [O problema e a régua](./trilha/01_o_problema_e_a_regua/README.md) | `01_o_problema_e_a_regua` | a validação temporal e os dois primeiros runs no MLflow | `make conferir e=1` |
+| 2 | ✅ conta | [Imputação](./trilha/02_imputacao/README.md) | `02_imputacao` | o bloco de imputação do pipeline | `make conferir e=2` |
+| 3 | ✅ conta | [Feature engineering](./trilha/03_feature_engineering/README.md) | `03_feature_engineering` | oito features e uma ablação | `make conferir e=3` |
+| 4 | ✅ conta | [Codificação: OHE e TE-OOF](./trilha/04_codificacao/README.md) | `04_codificacao` | o target encoding sem vazamento | `make conferir e=4` |
+| 5 | ✅ conta | [Normalização e padronização](./trilha/05_escala/README.md) | `05_escala` | a escolha da escala, com prova, e um teste de PCA | `make conferir e=5` |
+| 6 | ✅ conta | [Regularização](./trilha/06_regularizacao/README.md) | `06_regularizacao` | a curva de regularização e a escolha do C | `make conferir e=6` |
+| 7 | ✅ conta | [Modelagem: três famílias](./trilha/07_modelos/README.md) | `07_modelos` | a comparação e a escolha do campeão | `make conferir e=7` |
+| 8 | ✅ conta | [Threshold](./trilha/08_threshold/README.md) | `08_threshold` | a decisão de negócio | `make conferir e=8` |
+| 9 | ➕ extra | [Prova final e registro](./trilha/09_registro/README.md) | `09_registro` | duas versões no Model Registry | `make conferir e=9` |
+| 10 | ➕ extra | [A API](./trilha/10_api/README.md) | `10_api` | chamadas reais ao modelo, promoção e rollback | `make conferir e=10` |
+| 11 | ➕ extra | [Monitoramento e retreino](./trilha/11_monitoramento/README.md) | `11_monitoramento` | o relatório de drift e a versão candidata | `make conferir e=11` |
+| 12 | ✅ conta | [Regressão](./trilha/12_regressao/README.md) | `12_regressao` | uma regressão temporal e a régua MAE/RMSE/R² | `make conferir e=12` |
+| 13 | ✅ conta | [Agrupamento](./trilha/13_agrupamento/README.md) | `13_agrupamento` | um agrupamento (KMeans) e a silhueta | `make conferir e=13` |
+| 14 | ✅ conta | [Erro por grupo](./trilha/14_erro_por_grupo/README.md) | `14_erro_por_grupo` | a quebra do erro do modelo por grupo | `make conferir e=14` |
+| 15 | — | [Desafios](./desafios/desafios.md) | — | o que você quiser | os seus entregáveis |
 
-Tempo estimado: de 7 a 8 horas. O ambiente guarda o seu progresso entre uma aula e outra.
+> **Conta para a disciplina:** as etapas **1 a 8** e **12 a 14** (11 no total). As etapas
+> **9, 10 e 11** são de MLOps e ficam como **extra**: continuam na trilha, são opcionais,
+> aprofundam o assunto e fazem a ponte para a disciplina seguinte.
+
+Tempo estimado: de 8 a 10 horas. O ambiente guarda o seu progresso entre uma aula e outra.
 
 ---
 

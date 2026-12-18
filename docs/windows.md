@@ -136,7 +136,7 @@ Python, Anaconda nem Jupyter no Windows.
 > Já tem Jupyter ou Anaconda instalado no Windows? Sem problema: o da
 > disciplina usa a porta **8898**, e não a 8888 de costume, justamente para
 > os dois não brigarem. Só não confunda as abas: o da disciplina abre direto
-> na pasta `notebooks`, com os onze notebooks da trilha.
+> na pasta `notebooks`, com os quatorze notebooks da trilha.
 
 **Onde ficam os notebooks que você salva.** Dentro do Linux, em
 `~/jornada_dados_ml/notebooks`. O `Ctrl + S` do JupyterLab grava

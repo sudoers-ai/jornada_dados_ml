@@ -21,9 +21,13 @@ RUNS = {1: ["dummy", "primeiro_modelo"], 2: ["imputacao_moda", "imputacao"], 3: 
         4: ["codificacao_sem", "codificacao_ohe", "codificacao_te_ingenuo", "codificacao_te_oof", "codificacao"],
         5: ["escala_sem", "escala_normalizacao", "escala", "escala_pca"],
         6: ["regularizacao", "boosting_sem_freio", "boosting_com_freio"],
-        7: ["logistica_l1", "random_forest", "boosting"], 8: ["threshold"], 11: ["monitoramento"]}
-METRICAS = {8: ["threshold", "precisao", "recall"], 11: ["novos_ap", "psi_valor_total"]}
-PARAMS = {"regularizacao": ["penalidade", "C"]}
+        7: ["logistica_l1", "random_forest", "boosting"], 8: ["threshold"], 11: ["monitoramento"],
+        12: ["regressao"], 13: ["agrupamento"], 14: ["erro_por_grupo"]}
+METRICAS = {8: ["threshold", "precisao", "recall"], 11: ["novos_ap", "psi_valor_total"],
+            12: ["reg_r2"], 13: ["silhueta"], 14: ["razao"]}
+PARAMS = {"regularizacao": ["penalidade", "C"], "agrupamento": ["n_grupos"]}
+# metricas fora da faixa 0-1 (R$, razoes) ou sensiveis a biblioteca pedem uma folga maior
+TOLERANCIAS = {"regressao": 0.01, "agrupamento": 0.02, "erro_por_grupo": 0.05}
 # a logistica sem escala nao converge: o numero depende da maquina, so se confere que o run existe
 SO_EXISTIR = {"escala_sem"}
 
@@ -38,6 +42,8 @@ def main():
             item = {"metricas": {m: round(run.data.metrics[m], 4) for m in METRICAS.get(etapa, ["cv_ap", "cv_auc"])}}
             if nome in PARAMS:
                 item["params"] = {p: run.data.params[p] for p in PARAMS[nome]}
+            if nome in TOLERANCIAS:
+                item["tolerancia"] = TOLERANCIAS[nome]
             if nome in SO_EXISTIR:
                 item.pop("metricas")
             ref[str(etapa)][nome] = item

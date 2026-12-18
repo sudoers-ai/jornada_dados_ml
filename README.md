@@ -74,6 +74,12 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 
 > **Você não precisa instalar Python, Jupyter, scikit-learn nem MLflow.** Tudo roda em containers.
 
+As ferramentas e os dados vêm fixados em [`liga.versao`](liga.versao) (família de
+imagens `2027.1`, momento `v1-padrao-2026-09`): todo aluno, em qualquer máquina,
+usa exatamente as mesmas versões e vê os mesmos números. `make instalar` baixa as
+imagens uma vez; se um dia aparecer "há versão nova", feche os chamados abertos e
+rode `make atualizar`.
+
 ### 🪟 Estou no Windows (a maioria da turma)
 
 Siga primeiro o guia **[Preparando o Windows](./docs/windows.md)** e depois continue do passo
@@ -117,10 +123,11 @@ Todas as linhas com ✅. Porta ocupada? O próprio comando diz que linha do `.en
 ### 4. Suba o ambiente
 
 ```bash
+make instalar   # baixa as ferramentas prontas da Jornada (so na 1a vez; ~2 GB)
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e carrega os dados (cerca de 1 minuto). No fim:
+Na primeira vez, `make subir` carrega os dados da Liga (cerca de 1 minuto). No fim:
 
 ```text
   particao  | pedidos | fraudes | pct_fraude |     de     |    ate

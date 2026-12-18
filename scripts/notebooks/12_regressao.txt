@@ -1,0 +1,86 @@
+=== md
+# Etapa 12 — Regressão: prever o valor do pedido
+
+> Roteiro completo em `trilha/12_regressao/README.md`
+
+Até aqui você previu um **sim ou não** (é fraude?). Agora o alvo é um **número**: quanto vai
+custar o pedido. Muda o tipo de modelo e, principalmente, muda a **régua** — acurácia e AP não
+existem para número. A validação temporal continua a mesma da etapa 1.
+=== code
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.dummy import DummyRegressor
+
+from liga import registrar_run, conferir
+from liga.regressao import (dados_regressao, montar_regressao, validar_regressao, medir_regressao,
+                            ENTRADAS_NUM, ENTRADAS_CAT)
+=== md
+## 12.1 O alvo é um número
+
+`dados_regressao()` devolve as mesmas linhas do treino, mas agora `y` é o **valor do pedido**, em
+reais. As entradas são só o que se sabe **antes de fechar a conta** — nada derivado do próprio
+valor, senão o modelo "preveria" uma conta que ele já viu.
+=== code
+X, y = dados_regressao()
+print(X.shape, "| valor médio: R$ %.2f | mínimo: R$ %.2f | máximo: R$ %.2f" % (y.mean(), y.min(), y.max()))
+print("entradas numéricas:", ENTRADAS_NUM)
+print("entradas categóricas:", ENTRADAS_CAT)
+X.head(3)
+=== md
+## 12.2 A régua da regressão
+
+Não dá para dizer "acertou" ou "errou" um número: a pergunta é **de quanto foi o erro**. Três
+medidas respondem isso:
+
+| Medida | Pergunta | Unidade |
+|---|---|---|
+| **MAE** | de quanto, em média, a previsão erra? | reais |
+| **RMSE** | e quando erra feio? (pesa mais os erros grandes) | reais |
+| **R²** | quanto da variação do valor o modelo explica? — é a **principal** | sem unidade (1 = perfeito) |
+
+O ponto de partida é o modelo preguiçoso da regressão: **chutar sempre a média**. O R² dele é 0
+por definição. Qualquer modelo útil tem que ficar bem acima disso.
+=== code
+mae_media = np.abs(y - y.mean()).mean()
+print("chutar a média: MAE R$ %.2f | R² 0,000 (é a definição do R²)" % mae_media)
+=== md
+## 12.3 O modelo
+
+Uma **regressão linear** dentro de um pipeline com as mesmas peças das etapas 2 a 5: imputação e
+escala nas numéricas, `'desconhecido'` e one-hot nas categóricas. A régua é a validação **temporal**
+(`validar_regressao`): treina com o passado, mede no bloco seguinte, como na etapa 1.
+=== code
+modelo = montar_regressao()
+r = validar_regressao(modelo, X, y, nome="regressão linear")
+=== md
+O R² saiu bem acima de 0: o modelo explica boa parte do valor do pedido, e o MAE diz em **reais**
+quanto ele erra em média. Compare o MAE com o do "chutar a média" acima: essa diferença é o que o
+modelo acrescenta.
+
+Um gráfico ajuda a ver onde ele erra. Cada ponto é um pedido: previsto (x) contra real (y). A
+linha é o acerto perfeito.
+=== code
+aval = ~np.isnan(r.oof)
+plt.figure(figsize=(5, 5))
+plt.scatter(r.oof[aval], y[aval], s=6, alpha=0.3)
+lim = [0, np.percentile(y, 99)]
+plt.plot(lim, lim, "r--", linewidth=1)
+plt.xlim(lim); plt.ylim(lim)
+plt.xlabel("valor previsto (R$)"); plt.ylabel("valor real (R$)")
+plt.title("previsto × real (fora da amostra)")
+plt.show()
+=== md
+## 12.4 Grave o run
+
+Como nas etapas 1 a 8, a tentativa vira um **run** no MLflow. Aqui as métricas vêm do
+`validar_regressao` (R², MAE e RMSE), e não da classificação.
+=== code
+registrar_run("regressao", etapa=12, resultado=r,
+              params={"modelo": "regressao_linear", "entradas": "%d num + %d cat" % (len(ENTRADAS_NUM), len(ENTRADAS_CAT))});
+=== md
+Abra o **MLflow** em http://localhost:5050, experimento **antifraude**: o run `regressao` está lá,
+com `reg_r2`, `reg_mae` e `reg_rmse`.
+
+## 12.5 A prova
+=== code
+conferir(12)

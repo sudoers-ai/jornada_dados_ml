@@ -149,6 +149,33 @@
    }
   }
  },
+ "12": {
+  "regressao": {
+   "metricas": {
+    "reg_r2": 0.5551
+   },
+   "tolerancia": 0.01
+  }
+ },
+ "13": {
+  "agrupamento": {
+   "metricas": {
+    "silhueta": 0.1425
+   },
+   "params": {
+    "n_grupos": "4"
+   },
+   "tolerancia": 0.02
+  }
+ },
+ "14": {
+  "erro_por_grupo": {
+   "metricas": {
+    "razao": 1.1032
+   },
+   "tolerancia": 0.05
+  }
+ },
  "9": {
   "prova_final": {
    "teste_ap": 0.7565

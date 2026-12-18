@@ -334,7 +334,7 @@ def conferiu(etapa=None, silencioso=True):
     rel = _Relatorio()
     try:
         cliente = _cliente()
-        if etapa <= 8:
+        if etapa <= 8 or etapa >= 12:
             _runs_da_etapa(rel, cliente, etapa)
         elif etapa == 9:
             _etapa_9(rel, cliente)

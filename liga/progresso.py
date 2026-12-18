@@ -9,7 +9,7 @@ from liga.experimento import MODELO
 def _comecou(cliente, n):
     """A etapa ja tem alguma coisa feita (mesmo que com pendencias)?"""
     try:
-        if n <= 8:
+        if n <= 8 or n >= 12:
             return any(ultimo_run(cliente, n, nome) for nome in referencia()[str(n)])
         if n in (10, 11):
             return bool(ultimo_run(cliente, n, {10: "api", 11: "monitoramento"}[n]))

@@ -1,0 +1,71 @@
+=== md
+# Etapa 13 — Agrupamento: achar grupos sem rótulo
+
+> Roteiro completo em `trilha/13_agrupamento/README.md`
+
+Nas etapas anteriores sempre havia uma resposta certa (fraude, valor). **Agrupamento** não tem
+rótulo: o objetivo é **descobrir** grupos de pedidos parecidos. É o aprendizado **não
+supervisionado** — e por isso a avaliação também muda.
+=== code
+import numpy as np
+import pandas as pd
+
+from liga import registrar_run, conferir
+from liga.agrupamento import dados_agrupamento, montar_agrupamento, avaliar_agrupamento, COLUNAS
+=== md
+## 13.1 O perfil do pedido
+
+`dados_agrupamento()` traz só colunas numéricas do perfil do pedido e do cliente — **sem o rótulo
+de fraude**. O KMeans vai juntar quem está perto no espaço dessas colunas.
+=== code
+X = dados_agrupamento()
+print(X.shape)
+print("colunas:", COLUNAS)
+X.describe().T[["mean", "min", "max"]]
+=== md
+## 13.2 Por que escalar antes
+
+O KMeans mede **distância**. `valor_total` vai a milhares; `qtd_itens` fica em dezenas. Sem
+padronizar, a coluna de maior número manda sozinha na distância e as outras somem — o mesmo
+problema da etapa 5. Por isso o pipeline tem `StandardScaler` antes do KMeans, e a silhueta é
+medida **nesse mesmo espaço** já escalado.
+
+## 13.3 Quantos grupos?
+
+Não há resposta certa. Um critério é a **silhueta**: de -1 a 1, mede se os grupos ficaram coesos
+(cada ponto perto dos do seu grupo) e separados (longe dos outros). Testamos alguns valores de `k`:
+=== code
+for k in range(2, 7):
+    medidas, _ = avaliar_agrupamento(montar_agrupamento(k=k), X)
+    print("k=%d  silhueta %.3f  maior grupo %.0f%%" % (k, medidas["silhueta"], 100 * medidas["maior_grupo"]))
+=== md
+Repare: a silhueta é **maior com k = 2**. Mas dois grupos quase sempre viram "o grande" e "o
+pequeno" e dizem pouco para o negócio — olhe a coluna do maior grupo: com k = 2, um grupo sozinho
+fica com mais da metade dos pedidos. Escolhemos **k = 4**: uma silhueta um pouco menor, em troca de
+grupos mais específicos e equilibrados. A métrica ajuda, mas **não decide sozinha** — quem decide é
+para que os grupos vão servir. Treinamos então o agrupamento final e guardamos o grupo de cada pedido.
+=== code
+pipe = montar_agrupamento(k=4)
+medidas, rotulos = avaliar_agrupamento(pipe, X)
+print("silhueta %.3f | maior grupo %.0f%% | %d grupos" % (medidas["silhueta"], 100 * medidas["maior_grupo"], medidas["n_grupos"]))
+=== md
+## 13.4 O que cada grupo é
+
+O número do grupo não quer dizer nada sozinho. Ele ganha sentido quando olhamos o **perfil médio**
+de cada um: aqui dá para ler "pedidos grandes de cliente antigo", "primeira compra pequena", e
+assim por diante.
+=== code
+perfil = X.copy()
+perfil["grupo"] = rotulos
+perfil.groupby("grupo").agg(pedidos=("valor_total", "size"), **{c: (c, "mean") for c in COLUNAS}).round(1)
+=== md
+## 13.5 Grave o run
+
+A tentativa vira um run no MLflow, com a silhueta, o tamanho do maior grupo e o `k` escolhido.
+=== code
+registrar_run("agrupamento", etapa=13, metricas=medidas,
+              params={"n_grupos": 4, "algoritmo": "kmeans"});
+=== md
+## 13.6 A prova
+=== code
+conferir(13)

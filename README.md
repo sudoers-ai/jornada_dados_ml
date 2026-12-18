@@ -276,7 +276,7 @@ docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
 ---
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos sobre métricas, regressão e vieses em modelos.
 

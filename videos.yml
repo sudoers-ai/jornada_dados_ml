@@ -94,6 +94,7 @@ chamados:
     - KQkx6nQ5IAk
 
 # Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
 apoio_intro: "Cortes rápidos sobre métricas, regressão e vieses em modelos."
 apoio:
   Métricas de classificação:

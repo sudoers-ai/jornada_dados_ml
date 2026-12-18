@@ -2,6 +2,8 @@
 
 > ⬅️ Anterior: [9. Prova final e registro](../09_registro/README.md) · [README principal](../../README.md) · Etapa 10 de 14
 
+> ➕ **extra, opcional** — MLOps, ponte para a disciplina seguinte.
+
 | | |
 |---|---|
 | **Notebook** | `notebooks/10_api.ipynb` |

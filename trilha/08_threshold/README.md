@@ -64,4 +64,4 @@ Calcule o threshold com as notas do **próprio treino** (`modelo.fit(X, y).predi
 
 ---
 
-# ➡️ Continue em [trilha/09_registro/README.md](../09_registro/README.md)
+# ➡️ Continue em [9. Prova final e registro](../09_registro/README.md) (➕ extra, MLOps) ou vá direto para a [12. Regressão](../12_regressao/README.md) (✅ conta)

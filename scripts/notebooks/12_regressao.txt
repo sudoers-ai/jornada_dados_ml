@@ -38,8 +38,10 @@ medidas respondem isso:
 | **RMSE** | e quando erra feio? (pesa mais os erros grandes) | reais |
 | **R²** | quanto da variação do valor o modelo explica? — é a **principal** | sem unidade (1 = perfeito) |
 
-O ponto de partida é o modelo preguiçoso da regressão: **chutar sempre a média**. O R² dele é 0
-por definição. Qualquer modelo útil tem que ficar bem acima disso.
+O ponto de partida é o modelo preguiçoso da regressão: **chutar sempre a média**. Na própria
+amostra o R² dele é 0 por definição; **fora da amostra**, chutar a média do passado no bloco
+seguinte dá um R² perto de zero e até um pouco negativo. Qualquer modelo útil tem que ficar bem
+acima disso.
 === code
 mae_media = np.abs(y - y.mean()).mean()
 print("chutar a média: MAE R$ %.2f | R² 0,000 (é a definição do R²)" % mae_media)

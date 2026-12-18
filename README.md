@@ -1,5 +1,8 @@
 # 🤖 Liga Sudoers — Machine Learning
 
+> 🗺️ **Na Jornada, este curso é «Os 93% que enganam».** Você ensina o sistema a reconhecer a fraude e aprende a não se enganar com um número bonito.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ml) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 ![Desafio Engenheiro de Dados](Desafio%20-%20Jornada%20Engenharia%20de%20Dados.png "Desafio Engenheiro de Dados")
 
 > Parte da **Jornada de Dados**. Em

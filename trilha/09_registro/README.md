@@ -1,6 +1,6 @@
 # 9️⃣ Prova final e registro
 
-> ⬅️ Anterior: [8. Threshold](../08_threshold/README.md) · [README principal](../../README.md) · Etapa 9 de 11
+> ⬅️ Anterior: [8. Threshold](../08_threshold/README.md) · [README principal](../../README.md) · Etapa 9 de 14
 
 | | |
 |---|---|

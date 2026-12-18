@@ -1,6 +1,6 @@
 # 1️⃣1️⃣ Monitoramento e retreino
 
-> ⬅️ Anterior: [10. A API](../10_api/README.md) · [README principal](../../README.md) · Etapa 11 de 11
+> ⬅️ Anterior: [10. A API](../10_api/README.md) · [README principal](../../README.md) · Etapa 11 de 14
 
 | | |
 |---|---|
@@ -63,4 +63,4 @@ Simule outra mudança: todos os aparelhos chegam nulos (`dispositivo_modelo = No
 
 ---
 
-# ➡️ Continue em [desafios/desafios.md](../../desafios/desafios.md)
+# ➡️ Continue em [trilha/12_regressao/README.md](../12_regressao/README.md)

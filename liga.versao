@@ -1,0 +1,5 @@
+# Versao da familia de imagens e do momento dos dados da Liga Sudoers.
+# Versionado: o curso inteiro fica preso a esta familia e a este momento.
+# Trocar aqui e depois rodar "make atualizar" (nunca no meio de um chamado aberto).
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

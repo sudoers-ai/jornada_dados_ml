@@ -6,16 +6,16 @@
 #   mlflow     servidor do MLflow: experimentos, runs e versoes de modelo
 #   api        FastAPI que serve o modelo registrado no MLflow
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
-# Os tres servicos Python usam a MESMA imagem (um build so).
+# Os tres servicos Python usam a MESMA imagem da familia 2027.1 (liga-jupyter),
+# baixada do registro (sem build). A versao fica em liga.versao (FAMILIA).
 # ==========================================================================
 name: jornada_dados_ml
 
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: ml_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -35,8 +35,7 @@ services:
     networks: [ml_net]
 
   mlflow:
-    build: ./ferramentas
-    image: jornada_dados_ml/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ml_mlflow
     environment:
       TZ: America/Sao_Paulo
@@ -67,7 +66,7 @@ services:
     networks: [ml_net]
 
   jupyter:
-    image: jornada_dados_ml/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ml_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -104,7 +103,7 @@ services:
     networks: [ml_net]
 
   api:
-    image: jornada_dados_ml/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ml_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:

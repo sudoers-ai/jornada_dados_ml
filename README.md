@@ -69,7 +69,7 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~3 GB de disco
+* [ ] ~3 GB de RAM livres e ~4 GB de disco (as imagens da Liga baixam uma vez só)
 * [ ] Um navegador
 
 > **Você não precisa instalar Python, Jupyter, scikit-learn nem MLflow.** Tudo roda em containers.

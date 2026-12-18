@@ -20,7 +20,9 @@
 Barrado é o pedido que vai para a revisão (nota acima do threshold). Não troque o modelo, o threshold nem os pedidos: eles chegam assim.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
 <!-- videos:fim -->

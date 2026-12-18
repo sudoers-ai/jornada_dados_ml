@@ -19,7 +19,9 @@
 Não troque o modelo: a pergunta é se **ele** é bom.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948) — corte rápido
 <!-- videos:fim -->

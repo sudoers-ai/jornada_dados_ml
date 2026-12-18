@@ -359,6 +359,9 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 **A História do Bit**
 
 - [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://www.youtube.com/watch?v=jgKQvyZ1Lco)
+- [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f) — artigo
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
+- [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
 <!-- videos:fim aprofundar -->
 
 ## 📖 Artigos

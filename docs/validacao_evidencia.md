@@ -19,7 +19,7 @@ existe se a etapa deu certo.
 | 9 | `make conferir e=9` | duas versões com alias e threshold; AP no teste 0,757 |
 | 10 | `make conferir e=10` | a nota da API igual à do modelo carregado do registry, e o run `api` |
 | 11 | `make conferir e=11` | run `monitoramento` e versão `@candidato` |
-| fim | `make progresso` | `11 de 11 etapas concluídas` |
+| fim | `make progresso` | `11 de 11 que contam` |
 
 ## O que guardar
 

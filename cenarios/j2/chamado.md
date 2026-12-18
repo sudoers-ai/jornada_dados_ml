@@ -17,3 +17,9 @@
 4. Confira: `make conferir c=j2`
 
 Não troque o modelo: a pergunta é se **ele** é bom.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948) — corte rápido
+<!-- videos:fim -->

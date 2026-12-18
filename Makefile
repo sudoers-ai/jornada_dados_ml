@@ -125,6 +125,7 @@ testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
 testar-docs: ## (prova) coerencia dos .md, notebooks e a sentinela da familia
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos

@@ -14,11 +14,13 @@
 Modelo faz conta, e conta não aceita texto. Com poucas categorias, *one-hot encoding* (OHE). Com
 centenas, *target encoding* (TE) — que, feito do jeito óbvio, entrega a resposta ao modelo.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8&list=PLG3GQy8QFLFg)
-- [Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)
-- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
+- [Aula 15 - Codificação](https://www.youtube.com/watch?v=HVCHbuFFGH8)
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

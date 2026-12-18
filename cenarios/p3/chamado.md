@@ -18,3 +18,9 @@
 4. Confira: `make conferir c=p3`
 
 Barrado é o pedido que vai para a revisão (nota acima do threshold). Não troque o modelo, o threshold nem os pedidos: eles chegam assim.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+<!-- videos:fim -->

@@ -17,11 +17,13 @@ isso e outros nem percebem. Saber **quais** evita trabalho à toa.
 Com tudo na mesma escala, dá para fazer a pergunta seguinte: preciso de **todas** estas colunas? O
 PCA (redução de dimensionalidade) responde, e mostra um limite que vale levar para a vida toda.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs&list=PLG3GQy8QFLFg)
-- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
-- [Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q&list=PLG3GQy8QFLFg)
+- [Aula 14 - Escalonamento e Normalização](https://www.youtube.com/watch?v=pQHh4jxFTbs)
+- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

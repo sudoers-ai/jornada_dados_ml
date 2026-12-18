@@ -61,6 +61,12 @@ Na 14.2, troque a coluna do recorte: use `X["uf_compra"]` no lugar de `X["catego
 * [ ] Sei o que fazer quando um grupo erra muito mais que a média
 * [ ] `make conferir e=14` deu ✅
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [desafios/desafios.md](../../desafios/desafios.md)

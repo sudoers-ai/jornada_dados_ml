@@ -14,12 +14,14 @@
 Regularizar é cobrar um preço pela complexidade. Sem preço, o modelo decora o treino
 (*overfitting*); caro demais, não aprende nada (*underfitting*).
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk&list=PLG3GQy8QFLFg)
-- [O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg)
-- [O que é Underfitting?](https://www.youtube.com/watch?v=phKYA4R_j88&list=PLG3GQy8QFLFg)
-- [Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)
+- [Aula 10 - Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+- [Aula 09 - O que é Undefitting?](https://www.youtube.com/watch?v=phKYA4R_j88)
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

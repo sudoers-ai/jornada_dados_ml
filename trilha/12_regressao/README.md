@@ -62,6 +62,13 @@ Na 12.3, troque `montar_regressao()` por `montar_regressao(DummyRegressor(strate
 * [ ] Vi o run `regressao` no MLflow
 * [ ] `make conferir e=12` deu ✅
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Regressão Linear: o modelo mais simples de todos](https://www.youtube.com/shorts/Xr8maR6dN74) — corte rápido
+- [Aula 01 - Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [trilha/13_agrupamento/README.md](../13_agrupamento/README.md)

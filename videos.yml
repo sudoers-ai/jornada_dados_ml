@@ -1,0 +1,156 @@
+# videos.yml - videos e cortes do curso de Machine Learning, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa (nao escorrega ao inserir
+# uma etapa no meio da trilha). O corte rapido vem primeiro, depois as aulas.
+# Todas as 14 etapas tem video. As aulas longas de cada etapa ja estavam ligadas a mao
+# (e foram mantidas); o corte rapido da etapa vem primeiro.
+etapas:
+  01_o_problema_e_a_regua:
+    - R64VmSkL-jg
+    - h1tiPPxNIj4
+    - 5AKkCUHwn64
+    - lYmb30gK3DU
+    - blE14BGlMhk
+    - iOxAR-nNzsw
+    - 3Ssae0I67YA
+    - nLCIvI3KPtw
+    - Td-1KXaLD88
+    - _0CxkzVyFBM
+    - 60SCiVw-p8s
+  02_imputacao:
+    - xj4fYhWtxAk
+    - vr0Ku2Bzgqg
+    - TOvULYGOGes
+    - FJBTYt93YR4
+  03_feature_engineering:
+    - jC7NVm31doc
+    - vG9AvjKCO5w
+    - xxafVAQxHro
+    - gAdAnDHBcaA
+    - YSgRP76UBq8
+    - gNVmpx-tSvg
+  04_codificacao:
+    - HVCHbuFFGH8
+    - Wc5XE9vNK2o
+    - Pixx1TFsshg
+  05_escala:
+    - pQHh4jxFTbs
+    - OQwU-hSo3kw
+    - RhfRHeSh-7Q
+  06_regularizacao:
+    - xO8PKn6Qidk
+    - Pixx1TFsshg
+    - phKYA4R_j88
+    - Wc5XE9vNK2o
+  07_modelos:
+    - SzYp7v8MonU
+    - yz82wIKvYn4
+    - jPF8I0gDteY
+    - iOxAR-nNzsw
+    - lQ6IwXyVeA4
+    - P6CL2bVlg98
+    - _OwnSEzR_6M
+  08_threshold:
+    - VbYEnyKhR5g
+    - wfpKvMMDjvQ
+    - 3Ssae0I67YA
+    - Td-1KXaLD88
+  09_registro:
+    - kWVAAT_fgEs
+    - UDI1iL6KMgQ
+    - nLCIvI3KPtw
+    - 8L0hqH0yGOw
+    - 5AKkCUHwn64
+  10_api:
+    - TaaVzt0zuqM
+    - WaRAl1ix00U
+  11_monitoramento:
+    - tRqdzuiGugA
+    - kmfpmDpcOuY
+    - V9pl4i03O5w
+  12_regressao:
+    - Xr8maR6dN74
+    - eKaOJot51bM
+  13_agrupamento:
+    - kQ7GWtphJyY
+  14_erro_por_grupo:
+    - KQkx6nQ5IAk
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j2:
+    - BJUpDDMw948
+  j3:
+    - kWVAAT_fgEs
+  p3:
+    - KQkx6nQ5IAk
+
+# Cortes de apoio, agrupados por tema.
+apoio_intro: "Cortes rápidos sobre métricas, regressão e vieses em modelos."
+apoio:
+  Métricas de classificação:
+    - R8uMKFJXIh8
+    - lNCa-eJJVy0
+    - 0dFPqOGJH5M
+    - tTtq4vYoOTU
+    - qAgx8YLSyNQ
+    - phW8kudmbnI
+  Interpretar modelos e dados:
+    - X1v16FyS6ZM
+    - --VqBkeOmCg
+  Modelagem supervisionada:
+    - 2gMdevq6ILc
+    - 1LEuo8YfkqQ
+    - 5gNOQGZpNLY
+    - lvsWUj6fK7Y
+  Regressão linear:
+    - NIags87SazU
+    - rF3FS_5lBWg
+    - iffnypx46Lo
+    - 3nsip2lLkR4
+    - ROlHHzoNxzU
+    - v5_YwGYgZyw
+    - ED_7JidBIZg
+    - AcSMmpcDZQA
+    - KgAh7O0o8WE
+    - yuvMQiV84wg
+  Vieses e bom senso em modelos:
+    - CPv_AbmDd5k
+  Machine Learning e IA:
+    - Vo7yEkeOvC8
+    - iVVYSlzRfgQ
+    - dyS5cCTjBJE
+
+# Aulas mais longas, para quem quer ir alem da trilha.
+aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), a base teórica desta disciplina, que não ficaram em nenhuma etapa da trilha."
+aprofundar:
+  Fundamentos de Data Science:
+    - aQd5_vcn18U
+    - OXYIyYiO1Dw
+    - f8xyo7QKkwE
+    - hjhMhx9cqEM
+    - P5ma0mzMVgU
+    - rOvdepjSvvg
+    - BsXxfegCdBA
+  Estatística e análise exploratória:
+    - j1DBGjyPVZ4
+    - lMcTlxLwEkA
+    - e3quRZ7mLQ8
+    - j9yq2QYYdpA
+  Machine Learning, do zero ao pipeline:
+    - xDhakhbbuks
+    - OqajKJcZ8II
+    - gs-KBy03NlI
+    - wXS2qouc3_s
+    - fnhTXwmEBhM
+    - 7H4eg46n2qo
+  A História do Bit:
+    - jgKQvyZ1Lco

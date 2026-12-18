@@ -15,17 +15,21 @@ Antes de treinar qualquer coisa é preciso decidir **o que prever**, **com que d
 medir**. Com 7% de fraude, um modelo que nunca acusa ninguém acerta 93% — e não serve para nada.
 Esta etapa constrói a régua que vai medir todas as outras.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4&list=PLG3GQy8QFLFg)
-- [Validação Cruzada (módulo de Machine Learning)](https://www.youtube.com/watch?v=5AKkCUHwn64&list=PLG3GQy8QFLFg)
-- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg)
-- [Ciclo de Vida do Data Science](https://www.youtube.com/watch?v=blE14BGlMhk&list=PLG3GQy8QFLFg)
-- [Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg)
-- [Matriz de Confusão para Classificação](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg)
-- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg)
-- [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg)
-- [Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg)
+- [Falso Positivo x Falso Negativo: entenda a diferença](https://www.youtube.com/shorts/R64VmSkL-jg) — corte rápido
+- [Aula 11 - Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4)
+- [Aula 16 - Validação Cruzada](https://www.youtube.com/watch?v=5AKkCUHwn64)
+- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU)
+- [Aula 08 - Ciclo de Vida do Data Science](https://www.youtube.com/watch?v=blE14BGlMhk)
+- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw)
+- [Aula 03 - Matrix de Confusão para Classificaçãoconfusao](https://www.youtube.com/watch?v=3Ssae0I67YA)
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88)
+- [Aula 13 - Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM)
+- [Aula 10 - Um exemplo de como usar  Machine Learning](https://www.youtube.com/watch?v=60SCiVw-p8s)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

@@ -62,6 +62,12 @@ Na função `montar_agrupamento` (em `liga/agrupamento.py`), apague o `StandardS
 * [ ] Sei por que o número do grupo só ganha sentido no perfil médio
 * [ ] `make conferir e=13` deu ✅
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 06 - Modelagem não supervisionada](https://www.youtube.com/watch?v=kQ7GWtphJyY)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [trilha/14_erro_por_grupo/README.md](../14_erro_por_grupo/README.md)

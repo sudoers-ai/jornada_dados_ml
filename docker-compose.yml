@@ -35,7 +35,7 @@ services:
     networks: [ml_net]
 
   mlflow:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ml_mlflow
     # root: o volume nomeado mlartifacts nasce dono de root; o servidor (sem
     # dados do aluno) precisa grava-lo. Os artefatos sao lidos via API do MLflow.
@@ -69,7 +69,7 @@ services:
     networks: [ml_net]
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ml_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -114,7 +114,7 @@ services:
     networks: [ml_net]
 
   api:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ml_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -148,7 +148,7 @@ services:
   # exatamente este momento) mais as extensoes. O volume serve de ancora para o
   # make conferir-momento.
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: ml_dados
     volumes:
       - momento:/momento

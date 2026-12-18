@@ -92,12 +92,35 @@
 * [ ] Sei por que uma semana não basta para trocar o modelo
 * [ ] `make conferir e=11` deu ✅
 
-## 12) [Desafios](../desafios/desafios.md)
+## 12) [Regressão](../trilha/12_regressao/README.md) — ✅ conta
+
+* [ ] Sei por que acurácia e AP não servem para um número
+* [ ] Sei o que MAE, RMSE e R² respondem, e qual a unidade de cada um
+* [ ] Sei por que o R² de "chutar a média" é 0
+* [ ] Vi o run `regressao` no MLflow
+* [ ] `make conferir e=12` deu ✅
+
+## 13) [Agrupamento](../trilha/13_agrupamento/README.md) — ✅ conta
+
+* [ ] Sei o que é aprendizado não supervisionado
+* [ ] Sei por que escalar antes do KMeans
+* [ ] Sei o que a silhueta mede e por que não basta olhar só ela
+* [ ] Sei por que o número do grupo só ganha sentido no perfil médio
+* [ ] `make conferir e=13` deu ✅
+
+## 14) [Erro por grupo](../trilha/14_erro_por_grupo/README.md) — ✅ conta
+
+* [ ] Sei por que uma média de erro pode esconder um grupo mal atendido
+* [ ] Sei por que grupos pequenos ficam de fora da conta
+* [ ] Sei o que fazer quando um grupo erra muito mais que a média
+* [ ] `make conferir e=14` deu ✅
+
+## 15) [Desafios](../desafios/desafios.md)
 
 * [ ] As 11 etapas que contam (1 a 8 e 12 a 14) concluídas — as 9 a 11 (MLOps) são extra, opcionais
 * [ ] Escolhi um nível e publiquei os entregáveis
 
-## 13) Chamados do dia a dia
+## 16) Chamados do dia a dia
 
 * [ ] `make cenarios` lista os chamados do Júnior, do Pleno e do Sênior
 * [ ] `make conferir c=j1`: **Chamado j1 resolvido**

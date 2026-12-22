@@ -32,7 +32,7 @@ LIGA_VOLUME_BANCO  := pgdata
 LIGA_DB_USER       := sudoers
 LIGA_DB_NAME       := liga_sudoers_dw
 LIGA_CMD_MOMENTO   := $(NO_JUPYTER) sh -c 'ls -1 /momento 2>/dev/null | head -1'
-LIGA_CMD_CONFERIR  := $(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)"
+LIGA_CMD_CONFERIR  := $(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)" >/dev/null
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \

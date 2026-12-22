@@ -288,6 +288,12 @@ Cortes rápidos sobre métricas, regressão e vieses em modelos.
 - [Falso Positivo: quando o modelo acusa um inocente](https://www.youtube.com/shorts/tTtq4vYoOTU)
 - [Sensibilidade: quantos doentes seu modelo encontra?](https://www.youtube.com/shorts/qAgx8YLSyNQ)
 - [Especificidade: os negativos que o modelo acerta](https://www.youtube.com/shorts/phW8kudmbnI)
+- [Acurácia: a métrica mais usada (e a mais perigosa)](https://www.youtube.com/shorts/NpTYKzUGZ4c)
+- [Quando NÃO usar a Acurácia](https://www.youtube.com/shorts/kRQX43zV_2Y)
+- [Matriz de Confusão: onde mora o Recall](https://www.youtube.com/shorts/XFm_OKrgxCA)
+- [Como avaliar seu modelo pela Matriz de Confusão](https://www.youtube.com/shorts/hq9AOHdr2qk)
+- [Os erros do modelo ficam fora da diagonal](https://www.youtube.com/shorts/5DfdQbnW1H4)
+- [Sensibilidade x Especificidade: qual importa mais?](https://www.youtube.com/shorts/uSo_NZBlDD8)
 
 **Interpretar modelos e dados**
 
@@ -375,6 +381,9 @@ Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com
 ## 📺 Playlist
 
 Para assistir em vídeo, a playlist [A História do Bit](https://www.youtube.com/playlist?list=PLN6BLxkzCZuM) (opcional).
+
+As aulas práticas em sequência, da imputação ao pipeline de classificação no Titanic, estão na playlist
+[Machine Learning — do zero ao pipeline](https://www.youtube.com/playlist?list=PLfAjqoDPQH7I).
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 

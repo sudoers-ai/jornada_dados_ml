@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Chamado j2: o modelo do estagiario ("acerta 93%!").
+Chamado j2: o modelo do estagiario ("acerta 96%!").
 
 Rode:
     make rodar f=chamados/j2.py

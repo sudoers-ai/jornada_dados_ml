@@ -92,7 +92,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 	@bash scripts/diagnostico.sh
 
 psql:        ## abre o psql no Data Warehouse (saia com \q)
-	@docker exec -it ml_postgres psql -U sudoers -d liga_sudoers_dw
+	@docker exec -i $$([ -t 0 ] && echo -t) ml_postgres psql -U sudoers -d liga_sudoers_dw
 
 # ---------------------------------------------------------------- provas
 conferir:    ## confere uma etapa (make conferir e=3), todas (make conferir) ou um chamado (make conferir c=j1)

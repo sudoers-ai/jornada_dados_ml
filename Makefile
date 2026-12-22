@@ -32,7 +32,7 @@ LIGA_VOLUME_BANCO  := pgdata
 LIGA_DB_USER       := sudoers
 LIGA_DB_NAME       := liga_sudoers_dw
 LIGA_CMD_MOMENTO   := $(NO_JUPYTER) sh -c 'ls -1 /momento 2>/dev/null | head -1'
-LIGA_CMD_CONFERIR  := $(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)"
+LIGA_CMD_CONFERIR  := $(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)" >/dev/null
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
@@ -92,7 +92,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 	@bash scripts/diagnostico.sh
 
 psql:        ## abre o psql no Data Warehouse (saia com \q)
-	@docker exec -it ml_postgres psql -U sudoers -d liga_sudoers_dw
+	@docker exec -i $$([ -t 0 ] && echo -t) ml_postgres psql -U sudoers -d liga_sudoers_dw
 
 # ---------------------------------------------------------------- provas
 conferir:    ## confere uma etapa (make conferir e=3), todas (make conferir) ou um chamado (make conferir c=j1)

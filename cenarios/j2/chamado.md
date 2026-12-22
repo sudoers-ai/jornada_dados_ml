@@ -1,8 +1,8 @@
-# Acertamos 93%, está ótimo?
+# Acertamos 96%, está ótimo?
 
 **De:** Teresa, da Diretoria
 
-> O estagiário me mostrou o modelo novo: acerta 93% dos pedidos! Antes de pôr em
+> O estagiário me mostrou o modelo novo: acerta 96% dos pedidos! Antes de pôr em
 > produção, quero uma segunda opinião. Esse número é bom mesmo? Grave no MLflow a
 > medida que a equipe usa, do jeito certo, e ponha ao lado o que um "modelo" que não
 > sabe nada faria. O script do estagiário está em `chamados/j2.py`.

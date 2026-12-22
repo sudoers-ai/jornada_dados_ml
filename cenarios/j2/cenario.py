@@ -71,8 +71,8 @@ def conferir(aberto_em):
         r.append((False, "j2_modelo: falta a precisão média ('cv_ap'), a medida da equipe: grave com "
                          "registrar_run(..., resultado=validar(modelo, X, y))"))
     elif abs(m["cv_ap"] - certo) > TOLERANCIA:
-        r.append((False, "j2_modelo: cv_ap = %s, mas a validação temporal desse modelo dá %s: meça fora da "
-                         "amostra, com validar(modelo, X, y), sem trocar o modelo" % (_f(m["cv_ap"]), _f(certo))))
+        r.append((False, "j2_modelo: cv_ap = %s não é o que a validação temporal desse modelo dá: meça fora "
+                         "da amostra, com validar(modelo, X, y), sem trocar o modelo" % _f(m["cv_ap"])))
     else:
         r.append((True, "j2_modelo: cv_ap = %s, medida fora da amostra" % _f(m["cv_ap"])))
 
@@ -84,8 +84,8 @@ def conferir(aberto_em):
     if "acuracia" not in b or "cv_ap" not in b:
         r.append((False, "j2_baseline: precisa das métricas 'acuracia' e 'cv_ap'"))
     elif abs(b["cv_ap"] - piso) > TOLERANCIA:
-        r.append((False, "j2_baseline: cv_ap = %s, mas um DummyClassifier(strategy='prior') validado dá %s"
-                         % (_f(b["cv_ap"]), _f(piso))))
+        r.append((False, "j2_baseline: cv_ap = %s não é o que um DummyClassifier(strategy='prior') validado dá"
+                         % _f(b["cv_ap"])))
     else:
         r.append((True, "j2_baseline ao lado: acerta %s dos pedidos sem achar fraude nenhuma (cv_ap = %s)"
                         % (_f(b["acuracia"]), _f(b["cv_ap"]))))

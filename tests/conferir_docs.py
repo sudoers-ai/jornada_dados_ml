@@ -8,7 +8,8 @@ Confere se a documentacao e os notebooks dizem a MESMA coisa. Roda sem Docker:
   2. todo `make <alvo>` citado existe, e todo e=N e uma etapa;
   3. todo arquivo `pasta/arquivo` citado em codigo no texto existe;
   4. os notebooks estao em dia com scripts/notebooks/ e SEM saida;
-  5. todo numero "cv_ap/threshold/teste_ap = x" dos roteiros e o de liga/referencia.json.
+  5. todo numero "cv_ap/threshold/teste_ap = x" dos roteiros e o de liga/referencia.json;
+  6. o gabarito (alvo, arquivos e mencao em mensagem) nao voltou ao repositorio publico.
 """
 import json
 import os
@@ -93,6 +94,19 @@ for i, d in enumerate(etapas, 1):
         esperado = item.get("metricas", item).get(m)
         if esperado is None or abs(esperado - float(x.replace(",", "."))) > 0.00051:
             erros.append("trilha/%s: %s %s = %s, referencia %s" % (d, run, m, x, esperado))
+
+# o gabarito e privado: nem o alvo, nem os arquivos, nem a mencao podem voltar
+for raiz, pastas, nomes in os.walk(RAIZ):
+    pastas[:] = [p for p in pastas if p not in {".git", "saida", "entregas", "chamados", "__pycache__",
+                                                ".ipynb_checkpoints"}]
+    for n in sorted(pastas + nomes):
+        if "gabarito" in n.lower():
+            erros.append("%s: arquivo de gabarito no publico" % os.path.relpath(os.path.join(raiz, n), RAIZ))
+for alvo in sorted(a for a in alvos if a.startswith("gabarito")):
+    erros.append("Makefile: o alvo `make %s` voltou ao publico" % alvo)
+for arq in list(arquivos(".py")) + list(arquivos(".sh")):
+    if not arq.startswith(("tests" + os.sep, "carga" + os.sep)) and "make gabarito" in ler(arq):
+        erros.append("%s: mensagem oferece `make gabarito`" % arq)
 
 print("links: %d   comandos make: %d   numeros: %d   etapas: %d" % (n_links, n_make, n_num, len(etapas)))
 for e in erros:

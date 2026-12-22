@@ -58,7 +58,8 @@ Grave o run `codificacao` usando o `TargetEncodingIngenuo` e rode `conferir(4)`.
 |---|---|
 | `cv_ap = 0,359, esperado 0,522` | É o TE ingênuo. Use `TargetEncodingTemporal()` |
 | `Found unknown categories` | Faltou `handle_unknown="ignore"` no OHE |
-| Travei | `make gabarito e=4` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

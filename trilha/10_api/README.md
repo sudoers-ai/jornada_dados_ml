@@ -67,7 +67,8 @@ Em `api/app.py`, troque `arrumar(...)` por nada (`X = quadro.reindex(columns=COL
 | A API não responde | Erro de digitação no `api/app.py`? Veja `make logs s=api` |
 | Falta o run `api` | Rode a seção 10.8 do notebook |
 | A promoção e o rollback não fecham | Rode a 10.5, a 10.6 e a 10.8, nesta ordem |
-| Travei | `make gabarito e=10` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=10` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

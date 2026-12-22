@@ -61,7 +61,8 @@ Dê ao boosting 2.000 árvores (`max_iter=2000`) e valide. O que aconteceu com a
 | O que apareceu | O que fazer |
 |---|---|
 | `random_forest` diferente por pouco | Confira as versões: o ambiente fixa o scikit-learn. Rode dentro do JupyterLab da disciplina |
-| Travei | `make gabarito e=7` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=7` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

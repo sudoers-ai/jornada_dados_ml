@@ -56,7 +56,8 @@ Calcule o threshold com as notas do **próprio treino** (`modelo.fit(X, y).predi
 | O que apareceu | O que fazer |
 |---|---|
 | `threshold` diferente do esperado | Use `np.quantile(p, 0.90)` nas notas `r.oof`, sem os nulos |
-| Travei | `make gabarito e=8` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

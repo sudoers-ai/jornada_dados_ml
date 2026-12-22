@@ -21,7 +21,7 @@ procura só etapas numéricas).
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito`, o `make carregar` e o `make recomecar` não fecham
+* **Nenhum atalho resolve.** O `make carregar` e o `make recomecar` não fecham
   chamado: o defeito fica numa peça que o chamado cria (`chamados/` e o schema `chamados`).
 * **Só vale com o chamado aberto:** o `conferir` recebe a hora em que o chamado abriu (o `j2`, o `p2` e
   o `p3` só aceitam runs gravados depois dela).

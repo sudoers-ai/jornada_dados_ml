@@ -61,7 +61,7 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 3. **Toda etapa termina com uma prova.** Os dados e as sementes são fixos: o repositório sabe que
    número o pipeline do roteiro dá, e aponta a causa provável quando o seu é diferente.
 4. **Um placar mostra o seu avanço**: `make progresso`.
-5. **Travou?** `make gabarito e=N` executa o notebook da etapa por você.
+5. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 

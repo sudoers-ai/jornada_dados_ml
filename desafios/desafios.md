@@ -9,7 +9,7 @@ pasta `entregas/` na raiz e use **outro experimento** no MLflow, para não mistu
 
 ## 🔹 Nível Júnior
 
-1. Conclua as 11 etapas que contam (1 a 8 e 12 a 14) **sem** `make gabarito`.
+1. Conclua as 11 etapas que contam (1 a 8 e 12 a 14).
 2. Faça o "Experimente errar" de três etapas e explique cada resultado em um parágrafo.
 3. Escreva, para uma pessoa do negócio, o que o modelo faz, quantas fraudes pega e o que **não** faz.
 

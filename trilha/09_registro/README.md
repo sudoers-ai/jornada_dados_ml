@@ -62,7 +62,8 @@ No MLflow, mude a tag `threshold` da versão campeã para `0.5` e rode `make con
 |---|---|
 | `untrusted types` | O pipeline tem uma classe que não está em `TIPOS_CONFIAVEIS` (`liga/experimento.py`) |
 | Rodei duas vezes e há 4 versões | Normal: cada registro cria uma versão. Os aliases apontam para as mais novas |
-| Travei | `make gabarito e=9` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=9` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

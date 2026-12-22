@@ -52,7 +52,8 @@ Na 14.2, troque a coluna do recorte: use `X["uf_compra"]` no lugar de `X["catego
 |---|---|
 | `ml.pedidos está vazia` | Rode `make carregar` no terminal |
 | `razao` diferente do esperado | A regressão da etapa 12 mudou? Rode o notebook inteiro: Kernel → Restart and Run All |
-| Travei | `make gabarito e=14` roda o notebook por você |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=14` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

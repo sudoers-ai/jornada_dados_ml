@@ -100,11 +100,16 @@ Ubuntu (WSL)**, nunca no PowerShell.
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ml.git
 cd jornada_dados_ml
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ### 2. Confira se você tem o `make`
 
@@ -224,6 +229,8 @@ git pull --ff-only
 A pasta `entregas/` é sua: o Git a ignora. Os runs e as versões ficam no MLflow, e não nos notebooks:
 o seu placar não muda, a não ser que a prova de uma etapa tenha mudado. Nesse caso, o `make conferir`
 diz o que falta.
+
+Já baixou em outra pasta? Mova a pasta do curso para `~/jornada` e recarregue a página.
 
 ---
 

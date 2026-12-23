@@ -122,6 +122,7 @@ testar-docs: ## (prova) coerencia dos .md, notebooks e a sentinela da familia
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py .
 	@python3 tests/test_conferencia.py
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # ---------------------------------------------------------- chamados do dia a dia

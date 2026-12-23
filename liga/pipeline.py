@@ -28,7 +28,7 @@ def montar(modelo, escala=PADRAO, codificador=PADRAO, reducao=None):
     escala       o escalador das numericas (padrao: StandardScaler); None = sem escala
     codificador  como entra o device_id (padrao: TargetEncodingTemporal); None = nao entra
     reducao      um redutor de dimensionalidade entre o preparo e o modelo, como
-                 PCA(n_components=0.95) (padrao: None = nenhum)
+                 um PCA (padrao: None = nenhum)
     """
     escala = StandardScaler() if escala is PADRAO else escala
     codificador = TargetEncodingTemporal() if codificador is PADRAO else codificador

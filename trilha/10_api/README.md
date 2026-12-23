@@ -45,7 +45,7 @@ make conferir e=10
 ```text
   ✅ a API serve a versão 1, a mesma do @champion no registry
   ✅ /predict: 25 pedidos, mesma probabilidade do modelo carregado do registry
-  ✅ /predict: a decisão 'revisar' usa o threshold da versão (0,178)
+  ✅ /predict: a decisão 'revisar' usa o threshold da versão (…)
   ✅ pedido inválido é recusado com 422 (o contrato de entrada funciona)
   ✅ run 'api': a versão 2 foi promovida e o rollback devolveu a 1
 

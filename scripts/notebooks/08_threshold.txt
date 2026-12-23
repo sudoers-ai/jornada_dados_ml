@@ -37,7 +37,6 @@ def custo(t):                 # fraude que passou = perde o valor do pedido; rev
 
 criterios = {"padrão 0,5": 0.5,
              "melhor F1": grade[np.argmax([f1_score(yy, p >= t) for t in grade])],
-             "capacidade (10%)": np.quantile(p, 0.90),
              "menor custo": grade[np.argmin([custo(t) for t in grade])]}
 tabela = pd.DataFrame({n: {"threshold": t, "precisão": precision_score(yy, p >= t), "recall": recall_score(yy, p >= t),
                            "% revisado": 100 * (p >= t).mean(), "custo (R$ mil)": custo(t) / 1000}
@@ -48,14 +47,14 @@ tabela.round(3)
 * **F1** equilibra precisão e recall como se um erro valesse o outro. Aqui não vale.
 * **Menor custo** manda revisar uma parte enorme dos pedidos. A conta está certa — revisar custa
   R$ 15 e uma fraude custa milhares — mas a equipe **não existe** para isso.
-* **Capacidade** respeita o limite real: a equipe revisa 10% dos pedidos.
+* Nenhum dos três respeita o limite real: a equipe só consegue revisar **10% dos pedidos**. Esse é o
+  quarto critério, o da **capacidade**, e é com você na 8.4.
 
 A conta do custo serve para outra coisa: mostrar à diretoria quanto vale **aumentar a equipe**.
 === code
 fig, ax = plt.subplots(figsize=(8, 3.2))
 ax.plot(grade, [precision_score(yy, p >= t, zero_division=0) for t in grade], color="#2a6f97", label="precisão")
 ax.plot(grade, [recall_score(yy, p >= t) for t in grade], color="#b3541e", label="recall")
-ax.axvline(criterios["capacidade (10%)"], color="#555", ls="--", label="capacidade 10%")
 ax.set_xlabel("threshold"); ax.legend(frameon=False); ax.spines[["top", "right"]].set_visible(False); plt.show()
 === md
 ## 8.3 A nota é uma probabilidade?
@@ -70,12 +69,24 @@ Leia a última linha: no topo, o modelo diz menos fraude do que existe — é ca
 Para **ordenar** pedidos a calibração não importa. Para fazer conta de dinheiro com a nota,
 importa muito. `class_weight="balanced"` é um jeito comum de estragá-la sem perceber.
 
-## 8.4 Registrar a decisão
+## 8.4 ✍️ Sua vez: o corte pela capacidade
+
+A equipe revisa 10% dos pedidos, nem mais, nem menos. Que nota de corte deixa **só 10%** dos pedidos
+com nota igual ou maior? Calcule a partir das notas fora da amostra, `p`, e guarde o número em `t`.
+A célula seguinte mostra o que o seu corte entrega e grava o run `threshold`.
 === code
-t = float(criterios["capacidade (10%)"])
-registrar_run("threshold", etapa=8, params={"criterio": "capacidade", "modelo": "random_forest"},
-              metricas={"threshold": t, "precisao": float(precision_score(yy, p >= t)),
-                        "recall": float(recall_score(yy, p >= t)), "revisado": float((p >= t).mean())});
+# SUA VEZ: o corte pelo critério da capacidade, calculado a partir de p
+t = None              # um número
+=== code
+if t is None:
+    print("⬜ Falta a «Sua vez»: preencha t na célula acima e rode de novo.")
+else:
+    t = float(t)
+    print("corte %.3f | precisão %.3f | recall %.3f | revisa %.1f%% | custo R$ %.1f mil"
+          % (t, precision_score(yy, p >= t), recall_score(yy, p >= t), 100 * (p >= t).mean(), custo(t) / 1000))
+    registrar_run("threshold", etapa=8, params={"criterio": "capacidade", "modelo": "random_forest"},
+                  metricas={"threshold": t, "precisao": float(precision_score(yy, p >= t)),
+                            "recall": float(recall_score(yy, p >= t)), "revisado": float((p >= t).mean())})
 === md
 ## 8.5 A prova
 === code

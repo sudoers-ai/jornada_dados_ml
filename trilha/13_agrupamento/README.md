@@ -23,7 +23,8 @@ comparar.
 2. Rode cada célula com `Shift + Enter`, **lendo o texto antes**.
 3. Seção **13.1**: veja que entram só colunas numéricas de perfil, **sem o rótulo de fraude**.
 4. Seção **13.2**: por que escalar antes do KMeans — o mesmo motivo da etapa 5.
-5. Seção **13.3**: a silhueta para cada `k`. Entenda por que escolhemos `k = 4`.
+5. Seção **13.3**: a silhueta e o maior grupo para cada `k`. **✍️ Sua vez:** escolha o `k` pela regra
+   do negócio que está no notebook.
 6. Seção **13.4**: o perfil médio de cada grupo. É aqui que o número do grupo vira significado.
 7. Seção **13.5**: grave o run `agrupamento`. Rode a **13.6** (a conferência).
 
@@ -35,7 +36,7 @@ make conferir e=13
 
 ```text
   ✅ run 'agrupamento' gravado no MLflow
-  ✅ run 'agrupamento': silhueta = 0,142, como esperado
+  ✅ run 'agrupamento': silhueta = …, como esperado
 
 ✅ Etapa 13 concluída!
 ```
@@ -51,7 +52,7 @@ Na função `montar_agrupamento` (em `liga/agrupamento.py`), apague o `StandardS
 | O que apareceu | O que fazer |
 |---|---|
 | `ml.pedidos está vazia` | Rode `make carregar` no terminal |
-| `silhueta` diferente do esperado | Confira que `k = 4` e que o `StandardScaler` está no pipeline; rode o notebook inteiro |
+| `silhueta` diferente do esperado | Confira o `k` pela regra da 13.3 e se o `StandardScaler` está no pipeline; rode o notebook inteiro |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=13` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

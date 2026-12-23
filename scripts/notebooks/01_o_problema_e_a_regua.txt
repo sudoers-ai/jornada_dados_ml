@@ -96,7 +96,6 @@ menor que esse balanço não é vitória.** Você vai precisar disso na etapa 7.
 0,5 de AUC, e não cravado: cada divisão chuta uma taxa diferente):
 === code
 dummy = validar(DummyClassifier(strategy="prior"), X, y, nome="dummy")
-r = validar(modelo1, X, y, nome="primeiro modelo")
 === md
 ## 1.4 O caderno de laboratório: MLflow
 
@@ -109,12 +108,21 @@ with mlflow.start_run(run_name="dummy"):                # 2. a tentativa
     mlflow.log_params({"modelo": "dummy"})              # 3. o que eu fiz
     mlflow.log_metrics(dummy.metricas())                # 4. o que deu
 === md
-Daqui em diante, `registrar_run` faz essas quatro chamadas (veja em `liga/experimento.py`).
+## ✍️ Sua vez: o segundo run é seu
+
+Daqui em diante, `registrar_run` faz essas quatro chamadas. Leia o exemplo de uso no começo de
+`liga/experimento.py` e faça, na célula abaixo:
+
+1. meça o `modelo1` com a validação temporal da disciplina (`validar`, como foi feito com o
+   `dummy` na seção 1.3) e guarde o resultado em uma variável;
+2. grave esse resultado no MLflow com `registrar_run`: o run se chama `primeiro_modelo` e é da
+   etapa `1`. Se quiser, guarde junto o pipeline e os parâmetros (o que você fez).
 === code
-registrar_run("primeiro_modelo", etapa=1, resultado=r, pipeline=modelo1,
-              params={"modelo": "logistica", "colunas": "numericas+booleanas"});
+# SUA VEZ: meça o modelo1 e grave o run "primeiro_modelo" (etapa 1)
+
 === md
-Abra o **MLflow** em http://localhost:5050, experimento **antifraude**: os dois runs estão lá.
+Abra o **MLflow** em http://localhost:5050, experimento **antifraude**: com a «Sua vez» feita, os
+dois runs estão lá.
 
 ## 1.5 A prova
 === code

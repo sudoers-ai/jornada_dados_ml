@@ -30,9 +30,10 @@ madrugada") vira uma coluna, e a régua da etapa 1 diz se ela ajudou.
 1. Abra `03_feature_engineering.ipynb`.
 2. Seção **3.1**: o gráfico confirma ou desmente a equipe de risco?
 3. Seção **3.2**: leia o código de `criar_features`. Ele mora em `liga/features.py` porque a API vai usar o mesmo.
-4. Seção **3.3**: com e sem as features.
+4. Seção **3.3**: o modelo sem as features. **✍️ Sua vez:** diga quais colunas entram no modelo com as
+   oito; a célula seguinte valida e grava o run `features`.
 5. Seção **3.4**: a ablação. Compare o ganho de `is_madrugada` **sozinha** com o ganho das oito **juntas**.
-6. Grave o run e rode a **3.5**.
+6. Rode a **3.5**, a prova.
 
 ## ✅ A prova
 
@@ -42,7 +43,7 @@ make conferir e=3
 
 ```text
   ✅ run 'features' gravado no MLflow
-  ✅ run 'features': cv_ap = 0,526, como esperado
+  ✅ run 'features': cv_ap = …, como esperado
 
 ✅ Etapa 3 concluída!
 ```

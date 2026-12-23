@@ -33,7 +33,9 @@ PCA (redução de dimensionalidade) responde, e mostra um limite que vale levar 
 4. Seção **5.3**: por que a logística sem escala vai mal: o número de **passos**.
 5. Seção **5.4**: escala e regularização se ajustam **juntas**. Grave os três runs da escala.
 6. Seção **5.5**: o PCA. Quantos componentes guardam 95% da variância, o que o PC1 separa, e o
-   PCA dentro do pipeline com `montar(modelo, reducao=PCA(...))`. Grave o run `escala_pca`.
+   PCA dentro do pipeline com `montar(modelo, reducao=...)`. **✍️ Sua vez:** ache na variância
+   acumulada o menor número de componentes que guarda 95%; a célula seguinte monta o PCA, valida e
+   grava o run `escala_pca`.
 7. Rode a **5.6**, a prova.
 
 ## ✅ A prova
@@ -46,7 +48,7 @@ make conferir e=5
   ✅ run 'escala_sem' gravado no MLflow
   ✅ run 'escala_normalizacao': cv_ap = 0,549, como esperado
   ✅ run 'escala': cv_ap = 0,522, como esperado
-  ✅ run 'escala_pca': cv_ap = 0,528, como esperado
+  ✅ run 'escala_pca': cv_ap = …, como esperado
 
 ✅ Etapa 5 concluída!
 ```
@@ -66,7 +68,7 @@ guardam 95% da variância agora, e qual coluna manda no PC1?
 |---|---|
 | `ConvergenceWarning` | Aqui é o assunto da seção 5.3, e o notebook o silencia de propósito |
 | A 5.2 demora | É normal: são 12 validações (cerca de 10 segundos) |
-| `run 'escala_pca'` com o número errado | O PCA entra **dentro** do pipeline (`reducao=`), com `n_components=0.95`, e não é aplicado antes em `X` |
+| `run 'escala_pca'` com o número errado | `n_componentes` é o **menor** número em que a `acumulada` chega a 95%: nem um a mais, nem um a menos |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

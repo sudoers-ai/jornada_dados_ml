@@ -63,7 +63,6 @@ tentativas = {
     "media      + moda":         (SimpleImputer(strategy="mean"), moda),
     "mediana    + moda":         (SimpleImputer(strategy="median"), moda),
     "mediana    + desconhecido": (SimpleImputer(strategy="median"), desconhecido),
-    "med.+indic + desconhecido": (SimpleImputer(strategy="median", add_indicator=True), desconhecido),
 }
 resultados = {nome: validar(com(*t), X, y, nome=nome) for nome, t in tentativas.items()}
 === md
@@ -71,8 +70,9 @@ resultados = {nome: validar(com(*t), X, y, nome=nome) for nome, t in tentativas.
   um pedido de valor absurdo não a arrasta.
 * **Moda ou "desconhecido"** nas categóricas: a moda troca "não informou o aparelho" por "usou o
   aparelho mais comum" e **apaga o sinal MNAR**. O "desconhecido" o preserva.
-* **Indicador**: uma coluna 0/1 por coluna com nulo. Aqui não mudou nada: quem é 1ª compra já
-  aparece em `qtd_pedidos_total = 0`. Fica por segurança, e custa pouco.
+* **Indicador**: uma coluna 0/1 por coluna com nulo. Falta testá-lo, e isso é com você na seção
+  2.4. Aqui ele muda pouco, porque quem é 1ª compra já aparece em `qtd_pedidos_total = 0`. Fica
+  por segurança, e custa pouco.
 
 O ganho do "desconhecido" é **pequeno**, menor que o ± da linha. Ele é consistente? Divisão a divisão:
 === code
@@ -85,11 +85,32 @@ forte **neles**, veja 2.1), mas é consistente. Guarde o método: comparar **div
 diz mais do que comparar duas médias com um ± enorme.
 === code
 registrar_run("imputacao_moda", etapa=2, resultado=resultados["mediana    + moda"],
-              params={"num": "mediana", "cat": "moda"})
-registrar_run("imputacao", etapa=2, resultado=resultados["med.+indic + desconhecido"],
-              pipeline=com(*tentativas["med.+indic + desconhecido"]),
-              params={"num": "mediana+indicador", "cat": "desconhecido"});
+              params={"num": "mediana", "cat": "moda"});
 === md
-## 2.4 A prova
+## 2.4 ✍️ Sua vez: a estratégia da disciplina
+
+Monte a imputação que vai para o pipeline. Cada variável recebe um `SimpleImputer` (a seção 2.3
+mostra como criar um):
+
+* `imputa_num`, para numéricas e booleanas: a estatística que um valor absurdo não arrasta, **com o
+  indicador de nulo ligado**;
+* `imputa_cat`, para as categóricas: a que preserva o sinal de quem não informou o aparelho.
+
+A célula seguinte mede a sua escolha e grava o run `imputacao`.
+=== code
+# SUA VEZ: a imputação que vai para o pipeline
+imputa_num = None     # numéricas e booleanas
+imputa_cat = None     # categóricas
+=== code
+if imputa_num is None or imputa_cat is None:
+    print("⬜ Falta a «Sua vez»: preencha imputa_num e imputa_cat na célula acima e rode de novo.")
+else:
+    meu = validar(com(imputa_num, imputa_cat), X, y, nome="a sua estratégia")
+    registrar_run("imputacao", etapa=2, resultado=meu, pipeline=com(imputa_num, imputa_cat),
+                  params={"num_estrategia": getattr(imputa_num, "strategy", "outra"),
+                          "num_indicador": getattr(imputa_num, "add_indicator", False),
+                          "cat_estrategia": getattr(imputa_cat, "strategy", "outra")})
+=== md
+## 2.5 A prova
 === code
 conferir(2)

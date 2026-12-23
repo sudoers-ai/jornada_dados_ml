@@ -41,10 +41,22 @@ A primeira linha é o **pior grupo**: a categoria em que o modelo erra mais, em 
 ela fica acima do MAE geral — a média sozinha nunca mostraria isso.
 === code
 pior = tabela.iloc[0]
-mae_pior = float(pior["mae"])
-razao = mae_pior / mae_geral
 print("pior grupo: %s" % pior["grupo"])
-print("MAE do pior grupo: R$ %.2f  (%.2f× o MAE geral de R$ %.2f)" % (mae_pior, razao, mae_geral))
+=== md
+### ✍️ Sua vez: quantas vezes pior?
+
+"O pior grupo erra mais" ainda não diz o tamanho do problema. Calcule quantas vezes o erro médio dele
+é maior que o erro médio geral: guarde o MAE do pior grupo em `mae_pior` (está na linha `pior`) e a
+comparação com `mae_geral` em `razao`. 1 quer dizer igual à média; 2, o dobro do erro.
+=== code
+# SUA VEZ: o erro do pior grupo, comparado com o erro geral
+mae_pior = None       # em reais
+razao = None          # quantas vezes o MAE geral
+=== code
+if mae_pior is None or razao is None:
+    print("⬜ Falta a «Sua vez»: preencha mae_pior e razao na célula acima e rode de novo.")
+else:
+    print("MAE do pior grupo: R$ %.2f  (%.2f× o MAE geral de R$ %.2f)" % (mae_pior, razao, mae_geral))
 === md
 ## 14.3 O que fazer com isso
 
@@ -57,9 +69,12 @@ que **não** dá é confiar só na média geral e seguir em frente.
 O run guarda o erro geral, o erro do pior grupo e a razão entre eles (a **principal**: quantas
 vezes o pior grupo erra mais que a média).
 === code
-registrar_run("erro_por_grupo", etapa=14,
-              metricas={"razao": razao, "mae_geral": mae_geral, "mae_pior": mae_pior},
-              params={"pior_grupo": pior["grupo"], "coluna": "categoria_principal"});
+if mae_pior is None or razao is None:
+    print("⬜ Falta a «Sua vez» da 14.2: sem ela, o run erro_por_grupo não é gravado.")
+else:
+    registrar_run("erro_por_grupo", etapa=14,
+                  metricas={"razao": float(razao), "mae_geral": mae_geral, "mae_pior": float(mae_pior)},
+                  params={"pior_grupo": pior["grupo"], "coluna": "categoria_principal"})
 === md
 ## 14.5 A prova
 === code

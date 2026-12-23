@@ -86,6 +86,17 @@ for fonte in arquivos(".txt"):
     if any(c.get("outputs") or c.get("execution_count") for c in cel if c["cell_type"] == "code"):
         erros.append("%s: tem saida (rode make notebooks)" % nb)
 
+# a «Sua vez»: cada etapa que conta tem uma celula "# SUA VEZ", e as variaveis dela vem vazias
+for i, d in enumerate(etapas, 1):
+    cel = json.loads(ler("notebooks/%s.ipynb" % d))["cells"]
+    lacunas = ["".join(c["source"]) for c in cel
+               if c["cell_type"] == "code" and "".join(c["source"]).startswith("# SUA VEZ")]
+    if len(lacunas) != (0 if i in (9, 10, 11) else 1):
+        erros.append("notebooks/%s.ipynb: %d celula(s) «SUA VEZ»" % (d, len(lacunas)))
+    for linha in "\n".join(lacunas).splitlines():
+        if linha.strip() and not linha.startswith("#") and not re.match(r"\w+ = None\b", linha):
+            erros.append("notebooks/%s.ipynb: a «Sua vez» veio preenchida: %s" % (d, linha.strip()))
+
 ref = json.loads(ler("liga/referencia.json"))
 for i, d in enumerate(etapas, 1):
     for run, m, x in re.findall(r"run '(\w+)': (\w+) = (\d,\d+), como esperado", ler("trilha/%s/README.md" % d)):

@@ -53,11 +53,11 @@ escala nas numéricas, `'desconhecido'` e one-hot nas categóricas. A régua é 
 (`validar_regressao`): treina com o passado, mede no bloco seguinte, como na etapa 1.
 === code
 modelo = montar_regressao()
-r = validar_regressao(modelo, X, y, nome="regressão linear")
+r = validar_regressao(modelo, X, y, mostrar=False)
+print("regressão linear: MAE R$ %.2f | RMSE R$ %.2f" % (r.mae, r.rmse))
 === md
-O R² saiu bem acima de 0: o modelo explica boa parte do valor do pedido, e o MAE diz em **reais**
-quanto ele erra em média. Compare o MAE com o do "chutar a média" acima: essa diferença é o que o
-modelo acrescenta.
+O MAE diz em **reais** quanto o modelo erra em média. Compare com o do "chutar a média" acima: essa
+diferença é o que o modelo acrescenta. Falta a medida principal, o **R²**, e essa é com você na 12.4.
 
 Um gráfico ajuda a ver onde ele erra. Cada ponto é um pedido: previsto (x) contra real (y). A
 linha é o acerto perfeito.
@@ -72,16 +72,28 @@ plt.xlabel("valor previsto (R$)"); plt.ylabel("valor real (R$)")
 plt.title("previsto × real (fora da amostra)")
 plt.show()
 === md
-## 12.4 Grave o run
+## 12.4 ✍️ Sua vez: o R², na mão
 
-Como nas etapas 1 a 8, a tentativa vira um **run** no MLflow. Aqui as métricas vêm do
-`validar_regressao` (R², MAE e RMSE), e não da classificação.
+O R² compara o erro do modelo com o erro de quem chuta a média:
+
+**R² = 1 − (soma dos erros ao quadrado do modelo) / (soma dos erros ao quadrado de chutar a média)**
+
+Faça a conta com `numpy` só nos pedidos que foram avaliados (`aval`, da célula do gráfico): o valor
+real é `y[aval]`, o previsto é `r.oof[aval]`, e a média é a do valor real desses mesmos pedidos.
+Guarde o número em `r2`. A célula seguinte grava o run `regressao` com o seu R², o MAE e o RMSE.
 === code
-registrar_run("regressao", etapa=12, resultado=r,
-              params={"modelo": "regressao_linear", "entradas": "%d num + %d cat" % (len(ENTRADAS_NUM), len(ENTRADAS_CAT))});
+# SUA VEZ: o R² do modelo, fora da amostra
+r2 = None             # um número (1 = perfeito, 0 = o mesmo que chutar a média)
+=== code
+if r2 is None:
+    print("⬜ Falta a «Sua vez»: preencha r2 na célula acima e rode de novo.")
+else:
+    print("R² %.3f" % r2)
+    registrar_run("regressao", etapa=12, metricas={"reg_r2": float(r2), "reg_mae": r.mae, "reg_rmse": r.rmse},
+                  params={"modelo": "regressao_linear", "entradas": "%d num + %d cat" % (len(ENTRADAS_NUM), len(ENTRADAS_CAT))})
 === md
 Abra o **MLflow** em http://localhost:5050, experimento **antifraude**: o run `regressao` está lá,
-com `reg_r2`, `reg_mae` e `reg_rmse`.
+com `reg_r2`, `reg_mae` e `reg_rmse` (depois da «Sua vez»).
 
 ## 12.5 A prova
 === code

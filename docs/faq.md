@@ -22,7 +22,15 @@ Reinicie o kernel (**Kernel → Restart and Run All**).
 
 **Quero refazer tudo.** `make recomecar` apaga os runs e as versões; os dados ficam.
 
-**Estraguei um notebook.** `git checkout notebooks/04_codificacao.ipynb`.
+**Estraguei um notebook.** Guarde a sua cópia antes, porque voltar o original apaga o que você escreveu:
+
+```bash
+mkdir -p entregas
+cp notebooks/04_codificacao.ipynb "entregas/04_codificacao_$(date +%F_%H%M).ipynb"
+git checkout notebooks/04_codificacao.ipynb
+```
+
+Depois, traga da cópia o que você escreveu nas células «Sua vez».
 
 **O `git pull` recusou por causa de um notebook que eu salvei.** Guarde a sua cópia e volte o original: os
 comandos estão em [Atualizar o repositório](../README.md#-atualizar-o-repositório).

@@ -29,7 +29,8 @@ Regularizar é cobrar um preço pela complexidade. Sem preço, o modelo decora o
 2. Seção **6.1**: a tabela e o gráfico. Aponte no gráfico onde há *overfitting* e onde há *underfitting*.
 3. Seção **6.2**: o mesmo fenômeno nas árvores. Compare o AP no treino com o de fora.
 4. Seção **6.3**: as colunas que o L1 manteve. Fazem sentido para o negócio?
-5. Seção **6.4**: olhe a tabela, escolha o `C` **antes** de rodar a célula, e confira.
+5. Seção **6.4**, **✍️ Sua vez:** volte à tabela da 6.1 e escolha a penalidade e o `C`. A célula
+   seguinte valida a sua escolha e grava o run `regularizacao`.
 6. Rode a **6.5**.
 
 ## ✅ A prova
@@ -39,7 +40,7 @@ make conferir e=6
 ```
 
 ```text
-  ✅ run 'regularizacao': cv_ap = 0,573, como esperado
+  ✅ run 'regularizacao': cv_ap = …, como esperado
   ✅ run 'boosting_sem_freio': cv_ap = 0,531, como esperado
   ✅ run 'boosting_com_freio': cv_ap = 0,587, como esperado
 
@@ -56,7 +57,7 @@ Escolha o `C` de maior AP **no próprio treino**, e veja quanto isso custa fora 
 
 | O que apareceu | O que fazer |
 |---|---|
-| `parâmetro C = ..., esperado 0.3` | O `C` foi escolhido por outra coluna: use o AP fora da amostra (`ap`) |
+| A conferência recusa o `C` ou a penalidade | A linha foi escolhida por outra coluna: use o AP fora da amostra (`ap`) |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

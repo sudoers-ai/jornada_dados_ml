@@ -24,7 +24,8 @@ mesma validação temporal da etapa 1.
 3. Seção **12.1**: veja que agora `y` é o valor do pedido, em reais, e quais entradas entram (nada derivado do próprio valor).
 4. Seção **12.2**: a régua. Entenda por que o R² de "chutar a média" é 0, e o que MAE e RMSE respondem.
 5. Seção **12.3**: a regressão linear no pipeline, validada no tempo. Olhe o gráfico previsto × real.
-6. Seção **12.4**: grave o run `regressao`. Abra o MLflow e veja `reg_r2`, `reg_mae` e `reg_rmse`.
+6. Seção **12.4**, **✍️ Sua vez:** calcule o R² na mão, com `numpy`. A célula seguinte grava o run
+   `regressao`. Abra o MLflow e veja `reg_r2`, `reg_mae` e `reg_rmse`.
 7. Rode a **12.5** (a conferência).
 
 ## ✅ A prova
@@ -35,7 +36,7 @@ make conferir e=12
 
 ```text
   ✅ run 'regressao' gravado no MLflow
-  ✅ run 'regressao': reg_r2 = 0,555, como esperado
+  ✅ run 'regressao': reg_r2 = …, como esperado
 
 ✅ Etapa 12 concluída!
 ```
@@ -51,7 +52,7 @@ Na 12.3, troque `montar_regressao()` por `montar_regressao(DummyRegressor(strate
 | O que apareceu | O que fazer |
 |---|---|
 | `ml.pedidos está vazia` | Rode `make carregar` no terminal |
-| `reg_r2` diferente do esperado | Rode o notebook inteiro: Kernel → Restart and Run All |
+| `reg_r2` diferente do esperado | Confira a conta: só os pedidos avaliados (`aval`), e a média do valor real desses mesmos pedidos |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=12` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

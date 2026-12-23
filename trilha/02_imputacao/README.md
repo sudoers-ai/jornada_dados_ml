@@ -29,7 +29,9 @@ falta?* Um nulo pode ser acaso (MCAR), consequência de outra coluna (MAR) ou o 
 2. Seção **2.1**: leia a tabela de nulos. Antes de ler a explicação, tente adivinhar por que cada coluna falta.
 3. Seção **2.2**: entenda por que o imputer fica **dentro** do `Pipeline`.
 4. Seção **2.3**: compare as quatro estratégias. A diferença entre elas é menor que o ±; por isso a célula seguinte compara **divisão a divisão**.
-5. Grave os dois runs e rode a **2.4**.
+5. Seção **2.4**, **✍️ Sua vez:** preencha a imputação das numéricas e das categóricas. A célula
+   seguinte mede a sua escolha e grava o run `imputacao`.
+6. Rode a **2.5**, a prova.
 
 ## ✅ A prova
 
@@ -39,7 +41,7 @@ make conferir e=2
 
 ```text
   ✅ run 'imputacao_moda': cv_ap = 0,495, como esperado
-  ✅ run 'imputacao': cv_ap = 0,502, como esperado
+  ✅ run 'imputacao': cv_ap = …, como esperado
 
 ✅ Etapa 2 concluída!
 ```
@@ -55,7 +57,7 @@ Faça a imputação **fora** do pipeline (preencha `X` inteiro com a mediana ant
 | O que apareceu | O que fazer |
 |---|---|
 | `Input X contains NaN` | Uma coluna com nulo ficou fora do bloco com imputer |
-| `cv_ap` diferente do esperado | Confira `add_indicator=True` nas numéricas e `desconhecido` nas categóricas |
+| `cv_ap` diferente do esperado | Volte à 2.1: o que a falta diz em cada coluna? E o indicador de nulo ficou ligado nas numéricas? |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

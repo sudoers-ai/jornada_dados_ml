@@ -64,7 +64,7 @@ O boosting sem freio tira nota quase perfeita no treino. Nota perfeita no treino
 
 ## 6.3 O que o L1 manteve
 === code
-m = clone(logistica("l1", 0.3)).fit(X, y)
+m = clone(logistica("l1", 0.1)).fit(X, y)
 nomes = []
 for nome, bloco, _ in m["preparo"].transformers_:
     if nome == "num":
@@ -78,13 +78,21 @@ coef = coef[coef.abs() > 1e-6]
 print(len(coef), "de", len(nomes), "colunas")
 coef.reindex(coef.abs().sort_values(ascending=False).index).head(12).round(2).to_frame("coeficiente")
 === md
-## 6.4 A escolha
+## 6.4 ✍️ Sua vez: a escolha é sua
 
-O melhor AP **fora da amostra** da tabela 6.1. Compare os números antes de rodar a célula.
+Volte à tabela da 6.1 e procure o melhor AP **fora da amostra** (coluna `ap`, e não a `treino`).
+Preencha abaixo a penalidade (`"l1"` ou `"l2"`) e o `C` daquela linha. A célula seguinte valida a
+sua escolha e grava o run `regularizacao`, junto com os dois runs das árvores.
 === code
-melhor = t.loc[t.ap.idxmax()]
-print("escolhida: %s, C = %g, AP %.3f" % (melhor.pen, melhor.C, melhor.ap))
-registrar_run("regularizacao", etapa=6, resultado=melhor.r, params={"penalidade": melhor.pen, "C": "%g" % melhor.C})
+# SUA VEZ: a penalidade e o C que a disciplina vai usar
+penalidade = None     # "l1" ou "l2"
+C = None              # um dos valores testados na 6.1
+=== code
+if penalidade is None or C is None:
+    print("⬜ Falta a «Sua vez»: preencha penalidade e C na célula acima e rode de novo.")
+else:
+    escolhida = validar(logistica(penalidade, C), X, y, nome="a sua escolha")
+    registrar_run("regularizacao", etapa=6, resultado=escolhida, params={"penalidade": penalidade, "C": "%g" % C})
 registrar_run("boosting_sem_freio", etapa=6, resultado=ra["sem freio (padrao)"])
 registrar_run("boosting_com_freio", etapa=6, resultado=ra["prof. 3 + passo 0.05"]);
 === md

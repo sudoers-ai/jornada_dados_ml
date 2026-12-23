@@ -38,7 +38,8 @@ Esta etapa constrói a régua que vai medir todas as outras.
 3. Seção **1.1**: veja as três partições. Repare que `sem_rotulo` não tem fraude contada: ainda ninguém sabe.
 4. Seção **1.2**: o modelo preguiçoso. Anote a acurácia e quantas fraudes ele achou.
 5. Seção **1.3**: compare o sorteio com a divisão no tempo. Olhe o **±**, e não só a média.
-6. Seção **1.4**: grave os dois runs. O primeiro é escrito à mão: entenda as quatro chamadas.
+6. Seção **1.4**: o primeiro run vem escrito à mão: entenda as quatro chamadas. **✍️ Sua vez:** meça o
+   `modelo1` com a validação temporal e grave você o run `primeiro_modelo`. Sem ele, a etapa não passa.
 7. Abra **http://localhost:5050** → **Experiments** → **antifraude**. Clique em `primeiro_modelo` e veja métricas, parâmetros e o artefato `pipeline.txt`.
 8. Rode a **1.5** (a conferência).
 
@@ -52,7 +53,7 @@ make conferir e=1
   ✅ run 'dummy' gravado no MLflow
   ✅ run 'dummy': cv_ap = 0,065, como esperado
   ✅ run 'primeiro_modelo' gravado no MLflow
-  ✅ run 'primeiro_modelo': cv_ap = 0,439, como esperado
+  ✅ run 'primeiro_modelo': cv_ap = …, como esperado
 
 ✅ Etapa 1 concluída!
 ```

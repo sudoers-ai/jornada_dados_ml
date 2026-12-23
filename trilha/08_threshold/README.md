@@ -27,10 +27,13 @@ decisão de **negócio**, e não um parâmetro do modelo.
 
 1. Abra `08_threshold.ipynb`.
 2. Seção **8.1**: por que se usam as notas **fora da amostra**.
-3. Seção **8.2**: os quatro critérios. Para cada um, responda: quem, na empresa, defenderia este?
+3. Seção **8.2**: os critérios. Para cada um, responda: quem, na empresa, defenderia este? O quarto, o
+   da capacidade, é seu.
 4. Veja o gráfico: subir o corte melhora uma linha e piora a outra.
 5. Seção **8.3**: a nota é uma probabilidade?
-6. Seção **8.4**: grave a decisão e rode a **8.5**.
+6. Seção **8.4**, **✍️ Sua vez:** calcule o corte em que a equipe revisa só 10% dos pedidos. A célula
+   seguinte mostra o que ele entrega e grava o run `threshold`.
+7. Rode a **8.5**, a prova.
 
 ## ✅ A prova
 
@@ -40,7 +43,7 @@ make conferir e=8
 
 ```text
   ✅ run 'threshold' gravado no MLflow
-  ✅ run 'threshold': threshold = 0,178, como esperado
+  ✅ run 'threshold': threshold = …, como esperado
 
 ✅ Etapa 8 concluída!
 ```
@@ -55,7 +58,7 @@ Calcule o threshold com as notas do **próprio treino** (`modelo.fit(X, y).predi
 
 | O que apareceu | O que fazer |
 |---|---|
-| `threshold` diferente do esperado | Use `np.quantile(p, 0.90)` nas notas `r.oof`, sem os nulos |
+| `threshold` diferente do esperado | Use as notas fora da amostra (`p`, sem os nulos) e confira: quantos por cento dos pedidos ficam acima do seu corte? |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

@@ -66,10 +66,19 @@ Praticamente igual. *Importância* mede o quanto o modelo **usa** a coluna, e n�
 **precisa** dela: sem o `device_id`, outras colunas contam a mesma história. É a resposta para a
 dúvida da etapa 4 — e um bom motivo para, num projeto seu, deixá-lo de fora.
 
-## 7.4 Registrar
+## 7.4 ✍️ Sua vez: registrar as três famílias
+
+Grave no MLflow um run para **cada** família, com `registrar_run`:
+
+* o nome do run é o nome da família (a chave de `r`);
+* a etapa é `7` e o resultado é o que o `validar` devolveu para ela;
+* se quiser, guarde o pipeline (`candidatos()[nome]`), a família nos parâmetros e uma tag dizendo
+  quem foi o campeão.
+
+Um laço `for` sobre `r.items()` resolve em poucas linhas.
 === code
-for n, v in r.items():
-    registrar_run(n, etapa=7, resultado=v, pipeline=candidatos()[n], params={"familia": n}, tags={"campeao": str(n == campeao)})
+# SUA VEZ: grave um run por família (etapa 7)
+
 === md
 No MLflow, marque os três runs e clique em **Compare**.
 

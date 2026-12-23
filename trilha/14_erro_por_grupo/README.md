@@ -13,9 +13,9 @@
 
 Um modelo pode ter um erro médio ótimo e, mesmo assim, ser **pior para um grupo** de clientes ou
 produtos. A média geral esconde isso, porque o grupo grande puxa o número para baixo. A única forma
-de saber é **quebrar o erro por grupo** e olhar. Aqui, a categoria pior fica cerca de 10% acima da
-média — uma diferença modesta, mas você só tem certeza de que é modesta **porque conferiu**; em
-outros modelos e outros dados, o buraco costuma ser bem maior. Este passo vale para qualquer modelo,
+de saber é **quebrar o erro por grupo** e olhar. Aqui você vai medir o tamanho dessa diferença, e só
+dá para dizer se ela é pequena ou grande **depois de conferir**; em outros modelos e outros dados, o
+buraco pode ser bem maior. Este passo vale para qualquer modelo,
 de regressão ou de classificação.
 
 ## ▶️ Passo a passo
@@ -24,7 +24,8 @@ de regressão ou de classificação.
 2. Rode cada célula com `Shift + Enter`, **lendo o texto antes**.
 3. Seção **14.1**: o erro de cada pedido vem do `.oof` da regressão da etapa 12 (fora da amostra).
 4. Seção **14.2**: o mesmo erro, quebrado por categoria. Veja por que grupos pequenos ficam de fora.
-5. Seção **14.3**: o pior grupo e a razão entre o erro dele e o erro geral. O que fazer com isso.
+5. Ainda na 14.2, **✍️ Sua vez:** calcule quantas vezes o erro do pior grupo é maior que o geral. Na
+   **14.3**, o que fazer com isso.
 6. Seção **14.4**: grave o run `erro_por_grupo`. Rode a **14.5** (a conferência).
 
 ## ✅ A prova
@@ -35,7 +36,7 @@ make conferir e=14
 
 ```text
   ✅ run 'erro_por_grupo' gravado no MLflow
-  ✅ run 'erro_por_grupo': razao = 1,103, como esperado
+  ✅ run 'erro_por_grupo': razao = …, como esperado
 
 ✅ Etapa 14 concluída!
 ```
@@ -51,7 +52,7 @@ Na 14.2, troque a coluna do recorte: use `X["uf_compra"]` no lugar de `X["catego
 | O que apareceu | O que fazer |
 |---|---|
 | `ml.pedidos está vazia` | Rode `make carregar` no terminal |
-| `razao` diferente do esperado | A regressão da etapa 12 mudou? Rode o notebook inteiro: Kernel → Restart and Run All |
+| `razao` diferente do esperado | É o erro médio do pior grupo comparado com o erro médio geral. Se a conta está certa, rode o notebook inteiro: Kernel → Restart and Run All |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=14` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 

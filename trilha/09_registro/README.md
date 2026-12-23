@@ -43,8 +43,8 @@ make conferir e=9
 
 ```text
   ✅ modelo 'antifraude' registrado, com 2 versões
-  ✅ @champion: threshold 0,178 gravado na versão
-  ✅ @challenger: threshold 0,166 gravado na versão
+  ✅ @champion: threshold … gravado na versão
+  ✅ @challenger: threshold … gravado na versão
   ✅ run 'prova_final': teste_ap = 0,757, como esperado
 
 ✅ Etapa 9 concluída!

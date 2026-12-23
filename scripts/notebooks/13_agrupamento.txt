@@ -40,14 +40,25 @@ for k in range(2, 7):
     print("k=%d  silhueta %.3f  maior grupo %.0f%%" % (k, medidas["silhueta"], 100 * medidas["maior_grupo"]))
 === md
 Repare: a silhueta é **maior com k = 2**. Mas dois grupos quase sempre viram "o grande" e "o
-pequeno" e dizem pouco para o negócio — olhe a coluna do maior grupo: com k = 2, um grupo sozinho
-fica com mais da metade dos pedidos. Escolhemos **k = 4**: uma silhueta um pouco menor, em troca de
-grupos mais específicos e equilibrados. A métrica ajuda, mas **não decide sozinha** — quem decide é
-para que os grupos vão servir. Treinamos então o agrupamento final e guardamos o grupo de cada pedido.
+pequeno" e dizem pouco para o negócio. Olhe a coluna do maior grupo: com k = 2, um grupo sozinho
+fica com mais da metade dos pedidos. A métrica ajuda, mas **não decide sozinha**: quem decide é
+para que os grupos vão servir.
+
+### ✍️ Sua vez: quantos grupos?
+
+O negócio pediu grupos equilibrados: **nenhum grupo pode ficar com mais de 30% dos pedidos**. Com
+menos grupos é mais fácil explicar cada um, então escolha o **menor `k`** que cumpre essa regra e
+preencha abaixo. A célula seguinte treina o agrupamento final e guarda o grupo de cada pedido.
 === code
-pipe = montar_agrupamento(k=4)
-medidas, rotulos = avaliar_agrupamento(pipe, X)
-print("silhueta %.3f | maior grupo %.0f%% | %d grupos" % (medidas["silhueta"], 100 * medidas["maior_grupo"], medidas["n_grupos"]))
+# SUA VEZ: o número de grupos
+k = None              # um número inteiro
+=== code
+if k is None:
+    print("⬜ Falta a «Sua vez»: preencha k na célula acima e rode de novo.")
+else:
+    pipe = montar_agrupamento(k=k)
+    medidas, rotulos = avaliar_agrupamento(pipe, X)
+    print("silhueta %.3f | maior grupo %.0f%% | %d grupos" % (medidas["silhueta"], 100 * medidas["maior_grupo"], medidas["n_grupos"]))
 === md
 ## 13.4 O que cada grupo é
 
@@ -55,16 +66,22 @@ O número do grupo não quer dizer nada sozinho. Ele ganha sentido quando olhamo
 de cada um: aqui dá para ler "pedidos grandes de cliente antigo", "primeira compra pequena", e
 assim por diante.
 === code
-perfil = X.copy()
-perfil["grupo"] = rotulos
-perfil.groupby("grupo").agg(pedidos=("valor_total", "size"), **{c: (c, "mean") for c in COLUNAS}).round(1)
+tabela = None
+if k is not None:
+    perfil = X.copy()
+    perfil["grupo"] = rotulos
+    tabela = perfil.groupby("grupo").agg(pedidos=("valor_total", "size"), **{c: (c, "mean") for c in COLUNAS}).round(1)
+tabela
 === md
 ## 13.5 Grave o run
 
 A tentativa vira um run no MLflow, com a silhueta, o tamanho do maior grupo e o `k` escolhido.
 === code
-registrar_run("agrupamento", etapa=13, metricas=medidas,
-              params={"n_grupos": 4, "algoritmo": "kmeans"});
+if k is None:
+    print("⬜ Falta a «Sua vez» da 13.3: sem o k, o run agrupamento não é gravado.")
+else:
+    registrar_run("agrupamento", etapa=13, metricas=medidas,
+                  params={"n_grupos": k, "algoritmo": "kmeans"})
 === md
 ## 13.6 A prova
 === code

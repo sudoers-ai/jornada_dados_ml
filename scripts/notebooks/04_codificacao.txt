@@ -62,8 +62,7 @@ lr = LogisticRegression(max_iter=2000)
 opcoes = {"sem device_id": None,
           "OHE": OneHotEncoder(handle_unknown="ignore", sparse_output=False),
           "TE ingenuo": TargetEncodingIngenuo(),
-          "TE-OOF": TargetEncoder(random_state=0),
-          "TE-OOF temporal": TargetEncodingTemporal()}
+          "TE-OOF": TargetEncoder(random_state=0)}
 r = {nome: validar(montar(lr, codificador=c), X, y, nome="%-16s" % nome) for nome, c in opcoes.items()}
 === md
 Compare as duas pontas de cada linha: no TE ingênuo, o AP **no próprio treino** é altíssimo e o
@@ -78,11 +77,25 @@ aproveitá-lo — e lá você confere se isso é verdade.
 queda dele: parte da diferença é da escala, não do OHE. Num projeto seu, não padronize OHE.)
 === code
 for nome, run in [("sem device_id", "codificacao_sem"), ("OHE", "codificacao_ohe"),
-                  ("TE ingenuo", "codificacao_te_ingenuo"), ("TE-OOF", "codificacao_te_oof"),
-                  ("TE-OOF temporal", "codificacao")]:
+                  ("TE ingenuo", "codificacao_te_ingenuo"), ("TE-OOF", "codificacao_te_oof")]:
     registrar_run(run, etapa=4, resultado=r[nome], params={"device_id": nome}, mostrar=False)
-print("5 runs gravados")
+print("4 runs gravados")
 === md
-## 4.4 A prova
+## 4.4 ✍️ Sua vez: o codificador da disciplina
+
+Falta medir uma forma: a que segue a regra da disciplina, em que cada pedido do treino só enxerga os
+**anteriores** (volte à tabela da 4.2). Crie esse codificador, ainda sem treinar, e guarde em
+`codificador`. A célula seguinte monta o pipeline com ele e grava o run `codificacao`.
+=== code
+# SUA VEZ: como o device_id entra no pipeline da disciplina
+codificador = None    # um objeto codificador, ainda sem treinar
+=== code
+if codificador is None:
+    print("⬜ Falta a «Sua vez»: preencha codificador na célula acima e rode de novo.")
+else:
+    meu = validar(montar(lr, codificador=codificador), X, y, nome="o seu codificador")
+    registrar_run("codificacao", etapa=4, resultado=meu, params={"device_id": repr(codificador)})
+=== md
+## 4.5 A prova
 === code
 conferir(4)

@@ -3,7 +3,7 @@
 Etapa 13 - Agrupamento: achar grupos de pedidos parecidos SEM rotulo.
 
     X = dados_agrupamento()
-    pipe = montar_agrupamento(k=4)
+    pipe = montar_agrupamento(k)
     medidas, rotulos = avaliar_agrupamento(pipe, X)
     medidas["silhueta"]          # quao separados e coesos ficaram os grupos
 
@@ -31,7 +31,7 @@ def dados_agrupamento():
     return X[COLUNAS].reset_index(drop=True)
 
 
-def montar_agrupamento(k=4):
+def montar_agrupamento(k):
     """Imputacao + escala + KMeans com k grupos. A semente e fixa: o resultado se repete."""
     return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
                          KMeans(n_clusters=k, n_init=10, random_state=0))

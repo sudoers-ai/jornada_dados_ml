@@ -56,7 +56,9 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
                               monitoramento (11) ◄── API (10)
 ```
 
-1. **Cada etapa é um notebook guiado**, com um roteiro passo a passo na pasta `trilha/`.
+1. **Cada etapa é um notebook guiado**, com um roteiro passo a passo na pasta `trilha/`. Em cada
+   etapa que conta há uma **✍️ Sua vez**: um trecho curto que só você preenche. Sem ele a aula
+   roda até o fim, mas a etapa não passa.
 2. **Cada tentativa é gravada no MLflow.** Nada se perde, e tudo se compara.
 3. **Toda etapa termina com uma prova.** Os dados e as sementes são fixos: o repositório sabe que
    número o pipeline do roteiro dá, e aponta a causa provável quando o seu é diferente.

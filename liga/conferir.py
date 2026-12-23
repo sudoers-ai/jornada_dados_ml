@@ -45,19 +45,32 @@ def referencia():
 PISTAS = {
     (1, "primeiro_modelo"): "a validação é temporal (TimeSeriesSplit, 5 divisões), com o treino em ordem de data, "
                             "e o modelo usa só as colunas numéricas e booleanas",
-    (2, "imputacao"): "numéricas: mediana COM indicador (add_indicator=True); categóricas: a constante "
-                      "'desconhecido', e não a categoria mais frequente",
-    (3, "features"): "as oito features da função criar_features entram no bloco numérico do pipeline",
-    (4, "codificacao"): "o device_id entra com TargetEncodingTemporal() DENTRO do pipeline, e o modelo é "
-                        "LogisticRegression(max_iter=2000)",
+    (2, "imputacao"): "volte à tabela da seção 2.1: nas categóricas, a própria falta é um sinal; nas "
+                      "numéricas, o indicador de nulo vai ligado",
+    (3, "features"): "o modelo com as oito recebe as colunas do modelo base e também as criadas",
+    (4, "codificacao"): "o codificador do device_id é o que só usa o passado (seção 4.2), e ele entra DENTRO "
+                        "do pipeline",
     (5, "escala"): "o bloco numérico termina em StandardScaler(), depois do imputer",
-    (5, "escala_pca"): "montar(LogisticRegression(max_iter=2000), reducao=PCA(n_components=0.95)): "
-                       "o PCA entra DENTRO do pipeline, entre o preparo e o modelo",
-    (6, "regularizacao"): "regressão logística com penalty='l1', solver='liblinear' e o C escolhido na seção 6.4",
+    (5, "escala_pca"): "o PCA entra DENTRO do pipeline, entre o preparo e o modelo, guardando 95% da "
+                       "variância",
+    (6, "regularizacao"): "a penalidade e o C são os de maior AP fora da amostra na tabela da seção 6.1",
     (7, "random_forest"): "use os pipelines de liga.pipeline.candidatos(), sem alterar parâmetros",
     (8, "threshold"): "o threshold sai das probabilidades FORA DA AMOSTRA (r.oof) do modelo campeão, "
-                      "pelo critério da capacidade: o quantil 90%",
+                      "pelo critério da capacidade: a equipe só revisa 10% dos pedidos",
+    (12, "regressao"): "o R² compara o erro do modelo com o erro de chutar a média, nos pedidos avaliados "
+                       "(seção 12.4)",
+    (13, "agrupamento"): "o menor k em que nenhum grupo passa de 30% dos pedidos (seção 13.3)",
+    (14, "erro_por_grupo"): "a razão é o erro médio do pior grupo comparado com o erro médio geral (seção 14.2)",
 }
+
+# os runs que dependem da «Sua vez»: (etapa, run) -> a secao do notebook em que ela esta
+SUA_VEZ = {(1, "primeiro_modelo"): "1.4", (2, "imputacao"): "2.4", (3, "features"): "3.3",
+           (4, "codificacao"): "4.4", (5, "escala_pca"): "5.5", (6, "regularizacao"): "6.4",
+           (7, "logistica_l1"): "7.4", (7, "random_forest"): "7.4", (7, "boosting"): "7.4",
+           (8, "threshold"): "8.4", (12, "regressao"): "12.4", (13, "agrupamento"): "13.3",
+           (14, "erro_por_grupo"): "14.2"}
+# nestas, o proprio numero e a resposta: a conferencia nao o mostra quando nao bate
+SEM_ESPERADO = {(8, "threshold"), (12, "regressao"), (14, "erro_por_grupo")}
 
 
 class _Relatorio:
@@ -106,8 +119,10 @@ def _runs_da_etapa(rel, cliente, etapa):
     for nome, esperado in referencia()[str(etapa)].items():
         run = ultimo_run(cliente, etapa, nome)
         if run is None:
+            secao = SUA_VEZ.get((etapa, nome))
             rel.erro("falta o run '%s' (com a tag etapa=%d) no experimento %s" % (nome, etapa, EXPERIMENTO),
-                     "ele é gravado no notebook %s" % notebook(etapa))
+                     "preencha a «Sua vez» da seção %s no notebook %s e rode as células" % (secao, notebook(etapa))
+                     if secao else "ele é gravado no notebook %s" % notebook(etapa))
             continue
         rel.ok("run '%s' gravado no MLflow" % nome)
         for p, v in esperado.get("params", {}).items():
@@ -115,7 +130,8 @@ def _runs_da_etapa(rel, cliente, etapa):
             if achado is None:
                 rel.erro("run '%s': falta o parâmetro '%s'" % (nome, p))
             elif str(achado) != str(v):
-                rel.erro("run '%s': parâmetro %s = %s, esperado %s" % (nome, p, achado, v))
+                rel.erro("run '%s': o parâmetro %s = %s não é o que a etapa pede" % (nome, p, achado),
+                         "confira: " + PISTAS.get((etapa, nome), "o roteiro da etapa"))
         ruins = []
         for m, v in esperado.get("metricas", {}).items():
             achado = run.data.metrics.get(m)
@@ -125,7 +141,11 @@ def _runs_da_etapa(rel, cliente, etapa):
                 ruins.append((m, achado, v))
         if ruins:
             m, achado, v = ruins[0]
-            detalhes = ["%s = %s, esperado %s (±%s)" % (m, _f(achado), _f(v), _f(esperado.get("tolerancia", TOLERANCIA)))]
+            if (etapa, nome) in SEM_ESPERADO:
+                detalhes = ["%s = %s não é o valor que a etapa dá" % (m, _f(achado))]
+            else:
+                detalhes = ["%s = %s, esperado %s (±%s)"
+                            % (m, _f(achado), _f(v), _f(esperado.get("tolerancia", TOLERANCIA)))]
             if achado < v - 0.03 and (etapa, nome) == (4, "codificacao"):
                 detalhes.append("um número tão abaixo do esperado é a marca do target encoding ingênuo")
             if (etapa, nome) in PISTAS:

@@ -63,7 +63,24 @@ def pipeline(numericas, com_features=True):
                      ("modelo", LogisticRegression(max_iter=2000))])
 
 base = validar(pipeline(NUMERICAS + BOOLEANAS), X, y, nome="sem features")
-todas = validar(pipeline(NUMERICAS + BOOLEANAS + FEATURES_CRIADAS), X, y, nome="com as oito ")
+=== md
+### ✍️ Sua vez: o modelo com as oito
+
+O `base` acima recebe só as colunas que já vinham na tabela. Diga na célula abaixo quais colunas
+numéricas entram no modelo **com as oito features**: uma lista com as que o `base` usa mais as
+criadas. As listas prontas estão importadas no começo do notebook.
+
+A célula seguinte mede o seu modelo e grava o run `features`.
+=== code
+# SUA VEZ: as colunas numéricas do modelo com as oito features
+colunas = None        # uma lista de nomes de colunas
+=== code
+if colunas is None:
+    print("⬜ Falta a «Sua vez»: preencha colunas na célula acima e rode de novo.")
+else:
+    todas = validar(pipeline(colunas), X, y, nome="com as oito ")
+    registrar_run("features", etapa=3, resultado=todas, pipeline=pipeline(colunas),
+                  params={"features_criadas": len(FEATURES_CRIADAS)})
 === md
 ## 3.4 Qual delas trabalha? (ablação)
 
@@ -79,10 +96,6 @@ ruído, e o modelo paga por ele.
 
 Seguimos com as oito de propósito: a etapa 6 (L1) vai descartar o que não serve, e as árvores da
 etapa 7 podem usar o que a logística não usa. Num projeto seu, comece pelo mínimo: **menos é mais**.
-=== code
-registrar_run("features", etapa=3, resultado=todas,
-              pipeline=pipeline(NUMERICAS + BOOLEANAS + FEATURES_CRIADAS),
-              params={"features_criadas": len(FEATURES_CRIADAS)});
 === md
 ## 3.5 A prova
 === code

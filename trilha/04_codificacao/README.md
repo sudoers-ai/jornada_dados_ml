@@ -29,8 +29,10 @@ centenas, *target encoding* (TE) — que, feito do jeito óbvio, entrega a respo
 3. Seção **4.1**: o OHE e o `handle_unknown="ignore"`.
 4. Seção **4.2**: a tabela dos aparelhos com **um pedido só**. É a prova visual do vazamento: pare nela até entender.
 5. Leia o código do `TargetEncodingTemporal`.
-6. Seção **4.3**: o mesmo modelo, cinco formas. Compare o AP no próprio treino com o AP fora da amostra.
-7. Grave os runs e rode a **4.4**.
+6. Seção **4.3**: o mesmo modelo, quatro formas. Compare o AP no próprio treino com o AP fora da amostra.
+7. Seção **4.4**, **✍️ Sua vez:** falta a quinta forma, a da disciplina. Crie o codificador; a célula
+   seguinte valida e grava o run `codificacao`.
+8. Rode a **4.5**, a prova.
 
 ## ✅ A prova
 
@@ -41,7 +43,7 @@ make conferir e=4
 ```text
   ✅ run 'codificacao_te_ingenuo': cv_ap = 0,359, como esperado
   ✅ run 'codificacao_te_oof': cv_ap = 0,515, como esperado
-  ✅ run 'codificacao': cv_ap = 0,522, como esperado
+  ✅ run 'codificacao': cv_ap = …, como esperado
 
 ✅ Etapa 4 concluída!
 ```
@@ -56,7 +58,7 @@ Grave o run `codificacao` usando o `TargetEncodingIngenuo` e rode `conferir(4)`.
 
 | O que apareceu | O que fazer |
 |---|---|
-| `cv_ap = 0,359, esperado 0,522` | É o TE ingênuo. Use `TargetEncodingTemporal()` |
+| O `cv_ap` do run `codificacao` saiu muito baixo | É a marca do TE ingênuo: a taxa de cada pedido viu o próprio rótulo. Volte à tabela da 4.2 |
 | `Found unknown categories` | Faltou `handle_unknown="ignore"` no OHE |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.

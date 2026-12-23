@@ -33,7 +33,8 @@ diferença entre eles é **real**.
 3. Seção **7.1**: a comparação.
 4. Seção **7.2**: divisão a divisão. O campeão vence em todas?
 5. Seção **7.3**: o que o campeão olha — e a diferença entre **usar** e **precisar** de uma coluna.
-6. Seção **7.4**: grave. No MLflow, marque os três runs e clique em **Compare**.
+6. Seção **7.4**, **✍️ Sua vez:** grave um run para cada família. No MLflow, marque os três runs e
+   clique em **Compare**.
 7. Rode a **7.5**.
 
 ## ✅ A prova
@@ -43,9 +44,9 @@ make conferir e=7
 ```
 
 ```text
-  ✅ run 'logistica_l1': cv_ap = 0,573, como esperado
-  ✅ run 'random_forest': cv_ap = 0,617, como esperado
-  ✅ run 'boosting': cv_ap = 0,587, como esperado
+  ✅ run 'logistica_l1': cv_ap = …, como esperado
+  ✅ run 'random_forest': cv_ap = …, como esperado
+  ✅ run 'boosting': cv_ap = …, como esperado
 
 ✅ Etapa 7 concluída!
 ```

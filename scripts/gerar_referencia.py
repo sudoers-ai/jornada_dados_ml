@@ -3,7 +3,7 @@
 Gera liga/referencia.json a partir dos runs gravados no MLflow. So para quem
 MANTEM o repositorio, depois de mudar a trilha de proposito:
 
-    make testar-trilha args=--gerar-referencia
+    make testar-trilha args="--com-solucao --gerar-referencia"
 
 Cada numero e o que o notebook oficial produziu: CONFIRA o diff antes de commitar.
 """

@@ -96,25 +96,23 @@ combinações delas, em ordem de quanta variância cada um explica. Ficar só co
 dimensão perdendo pouca informação.
 
 O PCA mede variância, por isso vem **depois** da escala: sem ela, o `valor_total` sozinho seria quase
-todo o primeiro componente. `PCA(n_components=0.95)` acha o **menor** número de componentes que
-guarda 95% da variância.
+todo o primeiro componente. Quantos componentes guardar? O costume é escolher uma fatia da variância,
+como **95%**, e ficar com o **menor** número de componentes que chega nela.
 === code
 preparo = montar(LogisticRegression())[:-1]          # o pipeline sem o modelo: features e preparo
 Xp = preparo.fit_transform(X, y)
-pca = PCA(n_components=0.95, random_state=42).fit(Xp)
 print("colunas depois do preparo:", Xp.shape[1])
-print("componentes que guardam 95%% da variância: %d (%.1f%%)"
-      % (pca.n_components_, 100 * pca.explained_variance_ratio_.sum()))
 === md
 ### A variância acumulada
 
-Cada ponto soma a variância de mais um componente. A linha tracejada é 95%; a pontilhada, quantos
-componentes são precisos para chegar nela.
+Cada ponto soma a variância de mais um componente; a linha tracejada é 95%. O vetor `acumulada`
+guarda os números do gráfico: `acumulada[0]` é a fatia de um componente, `acumulada[1]` a de dois, e
+assim por diante.
 === code
 acumulada = np.cumsum(PCA().fit(Xp).explained_variance_ratio_)
 fig, ax = plt.subplots(figsize=(7, 3))
 ax.plot(range(1, len(acumulada) + 1), acumulada, marker="o", markersize=3, color="#2a6f97")
-ax.axhline(0.95, ls="--", color="grey"); ax.axvline(pca.n_components_, ls=":", color="grey")
+ax.axhline(0.95, ls="--", color="grey")
 ax.set_xlabel("número de componentes"); ax.set_ylabel("variância acumulada")
 ax.spines[["top", "right"]].set_visible(False); plt.tight_layout(); plt.show()
 === md
@@ -162,21 +160,27 @@ rp = {(m, k): validar(montar(modelo, reducao=red), X, y, mostrar=False)
       for m, modelo in modelos_pca.items() for k, red in reducoes.items()}
 pd.Series({k: v.ap for k, v in rp.items()}).unstack().loc[list(modelos_pca), list(reducoes)].round(3)
 === md
-### ✍️ Sua vez: o PCA de 95% dentro do pipeline
+### ✍️ Sua vez: quantos componentes guardam 95%?
 
-Falta a versão que importa: o PCA que acha sozinho o menor número de componentes que guarda **95% da
-variância** (use `random_state=42`). Crie o redutor, sem treinar, e guarde em `reducao`. A célula
-seguinte o coloca dentro do pipeline da logística, valida e grava o run `escala_pca`.
+Falta a versão que importa: o PCA com o **menor** número de componentes que guarda **95% da
+variância**. Ache esse número na `acumulada` (o gráfico dá a ideia; o vetor dá o número certo) e
+guarde em `n_componentes`. A célula seguinte monta o PCA com ele, coloca dentro do pipeline da
+logística, valida e grava o run `escala_pca`.
 === code
-# SUA VEZ: o redutor que entra entre o preparo e o modelo
-reducao = None
+# SUA VEZ: o menor número de componentes que guarda 95% da variância
+n_componentes = None      # um número inteiro
 === code
-if reducao is None:
-    print("⬜ Falta a «Sua vez»: preencha reducao na célula acima e rode de novo.")
+if n_componentes is None:
+    print("⬜ Falta a «Sua vez»: preencha n_componentes na célula acima e rode de novo.")
+elif not isinstance(n_componentes, (int, np.integer)) or not 1 <= n_componentes <= len(acumulada):
+    print("⬜ n_componentes é uma quantidade: um número inteiro de 1 a %d, lido na acumulada." % len(acumulada))
 else:
+    reducao = PCA(n_components=int(n_componentes), random_state=42)
     com_pca = validar(montar(LogisticRegression(max_iter=2000), reducao=reducao), X, y, nome="logistica com o seu PCA")
     registrar_run("escala_pca", etapa=5, resultado=com_pca,
-                  params={"modelo": "logistica", "escala": "padronizacao", "reducao": repr(reducao)})
+                  params={"modelo": "logistica", "escala": "padronizacao", "componentes": int(n_componentes),
+                          "variancia": float(acumulada[n_componentes - 1]),
+                          "variancia_sem_o_ultimo": float(acumulada[n_componentes - 2]) if n_componentes > 1 else 0.0})
 === md
 * Compare o seu AP com o «sem PCA» da tabela: menos da metade das colunas e praticamente o **mesmo**
   AP (a diferença é bem menor que o quanto o AP balança entre as divisões). O que saiu era repetição.

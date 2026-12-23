@@ -46,7 +46,7 @@ para que os grupos vão servir.
 
 ### ✍️ Sua vez: quantos grupos?
 
-O negócio pediu grupos equilibrados: **nenhum grupo pode ficar com mais de 30% dos pedidos**. Com
+Para este exercício, a Liga combinou uma regra: **nenhum grupo pode ficar com mais de 30% dos pedidos**. Com
 menos grupos é mais fácil explicar cada um, então escolha o **menor `k`** que cumpre essa regra e
 preencha abaixo. A célula seguinte treina o agrupamento final e guarda o grupo de cada pedido.
 === code

@@ -107,7 +107,9 @@ if imputa_num is None or imputa_cat is None:
 else:
     meu = validar(com(imputa_num, imputa_cat), X, y, nome="a sua estratégia")
     registrar_run("imputacao", etapa=2, resultado=meu, pipeline=com(imputa_num, imputa_cat),
-                  params={"num": repr(imputa_num), "cat": repr(imputa_cat)})
+                  params={"num_estrategia": getattr(imputa_num, "strategy", "outra"),
+                          "num_indicador": getattr(imputa_num, "add_indicator", False),
+                          "cat_estrategia": getattr(imputa_cat, "strategy", "outra")})
 === md
 ## 2.5 A prova
 === code

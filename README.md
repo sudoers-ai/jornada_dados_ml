@@ -228,6 +228,11 @@ git checkout -- notebooks
 git pull --ff-only
 ```
 
+Depois, abra a cópia em `entregas/` e traga o que você escreveu nas células «Sua vez» para o notebook novo.
+
+Já tinha concluído uma etapa antes de ela ganhar a «Sua vez»? Ela continua concluída: o `make conferir`
+aceita os runs que você gravou.
+
 A pasta `entregas/` é sua: o Git a ignora. Os runs e as versões ficam no MLflow, e não nos notebooks:
 o seu placar não muda, a não ser que a prova de uma etapa tenha mudado. Nesse caso, o `make conferir`
 diz o que falta.

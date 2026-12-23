@@ -28,7 +28,7 @@ falta?* Um nulo pode ser acaso (MCAR), consequência de outra coluna (MAR) ou o 
 1. Abra `02_imputacao.ipynb`.
 2. Seção **2.1**: leia a tabela de nulos. Antes de ler a explicação, tente adivinhar por que cada coluna falta.
 3. Seção **2.2**: entenda por que o imputer fica **dentro** do `Pipeline`.
-4. Seção **2.3**: compare as quatro estratégias. A diferença entre elas é menor que o ±; por isso a célula seguinte compara **divisão a divisão**.
+4. Seção **2.3**: compare as três estratégias. A diferença entre elas é menor que o ±; por isso a célula seguinte compara **divisão a divisão**.
 5. Seção **2.4**, **✍️ Sua vez:** preencha a imputação das numéricas e das categóricas. A célula
    seguinte mede a sua escolha e grava o run `imputacao`.
 6. Rode a **2.5**, a prova.

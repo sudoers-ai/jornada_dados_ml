@@ -30,6 +30,9 @@ from liga.etapas import ETAPAS, notebook, pasta
 from liga.experimento import EXPERIMENTO, MODELO
 
 TOLERANCIA = 0.005
+# nan não é maior nem menor que nada: toda comparação daqui é escrita como «está perto?»,
+# que com nan responde não. Assim ele reprova em vez de passar despercebido.
+NAN = "a conta deu nan: sobrou pedido sem previsão"
 _REF = None
 
 
@@ -51,8 +54,8 @@ PISTAS = {
     (4, "codificacao"): "o codificador do device_id é o que só usa o passado (seção 4.2), e ele entra DENTRO "
                         "do pipeline",
     (5, "escala"): "o bloco numérico termina em StandardScaler(), depois do imputer",
-    (5, "escala_pca"): "o PCA entra DENTRO do pipeline, entre o preparo e o modelo, guardando 95% da "
-                       "variância",
+    (5, "escala_pca"): "o número de componentes é o menor em que a variância acumulada chega a 95% "
+                       "(seção 5.5), e o PCA entra DENTRO do pipeline, entre o preparo e o modelo",
     (6, "regularizacao"): "a penalidade e o C são os de maior AP fora da amostra na tabela da seção 6.1",
     (7, "random_forest"): "use os pipelines de liga.pipeline.candidatos(), sem alterar parâmetros",
     (8, "threshold"): "o threshold sai das probabilidades FORA DA AMOSTRA (r.oof) do modelo campeão, "
@@ -71,6 +74,18 @@ SUA_VEZ = {(1, "primeiro_modelo"): "1.4", (2, "imputacao"): "2.4", (3, "features
            (14, "erro_por_grupo"): "14.2"}
 # nestas, o proprio numero e a resposta: a conferencia nao o mostra quando nao bate
 SEM_ESPERADO = {(8, "threshold"), (12, "regressao"), (14, "erro_por_grupo")}
+# o que a «Sua vez» tem que deixar no run, além do número: (etapa, run) -> {parâmetro: valor}
+EXIGIDOS = {
+    (2, "imputacao"): {"num_estrategia": "median", "num_indicador": "True", "cat_estrategia": "constant"},
+    (3, "features"): {"colunas": "22"},
+}
+# progresso antigo continua valendo: o run que o notebook da versão anterior gravava não tem os
+# parâmetros novos. Ele é reconhecido por estes, e só quando nenhum dos novos está lá.
+ANTIGOS = {
+    (2, "imputacao"): ({"num": "mediana+indicador", "cat": "desconhecido"}, ("num_estrategia",)),
+    (3, "features"): ({"features_criadas": "8"}, ("colunas",)),
+    (5, "escala_pca"): ({"reducao": "pca_95"}, ("variancia",)),
+}
 
 
 class _Relatorio:
@@ -114,6 +129,54 @@ def _f(v):
     return ("%.3f" % v).replace(".", ",")
 
 
+def _perto(achado, esperado, tolerancia):
+    return abs(achado - esperado) <= tolerancia          # com nan é sempre False
+
+
+def _se_nan(*valores):
+    """A linha que explica o nan, para juntar ao erro."""
+    return [NAN] if any(v != v for v in valores) else []
+
+
+def _numero(dicionario, chave):
+    try:
+        return float(dicionario.get(chave, "nan"))
+    except (TypeError, ValueError):
+        return float("nan")
+
+
+def _run_antigo(etapa, nome, params):
+    if (etapa, nome) not in ANTIGOS:
+        return False
+    iguais, novos = ANTIGOS[(etapa, nome)]
+    return (all(str(params.get(p)) == v for p, v in iguais.items())
+            and not any(p in params for p in novos))
+
+
+def _confere_o_feito(rel, etapa, nome, run):
+    """O que o número sozinho não mostra: como a «Sua vez» foi feita."""
+    params = run.data.params
+    pista = "confira: " + PISTAS.get((etapa, nome), "o roteiro da etapa")
+    if not _run_antigo(etapa, nome, params):
+        for p, v in EXIGIDOS.get((etapa, nome), {}).items():
+            achado = params.get(p)
+            if achado is None:
+                rel.erro("run '%s': falta o parâmetro '%s'" % (nome, p),
+                         "rode a célula da «Sua vez» e a seguinte, como estão no notebook")
+            elif str(achado) != v:
+                rel.erro("run '%s': o parâmetro %s = %s não é o que a etapa pede" % (nome, p, achado), pista)
+        if (etapa, nome) == (5, "escala_pca"):
+            com, sem = _numero(params, "variancia"), _numero(params, "variancia_sem_o_ultimo")
+            if not sem < 0.95 <= com:
+                rel.erro("run '%s': o número de componentes não é o menor que guarda 95%% da variância"
+                         % nome, pista)
+    if (etapa, nome) == (14, "erro_por_grupo"):
+        razao, geral, pior = (_numero(run.data.metrics, k) for k in ("razao", "mae_geral", "mae_pior"))
+        if not (geral > 0 and _perto(razao, pior / geral, 0.01)):
+            rel.erro("run '%s': a razao não é o erro do pior grupo comparado com o erro geral deste run" % nome,
+                     *(_se_nan(razao, geral, pior) + [pista]))
+
+
 def _runs_da_etapa(rel, cliente, etapa):
     """Confere os runs de uma etapa contra a referencia: existencia, parametros e metricas."""
     for nome, esperado in referencia()[str(etapa)].items():
@@ -132,12 +195,18 @@ def _runs_da_etapa(rel, cliente, etapa):
             elif str(achado) != str(v):
                 rel.erro("run '%s': o parâmetro %s = %s não é o que a etapa pede" % (nome, p, achado),
                          "confira: " + PISTAS.get((etapa, nome), "o roteiro da etapa"))
-        ruins = []
+        antes = len(rel.pend)
+        _confere_o_feito(rel, etapa, nome, run)
+        como_pedido = len(rel.pend) == antes
+        ruins, faltam = [], []
         for m, v in esperado.get("metricas", {}).items():
             achado = run.data.metrics.get(m)
             if achado is None:
-                rel.erro("run '%s': falta a métrica '%s'" % (nome, m))
-            elif abs(achado - v) > esperado.get("tolerancia", TOLERANCIA):
+                faltam.append(m)
+                rel.erro("run '%s': falta a métrica '%s'" % (nome, m),
+                         "passe %s= ao registrar_run, como no notebook da etapa"
+                         % ("resultado" if m.startswith("cv_") else "metricas"))
+            elif not _perto(achado, v, esperado.get("tolerancia", TOLERANCIA)):
                 ruins.append((m, achado, v))
         if ruins:
             m, achado, v = ruins[0]
@@ -146,12 +215,13 @@ def _runs_da_etapa(rel, cliente, etapa):
             else:
                 detalhes = ["%s = %s, esperado %s (±%s)"
                             % (m, _f(achado), _f(v), _f(esperado.get("tolerancia", TOLERANCIA)))]
+            detalhes = _se_nan(achado) or detalhes
             if achado < v - 0.03 and (etapa, nome) == (4, "codificacao"):
                 detalhes.append("um número tão abaixo do esperado é a marca do target encoding ingênuo")
             if (etapa, nome) in PISTAS:
                 detalhes.append("confira: " + PISTAS[(etapa, nome)])
             rel.erro("run '%s': o resultado não é o do pipeline do roteiro" % nome, *detalhes)
-        elif esperado.get("metricas"):
+        elif esperado.get("metricas") and como_pedido and not faltam:
             principal = next(iter(esperado["metricas"]))
             rel.ok("run '%s': %s = %s, como esperado" % (nome, principal, _f(run.data.metrics[principal])))
 
@@ -188,8 +258,9 @@ def _etapa_9(rel, cliente):
                      "sem ela a API não sabe a partir de que probabilidade mandar revisar")
             continue
         esperado = ref[alias]["threshold"]
-        if abs(float(t) - esperado) > 0.01:
+        if not _perto(float(t), esperado, 0.01):
             rel.erro("@%s: threshold %s, esperado %s" % (alias, _f(float(t)), _f(esperado)),
+                     *_se_nan(float(t)),
                      "o threshold de cada versão sai das probabilidades fora da amostra DELA (quantil 90%)")
         else:
             rel.ok("@%s: threshold %s gravado na versão" % (alias, _f(float(t))))
@@ -205,9 +276,10 @@ def _etapa_9(rel, cliente):
         rel.erro("falta o run 'prova_final' (etapa 9), com as medidas no conjunto de teste")
     else:
         achado, esperado = run.data.metrics.get("teste_ap"), ref["prova_final"]["teste_ap"]
-        if achado is None or abs(achado - esperado) > TOLERANCIA:
+        if achado is None or not _perto(achado, esperado, TOLERANCIA):
             rel.erro("run 'prova_final': teste_ap = %s, esperado %s"
-                     % ("ausente" if achado is None else _f(achado), _f(esperado)))
+                     % ("ausente" if achado is None else _f(achado), _f(esperado)),
+                     *([] if achado is None else _se_nan(achado)))
         else:
             rel.ok("run 'prova_final': teste_ap = %s, como esperado" % _f(achado))
 
@@ -257,15 +329,18 @@ def _etapa_10(rel, cliente):
         return
     da_api = np.array([r["probabilidade"] for r in corpo["resultados"]])
     local = mlflow.sklearn.load_model("models:/%s@champion" % MODELO).predict_proba(amostra)[:, 1]
-    if len(da_api) != len(local) or np.abs(da_api - local).max() > 1e-6:
+    if len(da_api) != len(local) or not np.abs(da_api - local).max() <= 1e-6:
         rel.erro("a probabilidade da API é diferente da do modelo carregado direto do registry",
+                 *([NAN] if np.isnan(da_api).any() or np.isnan(local).any() else []),
                  "o pedido tem que passar pela mesma função `arrumar` usada no treino")
     else:
         rel.ok("/predict: 25 pedidos, mesma probabilidade do modelo carregado do registry")
     t = float(mv.tags.get("threshold", "nan"))
     decisoes = [r["revisar"] for r in corpo["resultados"]]
-    if abs(corpo.get("threshold", -1) - t) > 1e-9 or decisoes != [bool(p >= t) for p in da_api]:
-        rel.erro("a decisão 'revisar' não segue o threshold gravado na versão (%s)" % _f(t))
+    da_resposta = _numero(corpo, "threshold")
+    if not _perto(da_resposta, t, 1e-9) or decisoes != [bool(p >= t) for p in da_api]:
+        rel.erro("a decisão 'revisar' não segue o threshold gravado na versão (%s)" % _f(t),
+                 *_se_nan(da_resposta, t))
     else:
         rel.ok("/predict: a decisão 'revisar' usa o threshold da versão (%s)" % _f(t))
     ruim = requests.post(url + "/predict", json={"pedidos": [{"valor_total": "caro"}]}, timeout=10)
@@ -312,8 +387,9 @@ def _run_da_api(rel, cliente, campeao):
         rel.erro("run 'api': não consegui carregar a versão %s: %s" % (p["versao"], str(e).splitlines()[0][:120]),
                  "refez a etapa 9? rode o notebook da etapa 10 de novo")
         return
-    if abs(m["nota_media"] - notas.mean()) > 1e-6 or abs(m["nota_primeiro"] - notas[0]) > 1e-6:
+    if not (_perto(m["nota_media"], notas.mean(), 1e-6) and _perto(m["nota_primeiro"], notas[0], 1e-6)):
         rel.erro("run 'api': as notas gravadas não são as que a versão %s dá aos pedidos novos" % p["versao"],
+                 *_se_nan(m["nota_media"], m["nota_primeiro"], notas.mean()),
                  "rode o notebook inteiro: Kernel → Restart and Run All")
     else:
         rel.ok("run 'api': as notas gravadas são as da versão %s (média %s)" % (p["versao"], _f(m["nota_media"])))
@@ -336,6 +412,29 @@ def _etapa_11(rel, cliente):
         rel.erro("a versão %s (@candidato) não tem a tag 'threshold'" % mv.version)
 
 
+def _relatorio(etapa):
+    rel = _Relatorio()
+    try:
+        cliente = _cliente()
+        if etapa <= 8 or etapa >= 12:
+            _runs_da_etapa(rel, cliente, etapa)
+        elif etapa == 9:
+            _etapa_9(rel, cliente)
+        elif etapa == 10:
+            _etapa_10(rel, cliente)
+        else:
+            _etapa_11(rel, cliente)
+    except Exception as e:          # noqa: BLE001
+        rel.erro("a conferência parou: %s" % (str(e).splitlines() or [repr(e)])[0][:140],
+                 "o MLflow está no ar? make status")
+    return rel
+
+
+def pendencias(etapa):
+    """O texto de cada item pendente da etapa, sem imprimir."""
+    return _relatorio(int(etapa)).pend
+
+
 def conferir(etapa=None):
     """Confere uma etapa (ou todas) e mostra o relatorio."""
     conferiu(etapa, silencioso=False)
@@ -351,20 +450,7 @@ def conferiu(etapa=None, silencioso=True):
     except (ValueError, AssertionError):
         print("%s❌ Não conheço a etapa '%s'.%s Use um número de 1 a %d." % (R, etapa, F, len(ETAPAS)))
         return False
-    rel = _Relatorio()
-    try:
-        cliente = _cliente()
-        if etapa <= 8 or etapa >= 12:
-            _runs_da_etapa(rel, cliente, etapa)
-        elif etapa == 9:
-            _etapa_9(rel, cliente)
-        elif etapa == 10:
-            _etapa_10(rel, cliente)
-        else:
-            _etapa_11(rel, cliente)
-    except Exception as e:          # noqa: BLE001
-        rel.erro("a conferência parou: %s" % (str(e).splitlines() or [repr(e)])[0][:140],
-                 "o MLflow está no ar? make status")
+    rel = _relatorio(etapa)
     if not silencioso:
         nome = ETAPAS[etapa - 1][1]
         print()

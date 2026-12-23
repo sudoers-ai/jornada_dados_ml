@@ -80,7 +80,7 @@ if colunas is None:
 else:
     todas = validar(pipeline(colunas), X, y, nome="com as oito ")
     registrar_run("features", etapa=3, resultado=todas, pipeline=pipeline(colunas),
-                  params={"features_criadas": len(FEATURES_CRIADAS)})
+                  params={"features_criadas": len(FEATURES_CRIADAS), "colunas": len(colunas)})
 === md
 ## 3.4 Qual delas trabalha? (ablação)
 

@@ -244,8 +244,8 @@ depois da etapa 1, que ensina a régua.
 O Pleno vem depois do Júnior e usa o que a trilha inteira ensina (a comparação da etapa 7,
 o threshold das etapas 8 e 9 e o monitoramento da etapa 11): o chamado conta o sintoma, e a causa
 fica para você investigar.
-O Sênior vem depois do Pleno e pede a trilha até a etapa 10 (o `s3` usa o `@champion` e a
-API): cada chamado junta uma investigação e uma decisão de projeto.
+O Sênior vem depois do Pleno e pede a trilha até a etapa 10, inclusive as extras 9 e 10 (o `s3` usa o
+`@champion` e a API): cada chamado junta uma investigação e uma decisão de projeto.
 
 | Comando | O que faz |
 |---|---|

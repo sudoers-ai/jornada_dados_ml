@@ -17,4 +17,4 @@
 3. Corrija a rota no `chamados/s3.py` e rode de novo.
 4. Confira: `make conferir c=s3` (ele pluga o seu router na API e manda outros lotes)
 
-Pede a trilha até a etapa 10 (o `@champion` no MLflow). Não mexa no `/predict`: o checkout o usa pedido a pedido. Mantenha o `router`, a rota e o formato da resposta.
+Pede a trilha até a etapa 10, inclusive as extras 9 e 10 (o `@champion` no MLflow). Não mexa no `/predict`: o checkout o usa pedido a pedido. Mantenha o `router`, a rota e o formato da resposta.

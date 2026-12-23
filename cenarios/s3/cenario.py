@@ -14,8 +14,8 @@ from liga.experimento import MODELO
 
 ARQUIVO = os.path.join(RAIZ, "chamados", "s3.py")
 CAPACIDADE = 5
-SEM_CAMPEAO = ("o s3 usa o modelo @champion da trilha: termine a trilha até a etapa 10 "
-               "(make conferir e=10) e abra o chamado de novo")
+SEM_CAMPEAO = ("o s3 usa o modelo @champion da trilha: termine a trilha até a etapa 10, "
+               "inclusive as extras 9 e 10 (make conferir e=10), e abra o chamado de novo")
 
 
 def _cliente():

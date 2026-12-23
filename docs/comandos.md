@@ -11,7 +11,6 @@
 | `make enderecos` | — | os endereços do navegador |
 | `make conferir e=3` | `python -m liga.conferir 3` (no container `jupyter`) | a prova da etapa |
 | `make progresso` | `python -m liga.progresso` | o placar |
-| `make gabarito e=3` | `python -m liga.gabarito 3` | executa o notebook da etapa por você |
 | `make prever` | `curl -X POST .../predict` | manda `api/pedido_exemplo.json` para a API |
 | `make psql` | `psql` no container `ml_postgres` | consultar o banco |
 | `make logs s=api` | `docker compose logs -f api` | log de um serviço |

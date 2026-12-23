@@ -61,7 +61,7 @@ Quais? Você vai construir, medir, registrar, publicar e vigiar o modelo que res
 3. **Toda etapa termina com uma prova.** Os dados e as sementes são fixos: o repositório sabe que
    número o pipeline do roteiro dá, e aponta a causa provável quando o seu é diferente.
 4. **Um placar mostra o seu avanço**: `make progresso`.
-5. **Travou?** `make gabarito e=N` executa o notebook da etapa por você.
+5. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -244,8 +244,8 @@ depois da etapa 1, que ensina a régua.
 O Pleno vem depois do Júnior e usa o que a trilha inteira ensina (a comparação da etapa 7,
 o threshold das etapas 8 e 9 e o monitoramento da etapa 11): o chamado conta o sintoma, e a causa
 fica para você investigar.
-O Sênior vem depois do Pleno e pede a trilha até a etapa 10 (o `s3` usa o `@champion` e a
-API): cada chamado junta uma investigação e uma decisão de projeto.
+O Sênior vem depois do Pleno e pede a trilha até a etapa 10, inclusive as extras 9 e 10 (o `s3` usa o
+`@champion` e a API): cada chamado junta uma investigação e uma decisão de projeto.
 
 | Comando | O que faz |
 |---|---|

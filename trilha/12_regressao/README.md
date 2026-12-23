@@ -52,7 +52,8 @@ Na 12.3, troque `montar_regressao()` por `montar_regressao(DummyRegressor(strate
 |---|---|
 | `ml.pedidos está vazia` | Rode `make carregar` no terminal |
 | `reg_r2` diferente do esperado | Rode o notebook inteiro: Kernel → Restart and Run All |
-| Travei | `make gabarito e=12` roda o notebook por você |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=12` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

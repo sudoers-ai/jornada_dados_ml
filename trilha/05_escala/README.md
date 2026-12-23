@@ -67,7 +67,8 @@ guardam 95% da variância agora, e qual coluna manda no PC1?
 | `ConvergenceWarning` | Aqui é o assunto da seção 5.3, e o notebook o silencia de propósito |
 | A 5.2 demora | É normal: são 12 validações (cerca de 10 segundos) |
 | `run 'escala_pca'` com o número errado | O PCA entra **dentro** do pipeline (`reducao=`), com `n_components=0.95`, e não é aplicado antes em `X` |
-| Travei | `make gabarito e=5` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

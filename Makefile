@@ -36,7 +36,7 @@ LIGA_CMD_CONFERIR  := $(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d 
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        enderecos psql conferir progresso gabarito recomecar prever notebooks testar-trilha testar-docs \
+        enderecos psql conferir progresso recomecar prever notebooks testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios \
         instalar testar-sem-solucao testar-com-solucao restaurar-momento
 
@@ -103,10 +103,6 @@ progresso:   ## o seu placar na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## executa por voce o notebook de uma etapa (make gabarito e=4)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@$(PY) -m liga.gabarito $(e)
-
 recomecar:   ## apaga o SEU trabalho no MLflow para refazer a trilha do zero
 	@$(PY) -m liga.limpar
 	@curl -s -X POST http://localhost:$${PORTA_API:-8100}/recarregar >/dev/null || true
@@ -166,7 +162,7 @@ testar-sem-solucao: ## (prova) a trilha e os chamados reprovam sem nada feito + 
 testar-com-solucao: subir ## (prova, repo privado) SOLUCOES=pasta: solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
-	@$(PY) tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py
 	@rm -rf saida/solucoes && mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python -W ignore tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
 

@@ -57,7 +57,8 @@ Simule outra mudança: todos os aparelhos chegam nulos (`dispositivo_modelo = No
 | O que apareceu | O que fazer |
 |---|---|
 | `novos_ap` diferente do esperado | A API está servindo outra versão: refaça a 10.6 até o rollback |
-| Travei | `make gabarito e=11` |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=11` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 
